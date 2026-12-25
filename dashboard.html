@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator Dashboard - ASSK Karnal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="gov-strip"></div>
+
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>ASSK Panel</h2>
+        <p>Grampanchayat Karnal</p>
+      </div>
+      <button class="nav-link active" data-tab="overview">Mukhya Dashboard</button>
+      <button class="nav-link" data-tab="mandhan">Mandhan Patra</button>
+      <button class="nav-link" data-tab="tax">Namuna 8 / Kar Nondi</button>
+      <button class="nav-link" data-tab="letterhead">Letterhead / Dakhale</button>
+      <button class="nav-link" id="logoutBtn" style="margin-top:auto; background:#7f1d1d; color:#fff;">Logout</button>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-header">
+        <div>
+          <h2 id="pageTitle">Mukhya Dashboard</h2>
+          <small style="color:#64748b;">Swagat, <strong id="userName">Operator</strong> (<span id="userRole">ASSK</span>)</small>
+        </div>
+        <div id="todayDate" style="font-weight:600; color:#1e3a8a;"></div>
+      </header>
+
+      <!-- Overview Tab -->
+      <section id="tab-overview" class="tab-panel">
+        <div class="grid">
+          <div class="stat-card">
+            <div class="stat-label">Kendra</div>
+            <div class="stat-value">Gra. Pan. Karnal</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">System Status</div>
+            <div class="stat-value">Active</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-label">Tantrik Sahakarya</div>
+            <div class="stat-value">Ajay Creation</div>
+          </div>
+        </div>
+
+        <h3 class="section-title">Quick Portals</h3>
+        <div class="grid">
+          <a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank" class="card">
+            <h3>Aaple Sarkar Portal</h3>
+            <p>Citizen certificates ani online arj.</p>
+            <span class="tag">Ugha →</span>
+          </a>
+          <a href="https://dc.crsorgi.gov.in/" target="_blank" class="card">
+            <h3>CRS Birth & Death</h3>
+            <p>QR code janm / mrutyu nondani.</p>
+            <span class="tag">Ugha →</span>
+          </a>
+          <a href="https://egramswaraj.gov.in/" target="_blank" class="card">
+            <h3>eGramSwaraj</h3>
+            <p>Grampanchayat nidhi va hisheb.</p>
+            <span class="tag">Ugha →</span>
+          </a>
+          <a href="https://ajay07.unaux.com/agri-stack-farmer-registry/" target="_blank" class="card">
+            <h3>AgriStack / Farmer ID</h3>
+            <p>Shetkari nondani va padtalani.</p>
+            <span class="tag">Ugha →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Iframe Tabs -->
+      <section id="tab-mandhan" class="tab-panel hidden">
+        <div class="frame-box">
+          <iframe id="iframe-mandhan" src="about:blank"></iframe>
+        </div>
+      </section>
+
+      <section id="tab-tax" class="tab-panel hidden">
+        <div class="frame-box">
+          <iframe id="iframe-tax" src="about:blank"></iframe>
+        </div>
+      </section>
+
+      <section id="tab-letterhead" class="tab-panel hidden">
+        <div class="frame-box">
+          <iframe id="iframe-letterhead" src="about:blank"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
