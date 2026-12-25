@@ -1,5 +1,5 @@
 // Tumchi Google Apps Script Web App URL ithe paste kara
-const API_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+const API_URL = "https://script.google.com/macros/s/AKfycbx7uoIJKsFuFjgPixMl_TGNzq0bycI2FTbmQyHubqjNqSW2LauaKweZ3G-1-IaSX2M/exec";
 
 // Pratyek tab sathi tumchya Apps Script / Google Sheet links ithe taka
 const EMBED_URLS = {
