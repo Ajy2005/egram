@@ -769,10 +769,21 @@
       if (!name) return showToast('कृपया आधी अर्जदाराचे / मालकाचे नाव भरा.', 'error');
       try {
         const svcMap = {
-          marriage: 'marriage', birth: 'birth', death: 'death',
-          yenebaki: 'yenebaki', namuna8: 'namuna8', niradhar: 'niradhar',
-          self_decl: 'residence', rts_form: 'other'
-        };
+  marriage: 'marriage', birth: 'birth', death: 'death',
+  yenebaki: 'yenebaki', namuna8: 'namuna8', niradhar: 'niradhar',
+  self_decl: 'residence', rts_form: 'other'
+};
+const res = await apiPost({
+  action: 'saveCert',
+  token: ses.token,
+  appNo,
+  serviceId: svcMap[t] || 'other',
+  service: document.getElementById('certType').selectedOptions[0].textContent,
+  name,
+  address: vals.addr || vals.husbandAddrMr || vals.villageMr || vals.gpMr || 'कर्नाळ',
+  extra: extraData,
+  pdfBase64
+});
         const mappedId = svcMap[t] || 'other';
         const svc = (typeof getServiceById === 'function' && getServiceById(mappedId)) || { id: mappedId, fee: 50 };
 
