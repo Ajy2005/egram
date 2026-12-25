@@ -1,53 +1,155 @@
+html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Operator Login - ASSK Karnal</title>
+  <title>ऑपरेटर लॉगिन - ASSK ग्रामपंचायत कर्नाळ</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="gov-strip"></div>
 
-  <header class="topbar">
-    <div class="brand">
-      <h1>ASSK Operator Portal</h1>
-      <p>Grampanchayat Karnal, Ta. Miraj, Ji. Sangli</p>
-    </div>
-    <nav class="topbar-nav">
-      <a href="index.html" class="btn btn-primary">← Portal var parat</a>
-    </nav>
-  </header>
-
-  <main class="auth-wrap">
-    <div class="auth-card">
-      <div class="auth-head">
-        <h2>ASSK Login</h2>
-        <p>Fakt adhikrut operator sathi</p>
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-emblem">🏛️</div>
+      <div class="brand-text">
+        <h1>ASSK ऑपरेटर पोर्टल</h1>
+        <p>ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</p>
       </div>
-      <div class="auth-body">
-        <div id="loginError" class="alert alert-error"></div>
+    </a>
+    <div class="nav-links open" style="display:flex; width:auto; flex-direction:row;">
+      <a href="index.html" class="btn btn-outline btn-sm">← पोर्टलवर परत</a>
+    </div>
+  </nav>
+
+  <main class="login-wrapper">
+    <div class="login-container">
+      <div class="login-left">
+        <h2>ऑपरेटर मार्गदर्शक सूचना</h2>
+        <ul>
+          <li>✅ लॉगिन करण्यासाठी तुमचा अधिकृत VLE / ऑपरेटर आयडी वापरा.</li>
+          <li>✅ विवाह, जन्म, मृत्यू व इतर अर्जांची पेमेंट पावती तपासून मंजुरी द्या.</li>
+          <li>✅ काम पूर्ण झाल्यानंतर सुरक्षितपणे 'Log Out' करा.</li>
+          <li>✅ तुमचा पासवर्ड कोणासोबतही शेअर करू नका.</li>
+        </ul>
+        <div class="notice-mini">
+          <strong>📢 डेमो लॉगिन माहिती (सुरुवातीच्या चाचणीसाठी):</strong><br>
+          युझरनेम: <b>admin</b> | पासवर्ड: <b>1234</b><br>
+          किंवा: <b>AJAY2005</b> | पासवर्ड: <b>assk@2026</b>
+        </div>
+      </div>
+
+      <div class="login-right">
+        <h2>ऑपरेटर लॉगिन</h2>
+        <p class="sub">ग्रामपंचायत सेवा केंद्र नियंत्रण कक्ष</p>
+
+        <div id="loginAlert" class="alert alert-error"></div>
+
         <form id="loginForm">
-          <div class="field">
-            <label for="operatorId">Operator ID / Username</label>
-            <input type="text" id="operatorId" placeholder="Uda. AJAY2005" required>
+          <div class="form-group">
+            <label for="username">युझरनेम / Operator ID <span class="req">*</span></label>
+            <input type="text" id="username" class="form-control" placeholder="उदा. admin किंवा AJAY2005" required autocomplete="off">
           </div>
-          <div class="field">
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="Password taka" required>
+
+          <div class="form-group">
+            <label for="password">पासवर्ड <span class="req">*</span></label>
+            <div class="pwd-wrap">
+              <input type="password" id="password" class="form-control" placeholder="पासवर्ड टाका" required>
+              <button type="button" class="pwd-toggle" onclick="togglePwd()">👁️</button>
+            </div>
           </div>
-          <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%; justify-content:center;">
-            Surakshit Login Kara
+
+          <div class="form-group">
+            <label>कॅप्चा प्रविष्ट करा <span class="req">*</span></label>
+            <div class="captcha-row">
+              <div class="captcha-display" id="captchaDisplay">AB12C</div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="generateCaptcha()" title="नवीन कॅप्चा">🔄</button>
+            </div>
+            <input type="text" id="captchaInput" class="form-control" placeholder="वरील कॅप्चा जसाच्या तसा टाका" required autocomplete="off">
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:14px; margin-bottom:18px;">
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="rememberMe"> मला लक्षात ठेवा
+            </label>
+            <span style="color:var(--muted);">हेल्पडेस्क: 1800-120-8040</span>
+          </div>
+
+          <button type="submit" id="loginBtn" class="btn btn-saffron btn-block" style="padding:13px; font-size:16.5px;">
+            🔐 सुरक्षित लॉगिन करा
           </button>
         </form>
       </div>
     </div>
   </main>
 
-  <footer class="footer">
-    © 2026 Grampanchayat Karnal | Ajay Creation
+  <footer>
+    <div class="footer-bottom" style="margin-top:0; border:none;">
+      © २०२६ ग्रामपंचायत कर्नाळ (ASSK) | तांत्रिक सहकार्य: Ajay Creation
+    </div>
   </footer>
 
   <script src="app.js"></script>
+  <script>
+    // जर आधीच लॉगिन असेल तर थेट डॅशबोर्डवर पाठवा
+    if (getSession()) {
+      window.location.href = 'dashboard.html';
+    }
+
+    let currentCaptcha = '';
+    function generateCaptcha() {
+      const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz';
+      currentCaptcha = Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      document.getElementById('captchaDisplay').textContent = currentCaptcha;
+    }
+
+    function togglePwd() {
+      const inp = document.getElementById('password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function showErr(msg) {
+      const el = document.getElementById('loginAlert');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('loginAlert').style.display = 'none';
+
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const cap = document.getElementById('captchaInput').value.trim();
+      const rem = document.getElementById('rememberMe').checked;
+
+      if (cap !== currentCaptcha) {
+        showErr('❌ चुकीचा कॅप्चा! कृपया पुन्हा प्रयत्न करा.');
+        document.getElementById('captchaInput').value = '';
+        generateCaptcha();
+        return;
+      }
+
+      const settings = getSettings();
+      const matched = settings.operators.find(op => op.id === user && op.pass === pass);
+      if (!matched) {
+        showErr('❌ चुकीचे युझरनेम किंवा पासवर्ड!');
+        generateCaptcha();
+        return;
+      }
+
+      const btn = document.getElementById('loginBtn');
+      btn.textContent = 'लॉगिन होत आहे...';
+      btn.disabled = true;
+
+      setSession({ id: matched.id, name: matched.name, role: matched.role }, rem);
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 450);
+    });
+
+    generateCaptcha();
+  </script>
 </body>
 </html>
