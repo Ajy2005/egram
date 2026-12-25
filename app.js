@@ -1,5 +1,3 @@
-// Tumchi Google Apps Script Web App URL ithe paste kara
-const API_URL = "https://script.google.com/macros/s/AKfycbxcwI3kIhbBzHIssZ0E82as2k4M_XE3b5UntFtCUqPbtFhauvzvyyZHI4aUVn4ulU9Q/exec";
 /* =========================================================
    ASSK Grampanchayat Karnal - Unified Data & Logic Engine
    Technical Support: Ajay Creation
