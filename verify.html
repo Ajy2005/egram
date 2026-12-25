@@ -401,9 +401,17 @@
       const downloadUrl = driveId ? `https://drive.google.com/uc?export=download&id=${driveId}` : pdfUrl;
       const previewUrl = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : pdfUrl;
 
-      let stClass = 'pending', stLabel = '⏳ प्रलंबित (Pending)';
-      if (r.status === 'Approved') { stClass = ''; stLabel = '✅ मंजूर (Verified by Gram Panchayat)'; }
-      else if (r.status === 'Rejected') { stClass = 'rejected'; stLabel = '❌ नाकारलेला (Rejected)'; }
+     let stClass = 'pending', stLabel = '⏳ प्रलंबित (Pending)';
+      if (r.status === 'Issued' || r.status === 'दाखला वाटप केले आहे') {
+        stClass = '';
+        stLabel = '✅ दाखला वाटप केले आहे';
+      } else if (r.status === 'Approved') {
+        stClass = '';
+        stLabel = '✅ मंजूर (Verified by Gram Panchayat)';
+      } else if (r.status === 'Rejected') {
+        stClass = 'rejected';
+        stLabel = '❌ नाकारलेला (Rejected)';
+      }
 
       const strip = document.getElementById('statusStrip');
       strip.className = `status-strip ${stClass} ${isLand ? 'landscape' : ''}`;
