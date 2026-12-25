@@ -6,7 +6,7 @@
   <title>ASSK अधिकृत दाखला व QR जनरेटर - ग्रामपंचायत कर्नाळ</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .cert-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; padding: 20px; max-width: 1380px; margin: 0 auto; }
+    .cert-layout { display: grid; grid-template-columns: 370px 1fr; gap: 20px; align-items: start; padding: 20px; max-width: 1460px; margin: 0 auto; }
     .editor-panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); max-height: calc(100vh - 90px); overflow-y: auto; position: sticky; top: 75px; }
     .editor-panel h3 { color: var(--gov-blue); margin-bottom: 12px; font-size: 18px; border-bottom: 2px solid var(--saffron); padding-bottom: 6px; }
     .preview-wrap { background: #e2e8f0; padding: 20px; border-radius: 12px; overflow-x: auto; }
@@ -17,32 +17,63 @@
       padding: 12mm 14mm; border: 2px solid #000; box-shadow: 0 8px 25px rgba(0,0,0,0.15);
       font-family: 'Mukta', 'Times New Roman', serif; position: relative; font-size: 13.5px; line-height: 1.55;
     }
-    .cert-inner-border { border: 1px solid #333; padding: 10mm 11mm; min-height: 254mm; display: flex; flex-direction: column; }
+    .a4-cert.is-landscape {
+      width: 285mm; min-height: 195mm; padding: 8mm 10mm; font-size: 11px; line-height: 1.3;
+    }
+    .cert-inner-border { border: 1px solid #333; padding: 9mm 10mm; min-height: 254mm; display: flex; flex-direction: column; }
+    .a4-cert.is-landscape .cert-inner-border { min-height: 178mm; padding: 5mm 6mm; }
+
+    /* Marriage PDF Top Box */
+    .marriage-top-grid { display: grid; grid-template-columns: 1fr 160px 1fr; border: 1px solid #000; margin-bottom: 6px; }
+    .marriage-photo-cell { display: flex; align-items: center; justify-content: center; min-height: 118px; padding: 6px; overflow: hidden; }
+    .marriage-photo-cell img { width: 95px; height: 112px; object-fit: cover; border: 1px solid #333; }
+    .marriage-photo-placeholder { width: 95px; height: 112px; border: 1px dashed #666; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #555; }
+    .marriage-emblem-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-left: 1px solid #ccc; border-right: 1px solid #ccc; padding: 4px; }
+    .marriage-emblem-cell .emblem-mark { font-size: 38px; line-height: 1; }
+    .marriage-emblem-cell .motto { font-size: 10px; font-weight: 700; margin-top: 2px; }
+
     .top-photos { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .photo-box { width: 92px; height: 112px; border: 1px solid #222; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; color: #555; overflow: hidden; background: #fafafa; }
     .photo-box img { width: 100%; height: 100%; object-fit: cover; }
-    .emblem-center { text-align: center; flex: 1; padding: 0 10px; }
-    .emblem-center .emblem-mark { font-size: 32px; line-height: 1; }
-    .emblem-center .motto { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+
     .cert-hdr { text-align: center; margin-bottom: 10px; }
     .cert-hdr .gov { font-size: 15px; font-weight: 700; }
     .cert-hdr .sub { font-size: 12px; }
     .cert-hdr .title-mr { font-size: 17px; font-weight: 800; text-decoration: underline; margin-top: 4px; }
-    .cert-hdr .title-en { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; }
+    .cert-hdr .title-en { font-size: 13.5px; font-weight: 700; letter-spacing: 0.2px; }
+
     .meta-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 5px 4px; margin: 8px 0 12px; }
+    .gp-top-line { text-align: center; font-size: 13.5px; line-height: 1.7; margin-bottom: 12px; }
+    .dispatch-row { display: flex; justify-content: flex-end; gap: 36px; font-size: 13px; margin: 10px 0 14px; text-align: left; }
     .cert-body p { margin-bottom: 9px; text-align: justify; }
+    .dotted-val { border-bottom: 1px dotted #000; display: inline-block; min-width: 110px; padding: 0 4px; font-weight: 700; }
+
     .bilingual-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
     .bilingual-tbl td { border: 1px solid #999; padding: 6px 8px; width: 50%; vertical-align: top; }
     .bilingual-tbl b { color: #000; }
+
+    /* Namuna 8 (27-column official landscape register) */
+    .n8-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 12.5px; }
+    .n8-box { border: 1.5px solid #000; padding: 3px 10px; }
+    .n8-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9.8px; margin-bottom: 10px; }
+    .n8-tbl th, .n8-tbl td { border: 1px solid #000; padding: 3px 2px; text-align: center; vertical-align: middle; word-wrap: break-word; min-width: 0; }
+    .n8-tbl thead th { background: #f8fafc; font-weight: 700; }
+    .n8-tbl .n8-colnum td, .n8-tbl .n8-colnum th { font-weight: 700; background: #fff; padding: 2px; font-size: 9px; }
+    .n8-tbl tbody tr.n8-data-row td { height: 28mm; vertical-align: top; padding-top: 6px; font-size: 10.5px; }
+    .n8-sign-line { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px; font-weight: 700; font-size: 11.5px; }
+
     .cert-footer-zone { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; }
+    .a4-cert.is-landscape .cert-footer-zone { padding-top: 10px; }
     .qr-verify-box { display: flex; align-items: center; gap: 10px; border: 1px solid #444; padding: 6px 8px; border-radius: 6px; background: #fff; }
-    .qr-verify-box img { width: 88px; height: 88px; display: block; }
+    .qr-verify-box img { width: 82px; height: 82px; display: block; }
+    .a4-cert.is-landscape .qr-verify-box img { width: 62px; height: 62px; }
     .qr-verify-txt { font-size: 10.5px; line-height: 1.35; max-width: 150px; }
-    .sign-area { text-align: center; font-size: 12.5px; line-height: 1.4; min-width: 220px; }
+    .sign-area { text-align: center; font-size: 12.5px; line-height: 1.45; min-width: 225px; }
     .sign-blank { height: 42px; }
-    .verify-disclaimer { margin-top: 10px; border-top: 1.5px dashed #b91c1c; padding-top: 6px; text-align: center; font-size: 11px; color: #991b1b; font-weight: 700; }
+    .verify-disclaimer { margin-top: 10px; border-top: 1.5px dashed #b91c1c; padding-top: 5px; text-align: center; font-size: 10.5px; color: #991b1b; font-weight: 700; }
     .fam-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
     .fam-tbl th, .fam-tbl td { border: 1px solid #333; padding: 5px 8px; }
+
     .small-fg { margin-bottom: 9px; }
     .small-fg label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; color: var(--navy); }
     .small-fg input, .small-fg select, .small-fg textarea { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13.5px; }
@@ -51,13 +82,17 @@
       .cert-layout { grid-template-columns: 1fr; }
       .editor-panel { position: static; max-height: none; }
     }
+
+    @page { size: A4 portrait; margin: 6mm; }
+    @page landscapePage { size: A4 landscape; margin: 5mm; }
     @media print {
-      @page { size: A4 portrait; margin: 6mm; }
       body { background: #fff !important; }
       .gov-strip, .navbar, .editor-panel, .no-print, .toast { display: none !important; }
       .cert-layout, .preview-wrap { display: block !important; padding: 0 !important; margin: 0 !important; background: #fff !important; }
       .a4-cert { width: 100%; min-height: auto; border: 2px solid #000; box-shadow: none; padding: 8mm 10mm; }
       .cert-inner-border { min-height: 256mm; }
+      .a4-cert.is-landscape { page: landscapePage; width: 100%; padding: 4mm 5mm; }
+      .a4-cert.is-landscape .cert-inner-border { min-height: 185mm; padding: 4mm; }
     }
   </style>
 </head>
@@ -100,10 +135,8 @@
           <option value="yenebaki">✅ थकबाकी नसल्याचे (No Dues)</option>
           <option value="niradhar">🤝 निराधार असल्याचा दाखला</option>
           <option value="self_decl">📋 स्वयंघोषणापत्रे (GR २०१९)</option>
-          <option value="namuna8">📋 नमुना नं. ८ चा उतारा (कर नोंदवही)</option>
+          <option value="namuna8">📋 नमुना नं. ८ चा उतारा (२७ रकाने Landscape)</option>
           <option value="rts_form">📝 लोकसेवा हक्क अर्ज व पोचपावती</option>
-          <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="saveDirectToSheet()">💾 Sheet मध्ये नोंदवा व QR तयार करा
-</button>
         </select>
       </div>
 
@@ -122,6 +155,14 @@
         </select>
       </div>
 
+      <div id="genderWrap" class="small-fg hidden">
+        <label>लिंग / Pronoun (निराधार दाखल्यासाठी)</label>
+        <select id="niradharGender" onchange="renderCert()">
+          <option value="she">श्रीमती (she / ती)</option>
+          <option value="he">श्री. (he / तो)</option>
+        </select>
+      </div>
+
       <div id="dynamicFields"></div>
 
       <div id="photoUploadZone" style="background:#f8fafc; border:1px solid var(--border); padding:10px; border-radius:8px; margin-top:10px;">
@@ -135,15 +176,18 @@
         </div>
       </div>
 
-      <button class="btn btn-green btn-block" style="margin-top:14px;" onclick="window.print()">🖨️ थेट A4 प्रिंट / PDF सेव्ह करा</button>
+      <!-- Fixed: Button moved outside <select> -->
+      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveDirectToSheet()">💾 Sheet मध्ये नोंदवा व QR तयार करा</button>
+      <button class="btn btn-green btn-block" style="margin-top:8px;" onclick="window.print()">🖨️ थेट A4 प्रिंट / PDF सेव्ह करा</button>
       <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">
-        टीप: वैयक्तिक सुरक्षेसाठी पूर्ण आधार क्र. ऐवजी फक्त शेवटचे ४ अंक (<code>XXXX-XXXX-1234</code>) वापरण्याची शिफारस आहे.
+        टीप: वैयक्तिक सुरक्षेसाठी पूर्ण आधार क्र. ऐवजी फक्त शेवटचे ४ अंक (<code>XXXX-XXXX-1234</code>) वापरण्याची शिफारस आहे.<br>
+        नमुना नं. ८ प्रिंट करताना प्रिंटर सेटिंगमध्ये <b>Landscape (आडवे)</b> आपोआप निवडले जाईल.
       </p>
     </aside>
 
     <!-- Right Live A4 Preview -->
     <main class="preview-wrap">
-      <div class="a4-cert">
+      <div class="a4-cert" id="a4Sheet">
         <div class="cert-inner-border" id="certOut"></div>
       </div>
     </main>
@@ -163,7 +207,7 @@
 
     const FIELDS = {
       marriage: [
-        ['jawakNo', 'जावक क्र.', '5687102208'],
+        ['jawakNo', 'जावक क्र.', ''],
         ['certNo', 'दा. क्र. / Cert No.', 'GP-KARNAL-2026-01'],
         ['husbandMr', 'पतीचे नाव (मराठी)', ''],
         ['husbandEn', 'Husband Name (English)', ''],
@@ -176,12 +220,13 @@
         ['wifeAddrMr', 'पत्नी पत्ता (मराठी)', ''],
         ['wifeAddrEn', 'Wife Address (English)', ''],
         ['mDate', 'विवाह दिनांक', ''],
-        ['mPlaceMr', 'विवाह स्थळ (मराठी)', 'मंगल कार्यालय, कर्नाळ'],
-        ['mPlaceEn', 'Marriage Place (English)', 'Mangal Karyalaya, Karnal'],
+        ['mPlaceMr', 'विवाह स्थळ (मराठी)', 'कर्नाळ'],
+        ['mPlaceEn', 'Marriage Place (English)', 'Karnal'],
         ['volNo', 'खंड क्र. / Volume No.', '1'],
         ['serNo', 'अनुक्रमांक / Serial No.', ''],
         ['regDate', 'नोंदणी दिनांक', todayIN],
-        ['issueDate', 'प्रमाणपत्र दिनांक', todayIN]
+        ['issueDate', 'प्रमाणपत्र दिनांक / ठिकाण दिनांक', todayIN],
+        ['issuePlace', 'ठिकाण / Place', 'कर्नाळ / Karnal']
       ],
       birth: [
         ['certNo', 'प्रमाणपत्र क्र.', ''],
@@ -216,19 +261,35 @@
         ['issueDate', 'प्रमाणपत्र दिल्याचा दिनांक', todayIN]
       ],
       yenebaki: [
-        ['jawakNo', 'जावक क्र. / Dispatch No.', ''],
+        ['gpMr', 'ग्रामपंचायत (मराठी)', 'कर्नाळ'],
+        ['gpEn', 'Grampanchayat (English)', 'Karnal'],
+        ['talMr', 'ता. (मराठी)', 'मिरज'],
+        ['talEn', 'Tal. (English)', 'Miraj'],
+        ['distMr', 'जि. (मराठी)', 'सांगली'],
+        ['distEn', 'Dist. (English)', 'Sangli'],
+        ['jawakNo', 'जा.क्र. / Dispatch No.', ''],
         ['issueDate', 'दिनांक / Date', todayIN],
-        ['name', 'श्री./श्रीमती पूर्ण नाव', ''],
-        ['aadhaar', 'आधार क्र.', 'XXXX-XXXX-'],
-        ['propertyNo', 'मिळकत क्र. / पावती क्र.', ''],
-        ['village', 'मौजे / Village', 'कर्नाळ']
+        ['nameMr', 'श्री./श्रीमती पूर्ण नाव (मराठी)', ''],
+        ['nameEn', 'Mr./Mrs. Full Name (English)', ''],
+        ['aadhaar', 'आधारकार्ड क्र.', 'XXXX-XXXX-'],
+        ['propertyNo', 'मिळकत क्र. / पावती क्र. (ऐच्छिक)', ''],
+        ['villageMr', 'मौजे (मराठी)', 'कर्नाळ'],
+        ['villageEn', 'Village (English)', 'Karnal'],
+        ['issuePlace', 'ठिकाण / Place', 'कर्नाळ']
       ],
       niradhar: [
-        ['jawakNo', 'जावक क्र. / Dispatch No.', ''],
+        ['gpMr', 'ग्रामपंचायत (मराठी)', 'कर्नाळ'],
+        ['gpEn', 'Grampanchayat (English)', 'Karnal'],
+        ['talMr', 'ता. (मराठी)', 'मिरज'],
+        ['talEn', 'Tal. (English)', 'Miraj'],
+        ['distMr', 'जि. (मराठी)', 'सांगली'],
+        ['distEn', 'Dist. (English)', 'Sangli'],
+        ['jawakNo', 'जा.क्र. / Dispatch No.', ''],
         ['issueDate', 'दिनांक / Date', todayIN],
-        ['name', 'श्री./श्रीमती पूर्ण नाव', ''],
-        ['aadhaar', 'आधार क्र.', 'XXXX-XXXX-'],
-        ['village', 'ग्रामपंचायत', 'कर्नाळ']
+        ['nameMr', 'श्री./श्रीमती पूर्ण नाव (मराठी)', ''],
+        ['nameEn', 'Mr./Mrs. Full Name (English)', ''],
+        ['aadhaar', 'आधारकार्ड क्र.', 'XXXX-XXXX-'],
+        ['issuePlace', 'ठिकाण / Place', 'कर्नाळ']
       ],
       self_decl: [
         ['name', 'मी (अर्जदाराचे नाव)', ''],
@@ -241,45 +302,89 @@
         ['issueDate', 'दिनांक', todayIN]
       ],
       namuna8: [
-  ['yearRange', 'आर्थिक वर्ष (उदा. २०२६-२०२७)', '2026-2027'],
-  ['street', 'रस्त्याचे नाव / वॉर्ड', 'कर्नाळ'],
-  ['surveyNo', 'सिटी सर्व्हे क्र.', ''],
-  ['propNo', 'मालमत्ता क्र.', ''],
-  ['ownerName', 'मालकाचे नाव', ''],
-  ['occupierName', 'भोगवटादाराचे नाव', ''],
-  ['propDesc', 'मालमत्तेचे वर्णन', 'घर / पक्के बांधकाम'],
-  ['area', 'क्षेत्रफळ (चौ.फूट / चौ.मी.)', ''],
-  ['capValue', 'भांडवली मूल्य (रु.)', ''],
-  ['houseTax', 'घरपट्टी कर (रु.)', ''],
-  ['lightTax', 'दिवाबत्ती कर (रु.)', ''],
-  ['healthTax', 'आरोग्य कर (रु.)', ''],
-  ['waterTax', 'पाणीपट्टी कर (रु.)', ''],
-  ['totalTax', 'एकूण कर (रु.)', ''],
-  ['issueDate', 'दिनांक', todayIN]
-],
-rts_form: [
-  ['name', 'अर्जदाराचे पूर्ण नाव', ''],
-  ['addr', 'पत्ता', 'कर्नाळ, ता. मिरज, जि. सांगली'],
-  ['phone', 'दूरध्वनी क्र.', ''],
-  ['reqCert', 'मागणी केलेला दाखला', 'विवाह नोंदणी दाखला'],
-  ['reqDetail', 'तपशील (जन्म/मृत्यू/विवाह तारीख किंवा घर नं.)', ''],
-  ['feeAmt', 'शुल्क रुपये', '50'],
-  ['issueDate', 'दिनांक', todayIN]
-],
+        ['yearFrom', 'सन पासून (उदा. २०२५-२०२६)', '2025-2026'],
+        ['yearTo', 'सन पर्यंत (उदा. २०२८-२०२९)', '2028-2029'],
+        ['pageNo', 'पान क्र.', ''],
+        ['gpMr', 'कार्यालय ग्रामपंचायत', 'कर्नाळ'],
+        ['talMr', 'ता.', 'मिरज'],
+        ['distMr', 'जि.', 'सांगली'],
+        ['srNo', '१. अ.क्र.', '1'],
+        ['street', '२. रस्त्याचे नाव', 'कर्नाळ'],
+        ['surveyNo', '३. सिटी सर्व्हे क्र.', ''],
+        ['propNo', '४. मालमत्ता क्र.', ''],
+        ['ownerName', '५. मालकाचे नाव', ''],
+        ['occupierName', '६. भोगवटादाराचे नाव', ''],
+        ['propDesc', '७. मालमत्तेचे वर्णन', 'घर / पक्के बांधकाम'],
+        ['buildYear', '८. मिळकत बांधकामाचे वर्ष', ''],
+        ['area', '९. क्षेत्रफळ (चौ.फूट / चौ.मी.)', ''],
+        ['rrLand', '१०. रेडिरेकनर दर - जमीन (रु.)', ''],
+        ['rrBuilding', '११. रेडिरेकनर दर - इमारत (रु.)', ''],
+        ['rrConst', '१२. रेडिरेकनर दर - बांधकाम (रु.)', ''],
+        ['depRate', '१३. घसारा दर', ''],
+        ['useFactor', '१४. इमारतीच्या वापरानुसार भारांक', ''],
+        ['capValue', '१५. भांडवली मूल्य (रुपये)', ''],
+        ['taxRate', '१६. कराचा दर (पैसे)', ''],
+        ['houseTax', '१७. घरपट्टी कर (रु.)', ''],
+        ['lightTax', '१८. दिवाबत्ती कर (रु.)', ''],
+        ['healthTax', '१९. आरोग्य कर (रु.)', ''],
+        ['waterTax', '२०. पाणीपट्टी कर (रु.)', ''],
+        ['totalTax', '२१. एकूण कर (रु. - ऑटो)', ''],
+        ['apHouseTax', '२२. अपील/फेरफार - घरपट्टी कर', ''],
+        ['apLightTax', '२३. अपील/फेरफार - दिवाबत्ती कर', ''],
+        ['apHealthTax', '२४. अपील/फेरफार - आरोग्य कर', ''],
+        ['apWaterTax', '२५. अपील/फेरफार - पाणीपट्टी कर', ''],
+        ['apTotalTax', '२६. अपील/फेरफार - एकूण (ऑटो)', ''],
+        ['remarks27', '२७. शेरा (आदेश संदर्भासह)', ''],
+        ['issueDate', 'दिनांक', todayIN]
+      ],
+      rts_form: [
+        ['name', 'अर्जदाराचे पूर्ण नाव', ''],
+        ['addr', 'पत्ता', 'कर्नाळ, ता. मिरज, जि. सांगली'],
+        ['phone', 'दूरध्वनी क्र.', ''],
+        ['reqCert', 'मागणी केलेला दाखला', 'विवाह नोंदणी दाखला'],
+        ['reqDetail', 'तपशील (जन्म/मृत्यू/विवाह तारीख किंवा घर नं.)', ''],
+        ['feeAmt', 'शुल्क रुपये', '50'],
+        ['issueDate', 'दिनांक', todayIN]
+      ]
     };
+
+    function autoCalcNamuna8(changedId) {
+      const sumKeys = (keys) => {
+        let any = false, sum = 0;
+        keys.forEach(k => {
+          const raw = String(vals[k] || '').trim();
+          if (raw !== '' && !isNaN(Number(raw))) { any = true; sum += Number(raw); }
+        });
+        return any ? String(Number(sum.toFixed(2))) : '';
+      };
+      if (['houseTax', 'lightTax', 'healthTax', 'waterTax'].includes(changedId)) {
+        const tot = sumKeys(['houseTax', 'lightTax', 'healthTax', 'waterTax']);
+        vals.totalTax = tot;
+        const el = document.getElementById('fld_totalTax');
+        if (el) el.value = tot;
+      }
+      if (['apHouseTax', 'apLightTax', 'apHealthTax', 'apWaterTax'].includes(changedId)) {
+        const tot = sumKeys(['apHouseTax', 'apLightTax', 'apHealthTax', 'apWaterTax']);
+        vals.apTotalTax = tot;
+        const el = document.getElementById('fld_apTotalTax');
+        if (el) el.value = tot;
+      }
+    }
 
     function buildFields() {
       const t = document.getElementById('certType').value;
       document.getElementById('selfTypeWrap').classList.toggle('hidden', t !== 'self_decl');
+      document.getElementById('genderWrap').classList.toggle('hidden', t !== 'niradhar');
       document.getElementById('photoUploadZone').classList.toggle('hidden', !(t === 'marriage' || t === 'self_decl'));
       document.getElementById('p2Wrap').classList.toggle('hidden', t !== 'marriage');
       document.getElementById('p1Lbl').textContent = t === 'marriage' ? 'पती फोटो (डावीकडे)' : 'अर्जदाराचा फोटो';
+      document.getElementById('a4Sheet').classList.toggle('is-landscape', t === 'namuna8');
 
       const list = FIELDS[t] || [];
       document.getElementById('dynamicFields').innerHTML = list.map(([id, lbl, def]) => {
         if (vals[id] === undefined) vals[id] = def;
         return `<div class="small-fg"><label>${escHtml(lbl)}</label>
-          <input id="fld_${id}" value="${escHtml(vals[id])}" oninput="vals['${id}']=this.value; renderCert();"></div>`;
+          <input id="fld_${id}" value="${escHtml(vals[id])}" oninput="vals['${id}']=this.value; autoCalcNamuna8('${id}'); renderCert();"></div>`;
       }).join('');
     }
 
@@ -300,27 +405,100 @@ rts_form: [
         if (!res.ok) return showToast('❌ ' + res.error, 'error');
         const r = res.record;
         const ex = r.extra || {};
-        vals.certNo = r.appNo;
-        vals.jawakNo = r.appNo.replace(/\D/g, '').slice(-8) || r.appNo;
-        vals.name = r.name || '';
-        vals.addr = r.address || 'कर्नाळ';
-        vals.husbandMr = ex.groomName || r.name || '';
-        vals.wifeMr = ex.brideName || '';
-        vals.mDate = ex.marriageDate ? fmtDateIN(ex.marriageDate) : '';
-        vals.mPlaceMr = ex.marriagePlace || 'कर्नाळ';
-        vals.childMr = ex.childName || r.name || '';
-        vals.dob = ex.birthDate ? fmtDateIN(ex.birthDate) : '';
-        vals.father = ex.parentsName || '';
-        vals.decMr = ex.deceasedName || r.name || '';
-        vals.dod = ex.deathDate ? fmtDateIN(ex.deathDate) : '';
-        vals.pod = ex.deathPlace || 'कर्नाळ';
-        vals.propertyNo = ex.propertyNo || ex.receiptNo || '';
 
-        const map = { marriage: 'marriage', birth: 'birth', death: 'death', yenebaki: 'yenebaki', niradhar: 'niradhar', residence: 'self_decl' };
+        // Restore any exact saved fields first
+        Object.keys(ex).forEach(k => {
+          if (typeof ex[k] === 'string' || typeof ex[k] === 'number') vals[k] = String(ex[k]);
+        });
+
+        vals.certNo = vals.certNo || r.appNo;
+        vals.jawakNo = vals.jawakNo || r.appNo.replace(/\D/g, '').slice(-8) || r.appNo;
+        vals.name = vals.name || r.name || '';
+        vals.nameMr = vals.nameMr || r.name || '';
+        vals.addr = vals.addr || r.address || 'कर्नाळ';
+        vals.phone = vals.phone || r.mobile || '';
+        vals.husbandMr = ex.husbandMr || ex.groomName || (r.serviceId === 'marriage' ? r.name : '') || '';
+        vals.wifeMr = ex.wifeMr || ex.brideName || '';
+        vals.mDate = ex.mDate || (ex.marriageDate ? fmtDateIN(ex.marriageDate) : '');
+        vals.mPlaceMr = ex.mPlaceMr || ex.marriagePlace || 'कर्नाळ';
+        vals.childMr = ex.childMr || ex.childName || (r.serviceId === 'birth' ? r.name : '') || '';
+        vals.dob = ex.dob || (ex.birthDate ? fmtDateIN(ex.birthDate) : '');
+        vals.father = ex.father || ex.parentsName || '';
+        vals.decMr = ex.decMr || ex.deceasedName || (r.serviceId === 'death' ? r.name : '') || '';
+        vals.dod = ex.dod || (ex.deathDate ? fmtDateIN(ex.deathDate) : '');
+        vals.pod = ex.pod || ex.deathPlace || 'कर्नाळ';
+        vals.propertyNo = ex.propertyNo || ex.receiptNo || '';
+        vals.propNo = ex.propNo || ex.propertyNo || '';
+        vals.ownerName = ex.ownerName || (r.serviceId === 'namuna8' ? r.name : '') || '';
+
+        const map = {
+          marriage: 'marriage',
+          birth: 'birth',
+          death: 'death',
+          yenebaki: 'yenebaki',
+          niradhar: 'niradhar',
+          namuna8: 'namuna8',
+          residence: 'self_decl',
+          rts_form: 'rts_form'
+        };
         document.getElementById('certType').value = map[r.serviceId] || 'self_decl';
         buildFields();
         renderCert();
         showToast('✅ Google Sheet मधून माहिती आली!', 'success');
+      } catch (err) {
+        showToast('❌ ' + err.message, 'error');
+      }
+    }
+
+    function getApplicantNameByType(t) {
+      if (t === 'marriage') return vals.husbandMr || vals.husbandEn || '';
+      if (t === 'birth') return vals.childMr || vals.childEn || '';
+      if (t === 'death') return vals.decMr || vals.decEn || '';
+      if (t === 'namuna8') return vals.ownerName || vals.occupierName || '';
+      if (t === 'yenebaki' || t === 'niradhar') return vals.nameMr || vals.nameEn || '';
+      return vals.name || '';
+    }
+
+    async function saveDirectToSheet() {
+      const t = document.getElementById('certType').value;
+      const name = getApplicantNameByType(t).trim();
+      if (!name) return showToast('कृपया आधी अर्जदाराचे / मालकाचे नाव भरा.', 'error');
+      try {
+        const svcMap = {
+          marriage: 'marriage',
+          birth: 'birth',
+          death: 'death',
+          yenebaki: 'yenebaki',
+          namuna8: 'namuna8',
+          niradhar: 'niradhar',
+          self_decl: 'residence',
+          rts_form: 'other'
+        };
+        const mappedId = svcMap[t] || 'other';
+        const svc = (typeof getServiceById === 'function' && getServiceById(mappedId)) || { id: mappedId, fee: 50 };
+
+        // Store only active fields cleanly
+        const extraData = {};
+        (FIELDS[t] || []).forEach(([id]) => { extraData[id] = vals[id] || ''; });
+
+        const res = await apiPost({
+          action: 'submit',
+          serviceId: svc.id,
+          service: document.getElementById('certType').selectedOptions[0].textContent,
+          name,
+          mobile: vals.phone || '',
+          address: vals.addr || vals.husbandAddrMr || vals.villageMr || vals.gpMr || 'कर्नाळ',
+          utr: 'DIRECT-COUNTER',
+          fee: Number(vals.feeAmt || svc.fee || 50),
+          screenshotBase64: '',
+          extra: extraData
+        });
+        if (!res.ok) throw new Error(res.error);
+        document.getElementById('fAppNo').value = res.record.appNo;
+        if ('certNo' in vals) vals.certNo = res.record.appNo;
+        buildFields();
+        renderCert();
+        showToast('✅ नोंदवले! QR ID: ' + res.record.appNo, 'success');
       } catch (err) {
         showToast('❌ ' + err.message, 'error');
       }
@@ -349,48 +527,72 @@ rts_form: [
     function renderCert() {
       const t = document.getElementById('certType').value;
       const appNo = (document.getElementById('fAppNo').value || 'GP-2026-0000').trim();
-      const v = k => escHtml(vals[k] || '______________');
+      const v = (k, fb = '______________') => escHtml((vals[k] !== undefined && String(vals[k]).trim() !== '') ? vals[k] : fb);
+      const vt = (k) => escHtml(vals[k] || '');
       let html = '';
 
       if (t === 'marriage') {
+        // Matches PDF Page 1: नमुना "ई" / form no. E
         html = `
-          <div class="top-photos">
-            <div class="photo-box">${photos.p1 ? `<img src="${photos.p1}">` : 'पती फोटो'}</div>
-            <div class="emblem-center">
-              <div class="emblem-mark">🏛️</div>
-              <div class="motto">सत्यमेव जयते • महाराष्ट्र शासन</div>
-              <div style="font-size:11.5px;">(भाग चार-ब) महाराष्ट्र शासन राजपत्र मे २०, १९९९ / वैशाख ३०, शके १९२१</div>
-              <div style="font-weight:700; font-size:13px;">नमुना "ई" / FORM "E"</div>
+          <div class="marriage-top-grid">
+            <div class="marriage-photo-cell">
+              ${photos.p1 ? `<img src="${photos.p1}" alt="Husband Photo">` : '<div class="marriage-photo-placeholder">फोटो</div>'}
             </div>
-            <div class="photo-box">${photos.p2 ? `<img src="${photos.p2}">` : 'पत्नी फोटो'}</div>
+            <div class="marriage-emblem-cell">
+              <div class="emblem-mark">🏛️</div>
+              <div class="motto">सत्यमेव जयते</div>
+            </div>
+            <div class="marriage-photo-cell">
+              ${photos.p2 ? `<img src="${photos.p2}" alt="Wife Photo">` : '<div class="marriage-photo-placeholder">फोटो</div>'}
+            </div>
           </div>
-          <div class="cert-hdr">
-            <div class="title-mr">विवाह नोंदणीचे प्रमाणपत्र</div>
-            <div class="title-en">CERTIFICATE OF REGISTRATION OF MARRIAGE [Section 6(1) & Rule 5]</div>
+          <div class="cert-hdr" style="margin-bottom:8px;">
+            <div class="gov">महाराष्ट्र शासन</div>
+            <div class="sub">(भाग चार- ब) महाराष्ट्र शासन राजपत्र मे २०, १९९९ / वैशाख ३०, शके १९२१</div>
+            <div style="font-weight:700; font-size:13.5px; margin-top:2px;">नमुना “ई” &nbsp; form no. E</div>
+            <div class="title-mr">विवाह नोंदणीचे प्रमाणपत्र &nbsp; CERTIFICATE OF REGISTRATION OF MARRIAGE</div>
+            <div class="sub">[पहा कलम ६(१) आणि नियम ५] (see section 6[1][e] and rule 5)</div>
           </div>
           <div class="meta-row">
-            <span>जावक क्र.: ${v('jawakNo')}</span>
-            <span>दा. क्र. / Cert No.: ${v('certNo')}</span>
+            <span>जावक क्र.: ${v('jawakNo', '________')}</span>
+            <span>दा. क्र. / Cert No.: ${v('certNo', '________')}</span>
           </div>
-          <div class="cert-body">
-            <p>प्रमाणित करण्यात येते की, / Certified that the marriage between</p>
-            <p><strong>पतीचे नाव:</strong> ${v('husbandMr')} (आधार क्र.: ${v('husbandAadhaar')}) राहणार: ${v('husbandAddrMr')} <strong>आणि</strong><br>
-               <strong>Husband Name:</strong> ${v('husbandEn')} (Aadhaar: ${v('husbandAadhaar')}) Residing at ${v('husbandAddrEn')} <strong>and</strong></p>
-            <p><strong>पत्नीचे नाव:</strong> ${v('wifeMr')} (आधार क्र.: ${v('wifeAadhaar')}) राहणार: ${v('wifeAddrMr')}<br>
-               <strong>Wife Name:</strong> ${v('wifeEn')} (Aadhaar: ${v('wifeAadhaar')}) Residing at ${v('wifeAddrEn')}</p>
-            <p>यांचा विवाह दिनांक <strong>${v('mDate')}</strong> रोजी <strong>${v('mPlaceMr')}</strong> येथे (ठिकाणी) विधी संपन्न झाला.<br>
-               Solemnized on Marriage Date: <strong>${v('mDate')}</strong> at <strong>${v('mPlaceEn')}</strong>.</p>
-            <p>त्यांची महाराष्ट्र विवाह मंडळाचे विनियमन आणि विवाह नोंदणी विधेयक, १९९८ अन्वये ठेवण्यात आलेल्या नोंदवहीच्या खंड क्र. <strong>${v('volNo')}</strong> च्या अनुक्रमांक <strong>${v('serNo')}</strong> वर दिनांक <strong>${v('regDate')}</strong> रोजी माझ्याकडून नोंदणी करण्यात आली आहे.<br>
-               Registered under the Maharashtra Regulation of Marriage Bureaus and Registration of Marriages Act 1998, Volume No. <strong>${v('volNo')}</strong>, Serial No. <strong>${v('serNo')}</strong> on <strong>${v('regDate')}</strong>.</p>
-            <p><b>ठिकाण / Place:</b> कर्नाळ / Karnal &nbsp;&nbsp; | &nbsp;&nbsp; <b>दिनांक / Date:</b> ${v('issueDate')}</p>
+          <div class="cert-body" style="line-height:1.85;">
+            <p>प्रमाणित करण्यात येते की, Certified that the marriage between</p>
+            <p>
+              पतीचे नाव: <span class="dotted-val" style="min-width:210px;">${v('husbandMr', '')}</span> &nbsp; आधारकार्ड क्र.: <span class="dotted-val" style="min-width:130px;">${v('husbandAadhaar', '')}</span><br>
+              Husband Name: <span class="dotted-val" style="min-width:190px;">${v('husbandEn', '')}</span> &nbsp; Aadhaar Card Number: <span class="dotted-val" style="min-width:120px;">${v('husbandAadhaar', '')}</span><br>
+              राहणार: <span class="dotted-val" style="min-width:340px;">${v('husbandAddrMr', '')}</span> &nbsp; <b>आणि</b><br>
+              Residing at: <span class="dotted-val" style="min-width:320px;">${v('husbandAddrEn', '')}</span> &nbsp; <b>and</b>
+            </p>
+            <p>
+              पत्नीचे नाव: <span class="dotted-val" style="min-width:205px;">${v('wifeMr', '')}</span> &nbsp; आधारकार्ड क्र.: <span class="dotted-val" style="min-width:130px;">${v('wifeAadhaar', '')}</span><br>
+              Wife Name: <span class="dotted-val" style="min-width:205px;">${v('wifeEn', '')}</span> &nbsp; Aadhaar Card Number: <span class="dotted-val" style="min-width:120px;">${v('wifeAadhaar', '')}</span><br>
+              राहणार: <span class="dotted-val" style="min-width:340px;">${v('wifeAddrMr', '')}</span><br>
+              Residing at: <span class="dotted-val" style="min-width:320px;">${v('wifeAddrEn', '')}</span>
+            </p>
+            <p>
+              यांचा विवाह दिनांक: <span class="dotted-val">${v('mDate', '')}</span> रोजी <span class="dotted-val" style="min-width:220px;">${v('mPlaceMr', '')}</span> येथे (ठिकाणी)<br>
+              Solemnized on <span class="dotted-val">${v('mDate', '')}</span> at <span class="dotted-val" style="min-width:220px;">${v('mPlaceEn', '')}</span><br>
+              विधी संपन्न झाला. त्यांची महाराष्ट्र विवाह मंडळाचे विनियमन आणि विवाह नोंदणी विधेयक, १९९८<br>
+              Register of marriage maintained under the Maharashtra Regulation of Marriage Bureaus and Registration of Marriages Act 1998.
+            </p>
+            <p>
+              अन्वये ठेवण्यात आलेल्या नोंदवहीच्या खंड क्रमांक <span class="dotted-val" style="min-width:70px;">${v('volNo', '')}</span> च्या अनुक्रमांक <span class="dotted-val" style="min-width:70px;">${v('serNo', '')}</span> वर<br>
+              of volume <span class="dotted-val" style="min-width:70px;">${v('volNo', '')}</span> serial No. <span class="dotted-val" style="min-width:70px;">${v('serNo', '')}</span><br>
+              दिनांक: <span class="dotted-val">${v('regDate', '')}</span> रोजी माझ्याकडून नोंदणी करण्यात आली आहे.<br>
+              On <span class="dotted-val">${v('regDate', '')}</span> registered by me.
+            </p>
+            <p>ठिकाण / Place: <span class="dotted-val">${v('issuePlace', '')}</span> &nbsp;&nbsp;&nbsp; Date / दिनांक: <span class="dotted-val">${v('issueDate', '')}</span></p>
           </div>
           <div class="cert-footer-zone">
             ${qrBlock(appNo)}
             <div class="sign-area">
               <div class="sign-blank"></div>
-              <strong>निबंधक / विवाह नोंदणी तथा ग्रामसेवक / ग्रामपंचायत अधिकारी</strong><br>
-              ग्रामपंचायत: कर्नाळ, ता. मिरज, जि. सांगली<br>
-              <span style="font-size:11px;">Registrar of Marriage / Gramsevak, Karnal</span>
+              <strong>निबंधक विवाह नोंदणी तथा Registrar of Marriage</strong><br>
+              ग्रामसेवक / ग्रामविकास अधिकारी<br>
+              Gramsevak / Village Development Officer<br>
+              ग्रामपंचायत ${v('issuePlace', 'कर्नाळ')} Grampanchayat
             </div>
           </div>
           ${disclaimerLine()}`;
@@ -441,72 +643,215 @@ rts_form: [
           </div>
           ${disclaimerLine()}`;
       } else if (t === 'yenebaki') {
+        // Matches PDF Page 2: थकबाकी नसल्याचे प्रमाणपत्र / No dues certificate
         html = `
+          <div class="gp-top-line">
+            ग्रामपंचायत कार्यालय <span class="dotted-val">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:85px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:85px;">${v('distMr', '')}</span><br>
+            Grampanchayat office <span class="dotted-val">${v('gpEn', '')}</span> Tal. <span class="dotted-val" style="min-width:85px;">${v('talEn', '')}</span> Dist. <span class="dotted-val" style="min-width:85px;">${v('distEn', '')}</span>
+          </div>
           <div class="cert-hdr">
-            <div style="font-size:26px;">🏛️</div>
-            <div class="gov">ग्रामपंचायत कार्यालय कर्नाळ, ता. मिरज, जि. सांगली - ४१६३०४</div>
-            <div class="sub">Grampanchayat Office Karnal, Tal. Miraj, Dist. Sangli</div>
-            <div class="title-mr">थकबाकी नसल्याचे प्रमाणपत्र / No Dues Certificate</div>
+            <div class="title-mr">थकबाकी नसल्याचे प्रमाणपत्र &nbsp; No dues certificate</div>
           </div>
-          <div class="meta-row"><span>जा. क्र. / Dispatch No.: ${v('jawakNo')}</span><span>दिनांक / Date: ${v('issueDate')}</span></div>
-          <div class="cert-body" style="margin-top:16px; line-height:2;">
-            <p>सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी, ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली यांजकडून दाखला देण्यात येतो की, श्री./श्रीमती <strong>${v('name')}</strong> (आधार क्र.: ${v('aadhaar')}) हे मौजे <strong>${v('village')}</strong> येथील कायमचे रहिवासी असून त्यांच्याकडे ग्रामपंचायतीची कोणत्याही प्रकारची थकबाकी नाही. (मिळकत/पावती क्र.: <strong>${v('propertyNo')}</strong>).</p>
-            <p>This is to certify that Mr./Mrs. <strong>${v('name')}</strong> is a permanent resident of <strong>${v('village')}</strong>, Tal. Miraj, Dist. Sangli and he/she has no balance due towards Grampanchayat. Issued on request of applicant.</p>
+          <div class="dispatch-row">
+            <div>जा.क्र.: <span class="dotted-val" style="min-width:95px;">${v('jawakNo', '')}</span><br>Dispatch no.: <span class="dotted-val" style="min-width:80px;">${v('jawakNo', '')}</span></div>
+            <div>दिनांक: <span class="dotted-val" style="min-width:95px;">${v('issueDate', '')}</span><br>Date: <span class="dotted-val" style="min-width:95px;">${v('issueDate', '')}</span></div>
           </div>
-          <div class="cert-footer-zone">
+          <div class="cert-body" style="line-height:2.05;">
+            <p>सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी ग्रामपंचायत <span class="dotted-val">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:85px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:85px;">${v('distMr', '')}</span></p>
+            <p>Sarpanch / Gramsevak / Village Development Officer, Grampanchayat <span class="dotted-val">${v('gpEn', '')}</span> Tal. <span class="dotted-val" style="min-width:85px;">${v('talEn', '')}</span> Dist. <span class="dotted-val" style="min-width:85px;">${v('distEn', '')}</span></p>
+            <p>यांजकडून दाखला देण्यात येतो की, श्री./श्रीमती <span class="dotted-val" style="min-width:260px;">${v('nameMr', '')}</span></p>
+            <p>Is issuing the certificate that Mr./Mrs. <span class="dotted-val" style="min-width:250px;">${v('nameEn', '')}</span></p>
+            <p>आधारकार्ड क्र.: <span class="dotted-val" style="min-width:160px;">${v('aadhaar', '')}</span> &nbsp; Aadhaar Card Number: <span class="dotted-val" style="min-width:150px;">${v('aadhaar', '')}</span></p>
+            <p>हे/ह्या मौजे <span class="dotted-val">${v('villageMr', '')}</span> ता. <span class="dotted-val" style="min-width:85px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:85px;">${v('distMr', '')}</span> महाराष्ट्र येथील कायमचे रहिवासी असून</p>
+            <p>Is a permanent resident of <span class="dotted-val">${v('villageEn', '')}</span> Tal. <span class="dotted-val" style="min-width:85px;">${v('talEn', '')}</span> Dist. <span class="dotted-val" style="min-width:85px;">${v('distEn', '')}</span>, Maharashtra</p>
+            <p>त्यांच्याकडे ग्रामपंचायतीची कोणत्याही प्रकारची थकबाकी नाही.${vals.propertyNo ? ` (मिळकत/पावती क्र.: <strong>${escHtml(vals.propertyNo)}</strong>)` : ''} And he/she has no balance due towards Grampanchayat.</p>
+            <p>सदर दाखला त्यांचे विनंती अर्जानुसार देण्यात येत आहे. Certificate is issued on request of applicant.</p>
+          </div>
+          <div style="margin-top:26px; display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+              ठिकाण: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span><br><br>
+              Place: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span>
+            </div>
+            <div class="sign-area">
+              <div class="sign-blank"></div>
+              <strong>सही व शिक्का Signature with stamp</strong><br>
+              सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी
+            </div>
+          </div>
+          <div class="cert-footer-zone" style="padding-top:18px;">
             ${qrBlock(appNo)}
-            <div class="sign-area"><div class="sign-blank"></div><strong>सही व शिक्का / Signature with Stamp</strong><br>सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी</div>
+            <div style="font-size:11px; color:#555;">दिनांक / Date: ${v('issueDate', '')}</div>
           </div>
           ${disclaimerLine()}`;
       } else if (t === 'niradhar') {
+        // Matches PDF Page 4: निराधार असल्याचा दाखला / Certificate of Niradhar
+        const pron = document.getElementById('niradharGender').value === 'he' ? 'he' : 'she';
         html = `
+          <div class="gp-top-line">
+            ग्रामपंचायत कार्यालय <span class="dotted-val">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:85px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:85px;">${v('distMr', '')}</span><br>
+            Grampanchayat office <span class="dotted-val">${v('gpEn', '')}</span> Tal. <span class="dotted-val" style="min-width:85px;">${v('talEn', '')}</span> Dist. <span class="dotted-val" style="min-width:85px;">${v('distEn', '')}</span>
+          </div>
           <div class="cert-hdr">
-            <div style="font-size:26px;">🏛️</div>
-            <div class="gov">ग्रामपंचायत कार्यालय कर्नाळ, ता. मिरज, जि. सांगली</div>
-            <div class="title-mr">निराधार असल्याचा दाखला / Certificate of Niradhar</div>
+            <div class="title-mr">निराधार असल्याचा दाखला &nbsp; Certificate of Niradhar</div>
           </div>
-          <div class="meta-row"><span>जा. क्र. / Dispatch No.: ${v('jawakNo')}</span><span>दिनांक / Date: ${v('issueDate')}</span></div>
-          <div class="cert-body" style="margin-top:16px; line-height:2;">
-            <p>सरपंच / ग्रामसेवक, ग्रामपंचायत कर्नाळ यांजकडून दाखला देण्यात येतो की, श्री./श्रीमती <strong>${v('name')}</strong> (आधार क्र.: ${v('aadhaar')}), हे ग्रामपंचायत <strong>${v('village')}</strong>, ता. मिरज, जि. सांगली येथील रहिवासी असून स्थानिक चौकशीच्या आधारे निराधार असल्याचा दाखला त्यांचे विनंती अर्जनुसार देण्यात येत आहे.</p>
-            <p>Certified that as per the local level enquiry, the applicant is Niradhar. This certificate is issued on request of the applicant.</p>
+          <div class="dispatch-row">
+            <div>जा.क्र.: <span class="dotted-val" style="min-width:95px;">${v('jawakNo', '')}</span><br>Dispatch no.: <span class="dotted-val" style="min-width:80px;">${v('jawakNo', '')}</span></div>
+            <div>दिनांक: <span class="dotted-val" style="min-width:95px;">${v('issueDate', '')}</span><br>Date: <span class="dotted-val" style="min-width:95px;">${v('issueDate', '')}</span></div>
           </div>
-          <div class="cert-footer-zone">
+          <div class="cert-body" style="line-height:2.05;">
+            <p>सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी ग्रामपंचायत <span class="dotted-val">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:85px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:85px;">${v('distMr', '')}</span></p>
+            <p>Sarpanch / Gramsevak / Village Development Officer, Grampanchayat <span class="dotted-val">${v('gpEn', '')}</span> Tal. <span class="dotted-val" style="min-width:85px;">${v('talEn', '')}</span> Dist. <span class="dotted-val" style="min-width:85px;">${v('distEn', '')}</span></p>
+            <p>यांजकडून दाखला देण्यात येतो की, श्री./श्रीमती <span class="dotted-val" style="min-width:260px;">${v('nameMr', '')}</span></p>
+            <p>Is issuing the certificate to Mr./Mrs. <span class="dotted-val" style="min-width:250px;">${v('nameEn', '')}</span></p>
+            <p>आधारकार्ड क्र.: <span class="dotted-val" style="min-width:160px;">${v('aadhaar', '')}</span> &nbsp; Aadhaar Card Number: <span class="dotted-val" style="min-width:150px;">${v('aadhaar', '')}</span></p>
+            <p>हे/ह्या ग्रामपंचायत <span class="dotted-val">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:85px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:85px;">${v('distMr', '')}</span> महाराष्ट्र</p>
+            <p>Of Grampanchayat <span class="dotted-val">${v('gpEn', '')}</span> Tal. <span class="dotted-val" style="min-width:85px;">${v('talEn', '')}</span> Dist. <span class="dotted-val" style="min-width:85px;">${v('distEn', '')}</span>, Maharashtra</p>
+            <p>येथील रहिवासी असून स्थानिक चौकशीच्या आधारे निराधार असल्याचा दाखला त्यांचे विनंती अर्जानुसार देण्यात येत आहे.</p>
+            <p>Is a resident and certified that as per the local level enquiry, ${pron} is Niradhar. Certificate is issued on request of applicant.</p>
+          </div>
+          <div style="margin-top:26px; display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+              ठिकाण: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span><br><br>
+              Place: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span>
+            </div>
+            <div class="sign-area">
+              <div class="sign-blank"></div>
+              <strong>सही व शिक्का Signature with stamp</strong><br>
+              ग्रामसेवक / ग्रामविकास अधिकारी<br>
+              Gramsevak / Village Development Officer
+            </div>
+          </div>
+          <div class="cert-footer-zone" style="padding-top:18px;">
             ${qrBlock(appNo)}
-            <div class="sign-area"><div class="sign-blank"></div><strong>सही व शिक्का / Signature with Stamp</strong><br>ग्रामसेवक / ग्रामविकास अधिकारी</div>
+            <div style="font-size:11px; color:#555;">दिनांक / Date: ${v('issueDate', '')}</div>
           </div>
           ${disclaimerLine()}`;
-        } else if (t === 'namuna8') {
-  html = `
-    <div class="meta-row" style="border-top:none;"><span>नमुना नं. ८</span><span>सन ${v('yearRange')} या वर्षासाठी कर आकारणी नोंदवही उतारा</span></div>
-    <div class="cert-hdr"><div class="gov">कार्यालय ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</div><div class="title-mr">मालमत्ता कर आकारणी नोंदवही (नमुना ८ उतारा)</div></div>
-    <table class="fam-tbl">
-      <tr><th>रस्त्याचे नाव</th><th>सिटी सर्व्हे क्र.</th><th>मालमत्ता क्र.</th><th>मालकाचे नाव</th><th>भोगवटादार</th><th>वर्णन</th><th>क्षेत्रफळ</th></tr>
-      <tr><td>${v('street')}</td><td>${v('surveyNo')}</td><td>${v('propNo')}</td><td><b>${v('ownerName')}</b></td><td>${v('occupierName')}</td><td>${v('propDesc')}</td><td>${v('area')}</td></tr>
-    </table>
-    <table class="fam-tbl" style="margin-top:14px;">
-      <tr><th>भांडवली मूल्य (रु.)</th><th>घरपट्टी कर</th><th>दिवाबत्ती कर</th><th>आरोग्य कर</th><th>पाणीपट्टी कर</th><th>एकूण कर (रु.)</th></tr>
-      <tr><td>${v('capValue')}</td><td>${v('houseTax')}</td><td>${v('lightTax')}</td><td>${v('healthTax')}</td><td>${v('waterTax')}</td><td><b>${v('totalTax')}</b></td></tr>
-    </table>
-    <p style="margin-top:12px;">दिनांक: ${v('issueDate')} | अर्ज क्र.: ${escHtml(appNo)}</p>
-    <div class="cert-footer-zone">${qrBlock(appNo)}<div class="sign-area"><div class="sign-blank"></div><strong>सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी</strong><br>ग्रामपंचायत कर्नाळ</div></div>
-    ${disclaimerLine()}`;
-} else if (t === 'rts_form') {
-  html = `
-    <div class="cert-hdr"><div class="title-mr">महाराष्ट्र लोकसेवा हक्क अधिनियम - २०१५ अंतर्गत अर्जाचा नमुना</div></div>
-    <div class="meta-row"><span>अर्ज नोंदणी क्र.: ${escHtml(appNo)}</span><span>दिनांक: ${v('issueDate')}</span></div>
-    <div class="cert-body" style="line-height:1.9;">
-      <p><b>प्रति,</b> सरपंच / ग्रामसेवक / निबंधक, ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</p>
-      <p><b>अर्जदाराचे नाव:</b> ${v('name')} | <b>दूरध्वनी:</b> ${v('phone')}<br><b>पत्ता:</b> ${v('addr')}</p>
-      <p><b>विषय:</b> महाराष्ट्र लोकसेवा हक्क अधिनियम - २०१५ अंतर्गत <b>${v('reqCert')}</b> मिळणेबाबत.</p>
-      <p>महोदय, मी खालील स्वाक्षरी करणार वरील पत्त्यावर राहत असून मला <b>${v('reqCert')}</b> (तपशील: ${v('reqDetail')}) आवश्यक आहे. सदर दाखल्याकरिता आवश्यक शुल्क रु. <b>${v('feeAmt')}</b> भरण्यास तयार आहे. तरी दाखला मिळावा ही विनंती.</p>
-      <p style="margin-top:26px; text-align:right;">आपला विश्वासू,<br>_____________________<br>अर्जदाराची सही (${v('name')})</p>
-    </div>
-    <div style="border-top:2px dashed #000; margin:18px 0; padding-top:12px;">
-      <h4 style="text-align:center; text-decoration:underline;">पोच (पोचपावती)</h4>
-      <p style="line-height:1.9;">श्री./श्रीमती <b>${v('name')}</b> यांचा <b>${v('reqCert')}</b> मागणी अर्ज दिनांक <b>${v('issueDate')}</b> रोजी प्राप्त झाला.<br>अर्ज नोंदणी क्र.: <b>${escHtml(appNo)}</b></p>
-    </div>
-    <div class="cert-footer-zone">${qrBlock(appNo)}<div class="sign-area"><div class="sign-blank"></div><strong>पदनिर्देशित अधिकारी</strong><br>ग्रामपंचायत कर्नाळ</div></div>
-    ${disclaimerLine()}`;
+      } else if (t === 'namuna8') {
+        // Matches PDF Page 3: नमुना नं. ८ (27 columns Landscape Register)
+        html = `
+          <div class="n8-header-row">
+            <div class="n8-box">नमुना नं. ८</div>
+            <div style="text-align:center; flex:1; padding:0 12px;">
+              <div style="font-size:14px;">सन <span class="dotted-val" style="min-width:85px;">${v('yearFrom', '')}</span> ते <span class="dotted-val" style="min-width:85px;">${v('yearTo', '')}</span> या वर्षासाठी कर आकारणी नोंदवही</div>
+              <div style="margin-top:3px;">कार्यालय ग्रामपंचायत <span class="dotted-val" style="min-width:120px;">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:90px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:90px;">${v('distMr', '')}</span></div>
+            </div>
+            <div class="n8-box">पान क्र. ${v('pageNo', '____')}</div>
+          </div>
+
+          <!-- Table 1: Columns 1 to 12 -->
+          <table class="n8-tbl">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:4%;">अ.क्र</th>
+                <th rowspan="2" style="width:9%;">रस्त्याचे नाव</th>
+                <th rowspan="2" style="width:7%;">सिटी सर्व्हे क्र.</th>
+                <th rowspan="2" style="width:7%;">मालमत्ता क्र.</th>
+                <th rowspan="2" style="width:13%;">मालकाचे नाव</th>
+                <th rowspan="2" style="width:12%;">भोगवटादाराचे नाव</th>
+                <th rowspan="2" style="width:11%;">मालमत्तेचे वर्णन</th>
+                <th rowspan="2" style="width:7%;">मिळकत बांधकामाचे वर्ष</th>
+                <th rowspan="2" style="width:9%;">क्षेत्रफळ<br>चौ. फूट / चौ.मी.</th>
+                <th colspan="3" style="width:21%;">रेडिरेकनर दर प्रति चौ.मी. (रुपये)</th>
+              </tr>
+              <tr>
+                <th>जमीन</th>
+                <th>इमारत</th>
+                <th>बांधकाम</th>
+              </tr>
+              <tr class="n8-colnum">
+                <td>१</td><td>२</td><td>३</td><td>४</td><td>५</td><td>६</td>
+                <td>७</td><td>८</td><td>९</td><td>१०</td><td>११</td><td>१२</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="n8-data-row">
+                <td>${vt('srNo')}</td>
+                <td>${vt('street')}</td>
+                <td>${vt('surveyNo')}</td>
+                <td><b>${vt('propNo')}</b></td>
+                <td><b>${vt('ownerName')}</b></td>
+                <td>${vt('occupierName')}</td>
+                <td>${vt('propDesc')}</td>
+                <td>${vt('buildYear')}</td>
+                <td>${vt('area')}</td>
+                <td>${vt('rrLand')}</td>
+                <td>${vt('rrBuilding')}</td>
+                <td>${vt('rrConst')}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Table 2: Columns 13 to 27 -->
+          <table class="n8-tbl">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:5%;">घसारा दर</th>
+                <th rowspan="2" style="width:7%;">इमारतीच्या वापरानुसार भारांक</th>
+                <th rowspan="2" style="width:8%;">भांडवली मूल्य (रुपये)</th>
+                <th rowspan="2" style="width:5%;">कराचा दर (पैसे)</th>
+                <th colspan="5" style="width:29%;">कराची रक्कम रुपये</th>
+                <th colspan="5" style="width:29%;">अपिलाचे निकाल आणि त्यानंतर केलेले फेरफार</th>
+                <th rowspan="2" style="width:17%;">नंतर वाढ किंवा घट झाल्याच्या बाबतीत आदेशाच्या संदर्भासह शेरा (टीप:- शेरा व दुरुस्त्या सरपंचाने अनुप्रमाणित कराव्यात.)</th>
+              </tr>
+              <tr>
+                <th>घरपट्टी कर</th><th>दिवाबत्ती कर</th><th>आरोग्य कर</th><th>पाणीपट्टी कर</th><th>एकूण</th>
+                <th>घरपट्टी कर</th><th>दिवाबत्ती कर</th><th>आरोग्य कर</th><th>पाणीपट्टी कर</th><th>एकूण</th>
+              </tr>
+              <tr class="n8-colnum">
+                <td>१३</td><td>१४</td><td>१५</td><td>१६</td>
+                <td>१७</td><td>१८</td><td>१९</td><td>२०</td><td>२१</td>
+                <td>२२</td><td>२३</td><td>२४</td><td>२५</td><td>२६</td><td>२७</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="n8-data-row">
+                <td>${vt('depRate')}</td>
+                <td>${vt('useFactor')}</td>
+                <td>${vt('capValue')}</td>
+                <td>${vt('taxRate')}</td>
+                <td>${vt('houseTax')}</td>
+                <td>${vt('lightTax')}</td>
+                <td>${vt('healthTax')}</td>
+                <td>${vt('waterTax')}</td>
+                <td><b>${vt('totalTax')}</b></td>
+                <td>${vt('apHouseTax')}</td>
+                <td>${vt('apLightTax')}</td>
+                <td>${vt('apHealthTax')}</td>
+                <td>${vt('apWaterTax')}</td>
+                <td><b>${vt('apTotalTax')}</b></td>
+                <td style="text-align:left;">${vt('remarks27')}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="n8-sign-line">
+            <div>दिनांक: ${v('issueDate', '____/____/20____')}</div>
+            <div>सरपंच</div>
+            <div>ग्रामसेवक / ग्रामविकास अधिकारी ग्रा.पं. <span class="dotted-val" style="min-width:120px;">${v('gpMr', '')}</span></div>
+          </div>
+
+          <div class="cert-footer-zone">
+            ${qrBlock(appNo)}
+            <div style="font-size:10.5px; text-align:right;">अर्ज क्र.: <b>${escHtml(appNo)}</b></div>
+          </div>
+          ${disclaimerLine()}`;
+      } else if (t === 'rts_form') {
+        html = `
+          <div class="cert-hdr"><div class="title-mr">महाराष्ट्र लोकसेवा हक्क अधिनियम - २०१५ अंतर्गत अर्जाचा नमुना</div></div>
+          <div class="meta-row"><span>अर्ज नोंदणी क्र.: ${escHtml(appNo)}</span><span>दिनांक: ${v('issueDate')}</span></div>
+          <div class="cert-body" style="line-height:1.9;">
+            <p><b>प्रति,</b> सरपंच / ग्रामसेवक / निबंधक, ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</p>
+            <p><b>अर्जदाराचे नाव:</b> ${v('name')} | <b>दूरध्वनी:</b> ${v('phone')}<br><b>पत्ता:</b> ${v('addr')}</p>
+            <p><b>विषय:</b> महाराष्ट्र लोकसेवा हक्क अधिनियम - २०१५ अंतर्गत <b>${v('reqCert')}</b> मिळणेबाबत.</p>
+            <p>महोदय, मी खालील स्वाक्षरी करणार वरील पत्त्यावर राहत असून मला <b>${v('reqCert')}</b> (तपशील: ${v('reqDetail')}) आवश्यक आहे. सदर दाखल्याकरिता आवश्यक शुल्क रु. <b>${v('feeAmt')}</b> भरण्यास तयार आहे. तरी दाखला मिळावा ही विनंती.</p>
+            <p style="margin-top:26px; text-align:right;">आपला विश्वासू,<br>_____________________<br>अर्जदाराची सही (${v('name')})</p>
+          </div>
+          <div style="border-top:2px dashed #000; margin:18px 0; padding-top:12px;">
+            <h4 style="text-align:center; text-decoration:underline;">पोच (पोचपावती)</h4>
+            <p style="line-height:1.9;">श्री./श्रीमती <b>${v('name')}</b> यांचा <b>${v('reqCert')}</b> मागणी अर्ज दिनांक <b>${v('issueDate')}</b> रोजी प्राप्त झाला.<br>अर्ज नोंदणी क्र.: <b>${escHtml(appNo)}</b></p>
+          </div>
+          <div class="cert-footer-zone">${qrBlock(appNo)}<div class="sign-area"><div class="sign-blank"></div><strong>पदनिर्देशित अधिकारी</strong><br>ग्रामपंचायत कर्नाळ</div></div>
+          ${disclaimerLine()}`;
       } else {
         const sTit = document.getElementById('selfType').value;
         let line = 'येथील कायम/तात्पुरते रहिवासी आहे.';
@@ -550,34 +895,6 @@ rts_form: [
     renderCert();
     const qp = new URLSearchParams(window.location.search).get('appNo');
     if (qp) loadFromSheet(qp);
-    async function saveDirectToSheet() {
-  const t = document.getElementById('certType').value;
-  const name = vals.husbandMr || vals.childMr || vals.decMr || vals.ownerName || vals.name || '';
-  if (!name.trim()) return showToast('कृपया आधी अर्जदाराचे नाव भरा.', 'error');
-  try {
-    const svcMap = { marriage:'marriage', birth:'birth', death:'death', yenebaki:'yenebaki', namuna8:'namuna8', niradhar:'other', self_decl:'residence', rts_form:'other' };
-    const svc = getServiceById(svcMap[t] || 'other');
-    const res = await apiPost({
-      action: 'submit',
-      serviceId: svc.id,
-      service: document.getElementById('certType').selectedOptions[0].textContent,
-      name: name.trim(),
-      mobile: vals.phone || '',
-      address: vals.addr || vals.husbandAddrMr || vals.village || 'कर्नाळ',
-      utr: 'DIRECT-COUNTER',
-      fee: Number(vals.feeAmt || svc.fee || 50),
-      screenshotBase64: '',
-      extra: { ...vals }
-    });
-    if (!res.ok) throw new Error(res.error);
-    document.getElementById('fAppNo').value = res.record.appNo;
-    if ('certNo' in vals) vals.certNo = res.record.appNo;
-    renderCert();
-    showToast('✅ नोंदवले! QR ID: ' + res.record.appNo, 'success');
-  } catch (err) {
-    showToast('❌ ' + err.message, 'error');
-  }
-}
   </script>
 </body>
 </html>
