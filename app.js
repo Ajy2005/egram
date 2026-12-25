@@ -1,7 +1,7 @@
 /* ASSK Grampanchayat Karnal - Cloud app.js (Google Sheet + Drive + Apps Script) */
 
 const ASSK_CONFIG = {
-  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbx13_9e_coHWjmeEkTfLS7d2WARhoRjp8mj1qmQOKiriCvnWGAeBiaIacABBUdAuOmr/exec',
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycby-P0fO1CDfGhksY-5vEvBqr_ihNLkB3MYbqQA2b2NIHJUB7u-W9qK_W24Nsxs8-G6c/exec',
   sessionKey: 'gp_karnal_cloud_session',
   upiId: 'gpkarnal@upi',
   panchayatName: 'ग्रामपंचायत कर्नाळ',
