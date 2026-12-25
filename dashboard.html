@@ -1,99 +1,615 @@
+html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Operator Dashboard - ASSK Karnal</title>
+  <title>ऑपरेटर डॅशबोर्ड - ASSK कर्नाळ</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="gov-strip"></div>
 
   <div class="dash-layout">
+    <!-- Sidebar -->
     <aside class="sidebar">
-      <div class="sidebar-brand">
-        <h2>ASSK Panel</h2>
-        <p>Grampanchayat Karnal</p>
+      <div class="sidebar-head">
+        <h2>🏛️ ASSK कर्नाळ</h2>
+        <p>ऑपरेटर नियंत्रण पॅनेल</p>
       </div>
-      <button class="nav-link active" data-tab="overview">Mukhya Dashboard</button>
-      <button class="nav-link" data-tab="mandhan">Mandhan Patra</button>
-      <button class="nav-link" data-tab="tax">Namuna 8 / Kar Nondi</button>
-      <button class="nav-link" data-tab="letterhead">Letterhead / Dakhale</button>
-      <button class="nav-link" id="logoutBtn" style="margin-top:auto; background:#7f1d1d; color:#fff;">Logout</button>
+      <div class="sidebar-menu">
+        <button class="side-btn active" onclick="switchTab('applications', this)">📊 डॅशबोर्ड व अर्ज</button>
+        <button class="side-btn" onclick="switchTab('letterhead', this)">📜 विवाह / दाखला मसुदा</button>
+        <button class="side-btn" onclick="switchTab('newentry', this)">➕ नवीन काउंटर अर्ज</button>
+        <button class="side-btn" onclick="switchTab('reports', this)">📈 अहवाल व CSV</button>
+        <button class="side-btn" onclick="switchTab('portals', this)">🌐 शासकीय पोर्टल्स</button>
+        <button class="side-btn" onclick="switchTab('settings', this)">⚙️ सेटिंग्ज</button>
+        <a href="index.html" class="side-btn">🏠 नागरिक पोर्टल पहा</a>
+      </div>
+      <button class="side-btn side-logout" onclick="logoutOperator()">🚪 बाहेर पडा (Log Out)</button>
     </aside>
 
+    <!-- Main Area -->
     <main class="dash-main">
-      <header class="dash-header">
+      <!-- Topbar -->
+      <header class="dash-topbar">
         <div>
-          <h2 id="pageTitle">Mukhya Dashboard</h2>
-          <small style="color:#64748b;">Swagat, <strong id="userName">Operator</strong> (<span id="userRole">ASSK</span>)</small>
+          <h2 id="dashTitle" style="color:var(--navy); font-size:21px;">पेमेंट व्हेरिफिकेशन व अर्ज व्यवस्थापन</h2>
+          <small style="color:var(--muted);" id="todayDate"></small>
         </div>
-        <div id="todayDate" style="font-weight:600; color:#1e3a8a;"></div>
+        <div class="user-chip">
+          <div class="user-avatar" id="userInitial">A</div>
+          <div>
+            <div id="operatorName" style="line-height:1.1;">ऑपरेटर</div>
+            <small id="operatorRole" style="color:var(--muted);">ASSK</small>
+          </div>
+        </div>
       </header>
 
-      <!-- Overview Tab -->
-      <section id="tab-overview" class="tab-panel">
-        <div class="grid">
+      <!-- TAB 1: APPLICATIONS -->
+      <section id="tab-applications" class="dash-tab">
+        <div class="stats-grid" style="margin-bottom:20px;">
           <div class="stat-card">
-            <div class="stat-label">Kendra</div>
-            <div class="stat-value">Gra. Pan. Karnal</div>
-          </div>
-          <div class="stat-card green">
-            <div class="stat-label">System Status</div>
-            <div class="stat-value">Active</div>
+            <div><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">एकूण अर्ज</div></div>
+            <div class="stat-ico">📁</div>
           </div>
           <div class="stat-card orange">
-            <div class="stat-label">Tantrik Sahakarya</div>
-            <div class="stat-value">Ajay Creation</div>
+            <div><div class="stat-num" id="statPending">0</div><div class="stat-lbl">पेमेंट प्रलंबित</div></div>
+            <div class="stat-ico">⏳</div>
+          </div>
+          <div class="stat-card green">
+            <div><div class="stat-num" id="statApproved">0</div><div class="stat-lbl">मंजूर झालेले</div></div>
+            <div class="stat-ico">✅</div>
+          </div>
+          <div class="stat-card purple">
+            <div><div class="stat-num" id="statMarriage">0</div><div class="stat-lbl">विवाह दाखले</div></div>
+            <div class="stat-ico">💍</div>
+          </div>
+          <div class="stat-card">
+            <div><div class="stat-num" id="statAmount">₹0</div><div class="stat-lbl">जमा शुल्क (मंजूर)</div></div>
+            <div class="stat-ico">💰</div>
           </div>
         </div>
 
-        <h3 class="section-title">Quick Portals</h3>
-        <div class="grid">
-          <a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank" class="card">
-            <h3>Aaple Sarkar Portal</h3>
-            <p>Citizen certificates ani online arj.</p>
-            <span class="tag">Ugha →</span>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+            <div class="filter-tabs" style="margin-bottom:0;">
+              <button class="filter-tab active" onclick="setAppFilter('all', this)">सर्व</button>
+              <button class="filter-tab" onclick="setAppFilter('Pending', this)">प्रलंबित</button>
+              <button class="filter-tab" onclick="setAppFilter('Approved', this)">मंजूर</button>
+              <button class="filter-tab" onclick="setAppFilter('Rejected', this)">नाकारलेले</button>
+              <button class="filter-tab" onclick="setAppFilter('marriage', this)">💍 विवाह दाखले</button>
+            </div>
+            <input type="text" id="dashSearch" class="form-control" style="max-width:260px;" placeholder="नाव, अर्ज क्र. किंवा UTR शोधा..." oninput="renderAppsTable()">
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>अर्ज क्र.</th>
+                  <th>अर्जदार</th>
+                  <th>दाखला / सेवा</th>
+                  <th>शुल्क / UTR</th>
+                  <th>स्थिती</th>
+                  <th>कृती (Actions)</th>
+                </tr>
+              </thead>
+              <tbody id="appsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LETTERHEAD / CERTIFICATE PRINT -->
+      <section id="tab-letterhead" class="dash-tab hidden">
+        <div class="card no-print" style="margin-bottom:20px;">
+          <h3 class="card-title">📜 विवाह व इतर दाखले मसुदा जनरेटर (A4 Print Ready)</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>दाखल्याचा प्रकार</label>
+              <select id="lhType" class="form-control" onchange="renderLetterheadForm()">
+                <option value="marriage">💍 विवाह नोंदणी दाखला मसुदा</option>
+                <option value="residence">🏠 रहिवासी दाखला</option>
+                <option value="yenebaki">✅ येणेबाकी नसल्याचा दाखला</option>
+                <option value="other">📄 इतर ग्रामपंचायत दाखला</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>मंजूर अर्जामधून माहिती घ्या (ऐच्छिक)</label>
+              <select id="lhFromApp" class="form-control" onchange="fillLetterheadFromApp()">
+                <option value="">-- स्वतः माहिती भरा --</option>
+              </select>
+            </div>
+          </div>
+          <div id="lhManualInputs" class="form-grid"></div>
+          <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="updateLetterheadPreview()">👁️ मसुदा अपडेट करा</button>
+            <button class="btn btn-green" onclick="window.print()">🖨️ A4 लेटरहेड प्रिंट करा</button>
+          </div>
+        </div>
+        <div id="letterheadPreview"></div>
+      </section>
+
+      <!-- TAB 3: QUICK COUNTER ENTRY -->
+      <section id="tab-newentry" class="dash-tab hidden">
+        <div class="card" style="max-width:760px;">
+          <h3 class="card-title">➕ नवीन काउंटर अर्ज नोंदवा (Walk-in Citizen)</h3>
+          <form id="counterForm">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>सेवा प्रकार</label>
+                <select id="cService" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label>अर्जदाराचे नाव *</label>
+                <input type="text" id="cName" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>मोबाईल क्रमांक</label>
+                <input type="tel" id="cMobile" class="form-control">
+              </div>
+              <div class="form-group">
+                <label>पत्ता / वॉर्ड</label>
+                <input type="text" id="cAddress" class="form-control" placeholder="कर्नाळ, ता. मिरज">
+              </div>
+              <div class="form-group">
+                <label>पावती क्र. / UTR / रोख</label>
+                <input type="text" id="cUtr" class="form-control" value="CASH-COUNTER" required>
+              </div>
+              <div class="form-group">
+                <label>सुरुवातीची स्थिती</label>
+                <select id="cStatus" class="form-control">
+                  <option value="Pending">प्रलंबित (Pending)</option>
+                  <option value="Approved">रोख भरले / मंजूर (Approved)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>शेरा (ऐच्छिक)</label>
+                <input type="text" id="cRemarks" class="form-control" placeholder="काउंटरवर अर्ज घेतला">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-green">💾 अर्ज जतन करा</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: REPORTS -->
+      <section id="tab-reports" class="dash-tab hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <h3 class="card-title" style="margin:0; border:none;">📈 सेवा-निहाय अहवाल (Reports)</h3>
+            <button class="btn btn-saffron" onclick="exportCSV()">⬇️ Excel / CSV डाउनलोड करा</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>सेवेचे नाव</th>
+                  <th>एकूण अर्ज</th>
+                  <th>प्रलंबित</th>
+                  <th>मंजूर</th>
+                  <th>एकूण मंजूर शुल्क (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="reportsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: QUICK PORTALS -->
+      <section id="tab-portals" class="dash-tab hidden">
+        <div class="info-grid">
+          <a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank" class="info-card">
+            <h4>🏛️ आपले सरकार पोर्टल</h4>
+            <p>उत्पन्न, जात, रहिवासी प्रमाणपत्र व ऑनलाईन अर्ज.</p>
           </a>
-          <a href="https://dc.crsorgi.gov.in/" target="_blank" class="card">
-            <h3>CRS Birth & Death</h3>
-            <p>QR code janm / mrutyu nondani.</p>
-            <span class="tag">Ugha →</span>
+          <a href="https://dc.crsorgi.gov.in/" target="_blank" class="info-card">
+            <h4>👶 CRS जन्म व मृत्यू</h4>
+            <p>QR कोडसह जन्म व मृत्यू नोंदणी पोर्टल.</p>
           </a>
-          <a href="https://egramswaraj.gov.in/" target="_blank" class="card">
-            <h3>eGramSwaraj</h3>
-            <p>Grampanchayat nidhi va hisheb.</p>
-            <span class="tag">Ugha →</span>
+          <a href="https://egramswaraj.gov.in/" target="_blank" class="info-card">
+            <h4>📊 eGramSwaraj</h4>
+            <p>ग्रामपंचायत निधी, कामांची यादी व आर्थिक हिशोब.</p>
           </a>
-          <a href="https://ajay07.unaux.com/agri-stack-farmer-registry/" target="_blank" class="card">
-            <h3>AgriStack / Farmer ID</h3>
-            <p>Shetkari nondani va padtalani.</p>
-            <span class="tag">Ugha →</span>
+          <a href="https://ajay07.unaux.com/agri-stack-farmer-registry/" target="_blank" class="info-card">
+            <h4>🌾 AgriStack / Farmer ID</h4>
+            <p>शेतकरी नोंदणी व पडताळणी पोर्टल.</p>
           </a>
         </div>
       </section>
 
-      <!-- Iframe Tabs -->
-      <section id="tab-mandhan" class="tab-panel hidden">
-        <div class="frame-box">
-          <iframe id="iframe-mandhan" src="about:blank"></iframe>
-        </div>
-      </section>
-
-      <section id="tab-tax" class="tab-panel hidden">
-        <div class="frame-box">
-          <iframe id="iframe-tax" src="about:blank"></iframe>
-        </div>
-      </section>
-
-      <section id="tab-letterhead" class="tab-panel hidden">
-        <div class="frame-box">
-          <iframe id="iframe-letterhead" src="about:blank"></iframe>
+      <!-- TAB 6: SETTINGS -->
+      <section id="tab-settings" class="dash-tab hidden">
+        <div class="card" style="max-width:680px;">
+          <h3 class="card-title">⚙️ ग्रामपंचायत व UPI सेटिंग्ज</h3>
+          <form id="settingsForm">
+            <div class="form-group">
+              <label>ग्रामपंचायतीचे नाव</label>
+              <input type="text" id="setName" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>पत्ता</label>
+              <input type="text" id="setAddress" class="form-control">
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>फोन नंबर</label>
+                <input type="text" id="setPhone" class="form-control">
+              </div>
+              <div class="form-group">
+                <label>UPI ID (पेमेंटसाठी)</label>
+                <input type="text" id="setUpi" class="form-control">
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+              <button type="submit" class="btn btn-green">💾 सेटिंग्ज जतन करा</button>
+              <button type="button" class="btn btn-outline" onclick="backupJson()">⬇️ डेटा बॅकअप (JSON)</button>
+              <button type="button" class="btn btn-red" onclick="resetDemoData()">🗑️ डेमो डेटा रीसेट करा</button>
+            </div>
+          </form>
         </div>
       </section>
     </main>
   </div>
 
+  <!-- Application Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="detailTitle" style="color:var(--gov-blue);">अर्ज तपशील</h3>
+        <button class="modal-close" onclick="closeDetailModal()">✕</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
+  <script>
+    // Auth Guard
+    const session = getSession();
+    if (!session) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('operatorName').textContent = session.name;
+      document.getElementById('operatorRole').textContent = session.role;
+      document.getElementById('userInitial').textContent = (session.name || 'A').charAt(0).toUpperCase();
+    }
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('mr-IN', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    let currentFilter = 'all';
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.dash-tab').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.sidebar-menu .side-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const titles = {
+        applications: 'पेमेंट व्हेरिफिकेशन व अर्ज व्यवस्थापन',
+        letterhead: 'विवाह व इतर दाखले मसुदा जनरेटर',
+        newentry: 'नवीन काउंटर अर्ज नोंदणी',
+        reports: 'सेवा-निहाय अहवाल व CSV निर्यात',
+        portals: 'महत्त्वाची शासकीय पोर्टल्स',
+        settings: 'ग्रामपंचायत व UPI सेटिंग्ज'
+      };
+      document.getElementById('dashTitle').textContent = titles[tab] || 'डॅशबोर्ड';
+
+      if (tab === 'reports') renderReports();
+      if (tab === 'letterhead') { populateLhApps(); renderLetterheadForm(); }
+      if (tab === 'settings') loadSettingsForm();
+    }
+
+    function setAppFilter(filter, btn) {
+      currentFilter = filter;
+      btn.parentElement.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAppsTable();
+    }
+
+    function updateStats() {
+      const db = getApplications();
+      const total = db.length;
+      const pending = db.filter(r => r.status === 'Pending').length;
+      const approved = db.filter(r => r.status === 'Approved').length;
+      const marriage = db.filter(r => r.serviceId === 'marriage').length;
+      const amount = db.filter(r => r.status === 'Approved').reduce((sum, r) => sum + Number(r.fee || 0), 0);
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statApproved').textContent = approved;
+      document.getElementById('statMarriage').textContent = marriage;
+      document.getElementById('statAmount').textContent = '₹' + amount;
+    }
+
+    function renderAppsTable() {
+      updateStats();
+      const q = document.getElementById('dashSearch').value.trim().toLowerCase();
+      let db = [...getApplications()].reverse();
+
+      db = db.filter(r => {
+        const matchFilter =
+          currentFilter === 'all' ||
+          (currentFilter === 'marriage' ? r.serviceId === 'marriage' : r.status === currentFilter);
+        const matchSearch = !q ||
+          (r.appNo + ' ' + r.name + ' ' + r.service + ' ' + r.utr + ' ' + r.mobile).toLowerCase().includes(q);
+        return matchFilter && matchSearch;
+      });
+
+      const tbody = document.getElementById('appsTableBody');
+      if (db.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;">कोणतेही अर्ज आढळले नाहीत.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = db.map(r => `
+        <tr>
+          <td><b>${escHtml(r.appNo)}</b><br><small style="color:#64748b;">${escHtml(r.date)}</small></td>
+          <td><b>${escHtml(r.name)}</b><br><small style="color:#64748b;">📞 ${escHtml(r.mobile || '-')}</small></td>
+          <td>${escHtml(r.service)}</td>
+          <td><b>₹${Number(r.fee || 0)}</b><br><small>UTR: ${escHtml(r.utr || '-')}</small></td>
+          <td>${statusBadgeHtml(r.status)}</td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="viewDetails('${escHtml(r.appNo)}')" title="तपशील पहा">👁️</button>
+              ${r.status === 'Pending' ? `
+                <button class="btn btn-green btn-sm" onclick="changeStatus('${escHtml(r.appNo)}', 'Approved')">✅ मंजूर</button>
+                <button class="btn btn-red btn-sm" onclick="changeStatus('${escHtml(r.appNo)}', 'Rejected')">❌</button>
+              ` : `
+                <button class="btn btn-primary btn-sm" onclick="openPrintDraft('${escHtml(r.appNo)}')">🖨️ दाखला</button>
+              `}
+              <button class="btn btn-sm" style="background:#f1f5f9; color:#b91c1c;" onclick="deleteApp('${escHtml(r.appNo)}')" title="हटवा">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function viewDetails(appNo) {
+      const r = getApplications().find(x => x.appNo === appNo);
+      if (!r) return;
+      document.getElementById('detailTitle').textContent = `अर्ज तपशील — ${r.appNo}`;
+
+      const extraHtml = r.extra && Object.keys(r.extra).length
+        ? `<div class="special-box"><h4>विशेष तपशील</h4>${Object.entries(r.extra).map(([k, v]) => `<p><b>${escHtml(k)}:</b> ${escHtml(v || '-')}</p>`).join('')}</div>`
+        : '';
+
+      const imgHtml = r.screenshot
+        ? `<div style="margin-top:12px;"><b>पेमेंट पावती:</b><br><img src="${r.screenshot}" style="max-width:100%; max-height:240px; border-radius:8px; border:1px solid #cbd5e1; margin-top:6px;"></div>`
+        : `<p style="font-size:13.5px; color:#64748b; margin-top:8px;">(पेमेंट स्क्रीनशॉट जोडलेला नाही)</p>`;
+
+      document.getElementById('detailBody').innerHTML = `
+        <p><b>अर्जदार:</b> ${escHtml(r.name)} | <b>मोबाईल:</b> ${escHtml(r.mobile || '-')}</p>
+        <p><b>पत्ता:</b> ${escHtml(r.address || '-')}</p>
+        <p><b>सेवा:</b> ${escHtml(r.service)}</p>
+        <p><b>शुल्क व UTR:</b> ₹${Number(r.fee || 0)} | ${escHtml(r.utr || '-')}</p>
+        <p><b>स्थिती:</b> ${statusBadgeHtml(r.status)}</p>
+        ${r.remarks ? `<p><b>शेरा:</b> ${escHtml(r.remarks)}</p>` : ''}
+        ${extraHtml}
+        ${imgHtml}
+        <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
+          ${r.status !== 'Approved' ? `<button class="btn btn-green btn-sm" onclick="changeStatus('${escHtml(r.appNo)}', 'Approved'); closeDetailModal();">✅ पेमेंट मंजूर करा</button>` : ''}
+          <button class="btn btn-primary btn-sm" onclick="closeDetailModal(); openPrintDraft('${escHtml(r.appNo)}');">🖨️ लेटरहेड मसुदा उघडा</button>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function changeStatus(appNo, newStatus) {
+      let remarks = '';
+      if (newStatus === 'Approved') {
+        if (!confirm(`${appNo} या अर्जाची पेमेंट पावती तपासली का? मंजूर करायचे?`)) return;
+        remarks = 'पेमेंट व्हेरिफाय व मंजूर केले.';
+      } else {
+        remarks = prompt('अर्ज नाकारण्याचे कारण लिहा (उदा. चुकीचा UTR / अपुरी कागदपत्रे):');
+        if (remarks === null) return;
+      }
+
+      const db = getApplications();
+      const idx = db.findIndex(r => r.appNo === appNo);
+      if (idx !== -1) {
+        db[idx].status = newStatus;
+        db[idx].remarks = remarks;
+        saveApplications(db);
+        renderAppsTable();
+        showToast(newStatus === 'Approved' ? '✅ अर्ज मंजूर केला!' : '⚠️ अर्ज नाकारला.', newStatus === 'Approved' ? 'success' : 'error');
+      }
+    }
+
+    function deleteApp(appNo) {
+      if (!confirm(`${appNo} हा अर्ज कायमचा हटवायचा का?`)) return;
+      const db = getApplications().filter(r => r.appNo !== appNo);
+      saveApplications(db);
+      renderAppsTable();
+      showToast('🗑️ अर्ज हटवला.', 'info');
+    }
+
+    /* --- Letterhead Generator --- */
+    function populateLhApps() {
+      const sel = document.getElementById('lhFromApp');
+      const apps = getApplications();
+      sel.innerHTML = `<option value="">-- स्वतः माहिती भरा --</option>` +
+        apps.map(r => `<option value="${escHtml(r.appNo)}">${escHtml(r.appNo)} — ${escHtml(r.name)} (${escHtml(r.serviceId)})</option>`).join('');
+    }
+
+    function renderLetterheadForm(prefill = {}) {
+      const type = document.getElementById('lhType').value;
+      const wrap = document.getElementById('lhManualInputs');
+      let fields = [];
+
+      if (type === 'marriage') {
+        fields = [
+          { id: 'groomName', lbl: 'वराचे पूर्ण नाव', val: prefill.groomName || prefill.name || '' },
+          { id: 'brideName', lbl: 'वधूचे पूर्ण नाव', val: prefill.brideName || '' },
+          { id: 'marriageDate', lbl: 'विवाह दिनांक', val: prefill.marriageDate || '' },
+          { id: 'marriagePlace', lbl: 'विवाह स्थळ', val: prefill.marriagePlace || 'कर्नाळ, ता. मिरज' },
+          { id: 'witnessNames', lbl: 'साक्षीदारांची नावे', val: prefill.witnessNames || '' },
+          { id: 'appNo', lbl: 'अर्ज क्र.', val: prefill.appNo || '' }
+        ];
+      } else if (type === 'residence') {
+        fields = [
+          { id: 'name', lbl: 'अर्जदाराचे पूर्ण नाव', val: prefill.name || '' },
+          { id: 'address', lbl: 'पत्ता / वॉर्ड', val: prefill.address || prefill.wardNo || 'कर्नाळ, ता. मिरज' },
+          { id: 'yearsResiding', lbl: 'वास्तव्य कालावधी', val: prefill.yearsResiding || '' },
+          { id: 'purpose', lbl: 'कारण', val: prefill.purpose || 'शासकीय काम' }
+        ];
+      } else if (type === 'yenebaki') {
+        fields = [
+          { id: 'name', lbl: 'मालकाचे नाव', val: prefill.name || '' },
+          { id: 'propertyNo', lbl: 'मिळकत क्र.', val: prefill.propertyNo || '' },
+          { id: 'receiptNo', lbl: 'पावती क्र.', val: prefill.receiptNo || '' }
+        ];
+      } else {
+        fields = [
+          { id: 'name', lbl: 'अर्जदाराचे नाव', val: prefill.name || '' },
+          { id: 'address', lbl: 'पत्ता', val: prefill.address || 'कर्नाळ, ता. मिरज' },
+          { id: 'service', lbl: 'दाखल्याचे नाव', val: prefill.service || '' },
+          { id: 'appNo', lbl: 'अर्ज क्र.', val: prefill.appNo || '' }
+        ];
+      }
+
+      wrap.innerHTML = fields.map(f => `
+        <div class="form-group" style="margin-bottom:0;">
+          <label>${escHtml(f.lbl)}</label>
+          <input type="text" class="form-control" data-lh="${f.id}" value="${escHtml(f.val)}" oninput="updateLetterheadPreview()">
+        </div>
+      `).join('');
+
+      updateLetterheadPreview();
+    }
+
+    function fillLetterheadFromApp() {
+      const appNo = document.getElementById('lhFromApp').value;
+      if (!appNo) { renderLetterheadForm(); return; }
+      const r = getApplications().find(x => x.appNo === appNo);
+      if (!r) return;
+      const typeMap = { marriage: 'marriage', residence: 'residence', yenebaki: 'yenebaki' };
+      document.getElementById('lhType').value = typeMap[r.serviceId] || 'other';
+      renderLetterheadForm({ ...r, ...(r.extra || {}) });
+    }
+
+    function updateLetterheadPreview() {
+      const type = document.getElementById('lhType').value;
+      const data = {};
+      document.querySelectorAll('[data-lh]').forEach(el => data[el.dataset.lh] = el.value.trim());
+      document.getElementById('letterheadPreview').innerHTML = buildLetterheadHTML(type, data);
+    }
+
+    function openPrintDraft(appNo) {
+      const btn = document.querySelectorAll('.sidebar-menu .side-btn')[1];
+      switchTab('letterhead', btn);
+      document.getElementById('lhFromApp').value = appNo;
+      fillLetterheadFromApp();
+    }
+
+    /* --- Quick Counter Entry --- */
+    document.getElementById('cService').innerHTML = ASSK_SERVICES.map(s => `<option value="${s.id}">${escHtml(s.name)} (₹${s.fee})</option>`).join('');
+    document.getElementById('counterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const s = getServiceById(document.getElementById('cService').value);
+      const rec = addApplication({
+        serviceId: s.id,
+        service: s.name,
+        name: document.getElementById('cName').value.trim(),
+        mobile: document.getElementById('cMobile').value.trim(),
+        address: document.getElementById('cAddress').value.trim(),
+        utr: document.getElementById('cUtr').value.trim(),
+        fee: s.fee,
+        status: document.getElementById('cStatus').value,
+        remarks: document.getElementById('cRemarks').value.trim()
+      });
+      e.target.reset();
+      document.getElementById('cUtr').value = 'CASH-COUNTER';
+      showToast(`✅ काउंटर अर्ज ${rec.appNo} नोंदवला!`, 'success');
+      switchTab('applications', document.querySelectorAll('.sidebar-menu .side-btn')[0]);
+      renderAppsTable();
+    });
+
+    /* --- Reports & CSV --- */
+    function renderReports() {
+      const db = getApplications();
+      document.getElementById('reportsTableBody').innerHTML = ASSK_SERVICES.map(s => {
+        const list = db.filter(r => r.serviceId === s.id);
+        const pend = list.filter(r => r.status === 'Pending').length;
+        const appr = list.filter(r => r.status === 'Approved').length;
+        const amt = list.filter(r => r.status === 'Approved').reduce((sum, r) => sum + Number(r.fee || 0), 0);
+        return `
+          <tr>
+            <td>${s.icon} ${escHtml(s.shortName)}</td>
+            <td><b>${list.length}</b></td>
+            <td>${pend}</td>
+            <td>${appr}</td>
+            <td><b>₹${amt}</b></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportCSV() {
+      const db = getApplications();
+      const headers = ['AppNo', 'Date', 'Name', 'Mobile', 'Service', 'Fee', 'UTR', 'Status', 'Remarks'];
+      const rows = db.map(r => [r.appNo, r.date, r.name, r.mobile, r.service, r.fee, r.utr, r.status, r.remarks]
+        .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ASSK_Karnal_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      showToast('📥 CSV अहवाल डाउनलोड झाला!', 'success');
+    }
+
+    /* --- Settings --- */
+    function loadSettingsForm() {
+      const s = getSettings();
+      document.getElementById('setName').value = s.panchayatName;
+      document.getElementById('setAddress').value = s.address;
+      document.getElementById('setPhone').value = s.phone;
+      document.getElementById('setUpi').value = s.upiId;
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      saveSettings({
+        panchayatName: document.getElementById('setName').value.trim(),
+        address: document.getElementById('setAddress').value.trim(),
+        phone: document.getElementById('setPhone').value.trim(),
+        upiId: document.getElementById('setUpi').value.trim()
+      });
+      showToast('✅ सेटिंग्ज यशस्वीरित्या जतन झाल्या!', 'success');
+    });
+
+    function backupJson() {
+      const data = JSON.stringify(getApplications(), null, 2);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+      a.download = `ASSK_Karnal_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    function resetDemoData() {
+      if (!confirm('सर्व सध्याचे अर्ज हटवून पुन्हा मूळ डेमो डेटा आणायचा का?')) return;
+      localStorage.removeItem(ASSK_CONFIG.dbKey);
+      renderAppsTable();
+      showToast('🔄 डेमो डेटा रीसेट केला.', 'info');
+    }
+
+    function logoutOperator() {
+      if (confirm('तुम्हाला सिस्टीममधून लॉगआउट करायचे आहे का?')) {
+        clearSession();
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Init
+    renderAppsTable();
+  </script>
 </body>
 </html>
