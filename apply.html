@@ -1,0 +1,277 @@
+html
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ऑनलाईन अर्ज पोर्टल - ASSK कर्नाळ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="gov-strip"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-emblem">🏛️</div>
+      <div class="brand-text">
+        <h1>ASSK कर्नाळ - अर्ज पोर्टल</h1>
+        <p>ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</p>
+      </div>
+    </a>
+    <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">← मुख्यपृष्ठावर परत</a>
+      <a href="index.html#tracker">अर्ज स्थिती</a>
+      <a href="login.html" class="btn btn-saffron btn-sm">ऑपरेटर लॉगिन</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">📝 नवीन दाखला / सेवेसाठी ऑनलाईन अर्ज</h2>
+        <p class="section-sub">सेवा निवडा, आवश्यक माहिती भरा, ₹ शुल्क भरून UTR क्रमांक टाका आणि पावती जतन करा.</p>
+      </div>
+    </div>
+
+    <div class="apply-layout">
+      <!-- Application Form -->
+      <div class="card">
+        <h3 class="card-title">अर्जाचा नमुना (Application Form)</h3>
+
+        <form id="applyForm">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="serviceSelect">दाखला / सेवा प्रकार निवडा <span class="req">*</span></label>
+              <select id="serviceSelect" class="form-control" required onchange="onServiceChange()"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="appName">अर्जदाराचे पूर्ण नाव <span class="req">*</span></label>
+              <input type="text" id="appName" class="form-control" placeholder="उदा. रोहित संतोष पाटील" required>
+            </div>
+
+            <div class="form-group">
+              <label for="appMobile">मोबाईल क्रमांक <span class="req">*</span></label>
+              <input type="tel" id="appMobile" class="form-control" placeholder="१० अंकी मोबाईल नंबर" pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="form-group full">
+              <label for="appAddress">पूर्ण पत्ता / वॉर्ड क्र. <span class="req">*</span></label>
+              <input type="text" id="appAddress" class="form-control" placeholder="उदा. वॉर्ड क्र. २, कर्नाळ, ता. मिरज" required>
+            </div>
+          </div>
+
+          <!-- Dynamic Service Specific Fields (Marriage, Birth, Death, Namuna 8...) -->
+          <div id="extraFieldsContainer" class="special-box"></div>
+
+          <!-- Payment Section -->
+          <div class="payment-box">
+            <h4 style="color:#92400e; margin-bottom:12px;">💳 सेवा शुल्क भरणा व पुरावा (UPI Payment)</h4>
+            <div class="upi-row">
+              <div class="qr-placeholder">
+                <div style="font-size:34px;">📱</div>
+                <span id="qrAmount">₹50 भरा</span>
+                <span style="color:#64748b; font-size:10.5px;">Scan / Pay UPI</span>
+              </div>
+              <div style="flex:1; min-width:220px;">
+                <p style="font-size:14.5px; margin-bottom:4px;"><b>सेवा शुल्क:</b> <span id="feeDisplay" style="color:var(--green-dark); font-weight:800;">₹50</span></p>
+                <p style="font-size:14px; margin-bottom:4px;"><b>UPI ID:</b> <span id="upiDisplay" style="color:var(--gov-blue); font-weight:700;">gpkarnal@upi</span></p>
+                <p style="font-size:12.5px; color:#78350f;">Google Pay / PhonePe / Paytm द्वारे पेमेंट केल्यावर १२ अंकी UTR / Transaction ID खाली प्रविष्ट करा.</p>
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-top:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="appUtr">बँक UTR / ट्रॅन्झॅक्शन क्र. <span class="req">*</span></label>
+                <input type="text" id="appUtr" class="form-control" placeholder="उदा. 412569874512" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="appScreenshot">पेमेंट पावती स्क्रीनशॉट (ऐच्छिक)</label>
+                <input type="file" id="appScreenshot" class="form-control" accept="image/*" onchange="handleScreenshot(this)">
+              </div>
+            </div>
+            <img id="screenshotPreview" alt="Preview" style="display:none; max-height:140px; border-radius:8px; margin-top:12px; border:1px solid #cbd5e1;">
+          </div>
+
+          <button type="submit" class="btn btn-green btn-block" style="padding:13px; font-size:17px;">
+            ✅ अर्ज सादर करा (Submit Application)
+          </button>
+        </form>
+
+        <!-- Success Receipt Box -->
+        <div id="receiptBox" class="hidden" style="margin-top:24px; background:#f0fdf4; border:2px solid #22c55e; border-radius:12px; padding:22px;">
+          <h3 style="color:#166534; margin-bottom:8px;">🎉 तुमचा अर्ज यशस्वीरित्या सादर झाला!</h3>
+          <div id="receiptContent" style="font-size:15px; line-height:1.9;"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ पावती प्रिंट करा</button>
+            <a href="index.html#tracker" class="btn btn-outline btn-sm">🔎 स्थिती तपासा</a>
+            <button class="btn btn-saffron btn-sm" onclick="resetFormView()">➕ नवीन अर्ज करा</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Required Documents + Recent Apps -->
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="card">
+          <h3 class="card-title">📋 आवश्यक कागदपत्रे चेकलिस्ट</h3>
+          <div id="sideWarning" class="warning-note hidden" style="margin-bottom:12px;"></div>
+          <ul class="docs-checklist" id="docsChecklist"></ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🕒 अलीकडील अर्ज</h3>
+          <div id="recentAppsList" style="display:flex; flex-direction:column; gap:10px; font-size:14px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-bottom" style="margin-top:0; border:none;">
+      © २०२६ ग्रामपंचायत कर्नाळ (ASSK) | तांत्रिक सहकार्य: Ajay Creation
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let uploadedScreenshot = '';
+
+    function initApplyPage() {
+      const sel = document.getElementById('serviceSelect');
+      sel.innerHTML = ASSK_SERVICES.map(s => `<option value="${s.id}">${s.icon} ${escHtml(s.name)} — ₹${s.fee}</option>`).join('');
+
+      const s = getSettings();
+      document.getElementById('upiDisplay').textContent = s.upiId;
+
+      const params = new URLSearchParams(window.location.search);
+      const pre = params.get('service');
+      if (pre && ASSK_SERVICES.some(x => x.id === pre)) {
+        sel.value = pre;
+      }
+
+      onServiceChange();
+      renderRecentApps();
+    }
+
+    function onServiceChange() {
+      const serviceId = document.getElementById('serviceSelect').value;
+      const service = getServiceById(serviceId);
+
+      // Dynamic Extra Fields
+      const extraBox = document.getElementById('extraFieldsContainer');
+      extraBox.innerHTML = `
+        <h4>${service.icon} ${escHtml(service.shortName)} — विशेष तपशील</h4>
+        <div class="form-grid">
+          ${service.extraFields.map(f => `
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="extra_${f.id}">${escHtml(f.label)} ${f.required ? '<span class="req">*</span>' : ''}</label>
+              <input type="${f.type}" id="extra_${f.id}" data-extra="${f.id}" class="form-control" ${f.required ? 'required' : ''}>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Fee update
+      document.getElementById('feeDisplay').textContent = `₹${service.fee}`;
+      document.getElementById('qrAmount').textContent = `₹${service.fee} भरा`;
+
+      // Docs checklist
+      document.getElementById('docsChecklist').innerHTML = service.docs.map((d, i) => `
+        <li>
+          <input type="checkbox" id="docCheck_${i}">
+          <label for="docCheck_${i}" style="cursor:pointer;">${escHtml(d)}</label>
+        </li>
+      `).join('');
+
+      const warn = document.getElementById('sideWarning');
+      if (service.warning) {
+        warn.textContent = '⚠️ ' + service.warning;
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+    }
+
+    function handleScreenshot(input) {
+      const file = input.files[0];
+      const preview = document.getElementById('screenshotPreview');
+      if (!file) { uploadedScreenshot = ''; preview.style.display = 'none'; return; }
+      if (file.size > 1.5 * 1024 * 1024) {
+        showToast('कृपया १.५ MB पेक्षा लहान इमेज निवडा.', 'error');
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        uploadedScreenshot = e.target.result;
+        preview.src = uploadedScreenshot;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('applyForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const serviceId = document.getElementById('serviceSelect').value;
+      const service = getServiceById(serviceId);
+
+      const extra = {};
+      document.querySelectorAll('[data-extra]').forEach(el => {
+        extra[el.dataset.extra] = el.value.trim();
+      });
+
+      const record = addApplication({
+        serviceId: service.id,
+        service: service.name,
+        name: document.getElementById('appName').value.trim(),
+        mobile: document.getElementById('appMobile').value.trim(),
+        address: document.getElementById('appAddress').value.trim(),
+        utr: document.getElementById('appUtr').value.trim(),
+        fee: service.fee,
+        screenshot: uploadedScreenshot,
+        extra
+      });
+
+      document.getElementById('applyForm').classList.add('hidden');
+      document.getElementById('receiptBox').classList.remove('hidden');
+      document.getElementById('receiptContent').innerHTML = `
+        <p><b>अर्ज क्रमांक:</b> <span style="font-size:18px; color:var(--gov-blue);">${escHtml(record.appNo)}</span></p>
+        <p><b>अर्जदाराचे नाव:</b> ${escHtml(record.name)}</p>
+        <p><b>सेवा प्रकार:</b> ${escHtml(record.service)}</p>
+        <p><b>शुल्क व UTR:</b> ₹${record.fee} | ${escHtml(record.utr)}</p>
+        <p><b>सद्यस्थिती:</b> ${statusBadgeHtml(record.status)} (ऑपरेटर पडताळणी बाकी)</p>
+        <p style="font-size:13.5px; color:#475569;">दिनांक: ${escHtml(record.date)} — कृपया हा अर्ज क्रमांक जपून ठेवा.</p>
+      `;
+      showToast(`✅ अर्ज ${record.appNo} यशस्वीरित्या नोंदवला!`, 'success');
+      renderRecentApps();
+    });
+
+    function resetFormView() {
+      document.getElementById('applyForm').reset();
+      uploadedScreenshot = '';
+      document.getElementById('screenshotPreview').style.display = 'none';
+      document.getElementById('receiptBox').classList.add('hidden');
+      document.getElementById('applyForm').classList.remove('hidden');
+      onServiceChange();
+    }
+
+    function renderRecentApps() {
+      const db = getApplications().slice(-4).reverse();
+      const box = document.getElementById('recentAppsList');
+      box.innerHTML = db.map(r => `
+        <div style="background:#f8fafc; border:1px solid var(--border); padding:10px 12px; border-radius:9px;">
+          <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
+            <b>${escHtml(r.appNo)}</b>
+            ${statusBadgeHtml(r.status)}
+          </div>
+          <div style="color:#475569; font-size:13px;">${escHtml(r.service)}</div>
+          <div style="color:#64748b; font-size:12.5px;">अर्जदार: ${escHtml(r.name)}</div>
+        </div>
+      `).join('');
+    }
+
+    initApplyPage();
+  </script>
+</body>
+</html>
