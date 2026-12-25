@@ -211,41 +211,44 @@ html
       reader.readAsDataURL(file);
     }
 
-    document.getElementById('applyForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const serviceId = document.getElementById('serviceSelect').value;
-      const service = getServiceById(serviceId);
+    document.getElementById('applyForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const oldTxt = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ अर्ज व पेमेंट पावती अपलोड होत आहे...';
 
-      const extra = {};
-      document.querySelectorAll('[data-extra]').forEach(el => {
-        extra[el.dataset.extra] = el.value.trim();
-      });
+  try {
+    const service = getServiceById(document.getElementById('serviceSelect').value);
+    const extra = {};
+    document.querySelectorAll('[data-extra]').forEach(el => extra[el.dataset.extra] = el.value.trim());
 
-      const record = addApplication({
-        serviceId: service.id,
-        service: service.name,
-        name: document.getElementById('appName').value.trim(),
-        mobile: document.getElementById('appMobile').value.trim(),
-        address: document.getElementById('appAddress').value.trim(),
-        utr: document.getElementById('appUtr').value.trim(),
-        fee: service.fee,
-        screenshot: uploadedScreenshot,
-        extra
-      });
-
-      document.getElementById('applyForm').classList.add('hidden');
-      document.getElementById('receiptBox').classList.remove('hidden');
-      document.getElementById('receiptContent').innerHTML = `
-        <p><b>अर्ज क्रमांक:</b> <span style="font-size:18px; color:var(--gov-blue);">${escHtml(record.appNo)}</span></p>
-        <p><b>अर्जदाराचे नाव:</b> ${escHtml(record.name)}</p>
-        <p><b>सेवा प्रकार:</b> ${escHtml(record.service)}</p>
-        <p><b>शुल्क व UTR:</b> ₹${record.fee} | ${escHtml(record.utr)}</p>
-        <p><b>सद्यस्थिती:</b> ${statusBadgeHtml(record.status)} (ऑपरेटर पडताळणी बाकी)</p>
-        <p style="font-size:13.5px; color:#475569;">दिनांक: ${escHtml(record.date)} — कृपया हा अर्ज क्रमांक जपून ठेवा.</p>
-      `;
-      showToast(`✅ अर्ज ${record.appNo} यशस्वीरित्या नोंदवला!`, 'success');
-      renderRecentApps();
+    const res = await apiPost({
+      action: 'submit',
+      serviceId: service.id,
+      service: service.name,
+      name: document.getElementById('appName').value.trim(),
+      mobile: document.getElementById('appMobile').value.trim(),
+      address: document.getElementById('appAddress').value.trim(),
+      utr: document.getElementById('appUtr').value.trim(),
+      fee: service.fee,
+      screenshotBase64: uploadedScreenshot,
+      extra
     });
+
+    if (!res.ok) throw new Error(res.error || 'अर्ज सबमिट झाला नाही.');
+    const r = res.record;
+    document.getElementById('applyForm').classList.add('hidden');
+    document.getElementById('receiptBox').classList.remove('hidden');
+    document.getElementById('receiptContent').innerHTML = buildVerificationSlipHTML(r);
+    showToast(`✅ अर्ज ${r.appNo} नोंदवला! (Status: Pending)`, 'success');
+  } catch (err) {
+    showToast('❌ ' + err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = oldTxt;
+  }
+});
 
     function resetFormView() {
       document.getElementById('applyForm').reset();
