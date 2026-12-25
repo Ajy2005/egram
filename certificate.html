@@ -100,6 +100,10 @@
           <option value="yenebaki">✅ थकबाकी नसल्याचे (No Dues)</option>
           <option value="niradhar">🤝 निराधार असल्याचा दाखला</option>
           <option value="self_decl">📋 स्वयंघोषणापत्रे (GR २०१९)</option>
+          <option value="namuna8">📋 नमुना नं. ८ चा उतारा (कर नोंदवही)</option>
+          <option value="rts_form">📝 लोकसेवा हक्क अर्ज व पोचपावती</option>
+          <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="saveDirectToSheet()">💾 Sheet मध्ये नोंदवा व QR तयार करा
+</button>
         </select>
       </div>
 
@@ -235,7 +239,33 @@
         ['addr', 'राहणार (गाव/वॉर्ड)', 'कर्नाळ'],
         ['extraLine', 'विशेष तपशील (उदा. पतीचे नाव / वय / सदस्य नावे)', ''],
         ['issueDate', 'दिनांक', todayIN]
-      ]
+      ],
+      namuna8: [
+  ['yearRange', 'आर्थिक वर्ष (उदा. २०२६-२०२७)', '2026-2027'],
+  ['street', 'रस्त्याचे नाव / वॉर्ड', 'कर्नाळ'],
+  ['surveyNo', 'सिटी सर्व्हे क्र.', ''],
+  ['propNo', 'मालमत्ता क्र.', ''],
+  ['ownerName', 'मालकाचे नाव', ''],
+  ['occupierName', 'भोगवटादाराचे नाव', ''],
+  ['propDesc', 'मालमत्तेचे वर्णन', 'घर / पक्के बांधकाम'],
+  ['area', 'क्षेत्रफळ (चौ.फूट / चौ.मी.)', ''],
+  ['capValue', 'भांडवली मूल्य (रु.)', ''],
+  ['houseTax', 'घरपट्टी कर (रु.)', ''],
+  ['lightTax', 'दिवाबत्ती कर (रु.)', ''],
+  ['healthTax', 'आरोग्य कर (रु.)', ''],
+  ['waterTax', 'पाणीपट्टी कर (रु.)', ''],
+  ['totalTax', 'एकूण कर (रु.)', ''],
+  ['issueDate', 'दिनांक', todayIN]
+],
+rts_form: [
+  ['name', 'अर्जदाराचे पूर्ण नाव', ''],
+  ['addr', 'पत्ता', 'कर्नाळ, ता. मिरज, जि. सांगली'],
+  ['phone', 'दूरध्वनी क्र.', ''],
+  ['reqCert', 'मागणी केलेला दाखला', 'विवाह नोंदणी दाखला'],
+  ['reqDetail', 'तपशील (जन्म/मृत्यू/विवाह तारीख किंवा घर नं.)', ''],
+  ['feeAmt', 'शुल्क रुपये', '50'],
+  ['issueDate', 'दिनांक', todayIN]
+],
     };
 
     function buildFields() {
@@ -488,6 +518,34 @@
     renderCert();
     const qp = new URLSearchParams(window.location.search).get('appNo');
     if (qp) loadFromSheet(qp);
+    async function saveDirectToSheet() {
+  const t = document.getElementById('certType').value;
+  const name = vals.husbandMr || vals.childMr || vals.decMr || vals.ownerName || vals.name || '';
+  if (!name.trim()) return showToast('कृपया आधी अर्जदाराचे नाव भरा.', 'error');
+  try {
+    const svcMap = { marriage:'marriage', birth:'birth', death:'death', yenebaki:'yenebaki', namuna8:'namuna8', niradhar:'other', self_decl:'residence', rts_form:'other' };
+    const svc = getServiceById(svcMap[t] || 'other');
+    const res = await apiPost({
+      action: 'submit',
+      serviceId: svc.id,
+      service: document.getElementById('certType').selectedOptions[0].textContent,
+      name: name.trim(),
+      mobile: vals.phone || '',
+      address: vals.addr || vals.husbandAddrMr || vals.village || 'कर्नाळ',
+      utr: 'DIRECT-COUNTER',
+      fee: Number(vals.feeAmt || svc.fee || 50),
+      screenshotBase64: '',
+      extra: { ...vals }
+    });
+    if (!res.ok) throw new Error(res.error);
+    document.getElementById('fAppNo').value = res.record.appNo;
+    if ('certNo' in vals) vals.certNo = res.record.appNo;
+    renderCert();
+    showToast('✅ नोंदवले! QR ID: ' + res.record.appNo, 'success');
+  } catch (err) {
+    showToast('❌ ' + err.message, 'error');
+  }
+}
   </script>
 </body>
 </html>
