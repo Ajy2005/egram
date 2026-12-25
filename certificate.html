@@ -144,8 +144,8 @@
       <div class="small-fg">
         <label>अर्ज क्र. (Application ID - QR साठी)</label>
         <div style="display:flex; gap:6px;">
-          <input id="fAppNo" placeholder="उदा. GP-2026-10421" oninput="renderCert()">
-          <button class="btn btn-primary btn-sm" onclick="loadFromSheet()" title="Google Sheet मधून आणा">आणा</button>
+          <input id="fAppNo" placeholder="उदा. GP-2026-31244" oninput="renderCert()">
+          <button type="button" class="btn btn-primary btn-sm" onclick="loadFromSheet()" title="Google Sheet मधून आणा">आणा</button>
         </div>
       </div>
 
@@ -188,7 +188,7 @@
 
       <div id="dynamicFields"></div>
 
-      <!-- Multi-row Editor specifically for Namuna 8 (Property sub-rows: घर / पहिला मजला / पडसर इ.) -->
+      <!-- Multi-row Editor for Namuna 8 -->
       <div id="n8RowsWrap" class="hidden" style="margin-top:10px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
           <b style="color:var(--gov-blue); font-size:13.5px;">🏗️ मिळकत उप-नोंदी (रकाने ७ ते १७)</b>
@@ -217,11 +217,12 @@
         </div>
       </div>
 
-      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveDirectToSheet()">💾 Sheet मध्ये नोंदवा व QR तयार करा</button>
-      <button class="btn btn-green btn-block" style="margin-top:8px;" onclick="window.print()">🖨️ थेट A4 प्रिंट / PDF सेव्ह करा</button>
+      <button id="btnSaveCert" type="button" class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveDirectToSheet()">💾 सेव्ह करा व Verification PDF बनवा</button>
+      <a id="savedPdfLink" href="#" target="_blank" class="btn btn-outline btn-block hidden" style="margin-top:8px;">📄 तयार Verification PDF उघडा</a>
+      <button type="button" class="btn btn-green btn-block" style="margin-top:8px;" onclick="window.print()">🖨️ थेट A4 प्रिंट / PDF सेव्ह करा</button>
       <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">
         टीप: वैयक्तिक सुरक्षेसाठी पूर्ण आधार क्र. ऐवजी फक्त शेवटचे ४ अंक (<code>XXXX-XXXX-1234</code>) वापरण्याची शिफारस आहे.<br>
-        नमुना नं. ८ प्रिंट करताना प्रिंटर सेटिंगमध्ये <b>Landscape (आडवे)</b> आपोआप निवडले जाईल.
+        नमुना नं. ८ प्रिंट करताना <b>Landscape (आडवे)</b> आपोआप निवडले जाईल.
       </p>
     </aside>
 
@@ -233,6 +234,9 @@
     </main>
   </div>
 
+  <!-- PDF Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="app.js?v=3"></script>
   <script>
     const ses = getSession();
@@ -246,7 +250,6 @@
     const vals = {};
     const todayIN = new Date().toLocaleDateString('en-IN');
 
-    // Namuna 8 sub-rows (Columns 7–17 per row)
     function emptyN8Row() {
       return {
         propDesc: '', buildYear: '',
@@ -454,7 +457,6 @@
       const r = n8Rows[idx];
       let areaChanged = false;
 
-      // 1) Length x Width (ft) -> Sq.Ft & Sq.M
       if (changedField === 'areaLenFt' || changedField === 'areaWidFt') {
         const L = parseNum(r.areaLenFt);
         const W = parseNum(r.areaWidFt);
@@ -467,7 +469,6 @@
         }
       }
 
-      // 2) Sq.Ft -> Sq.M
       if (changedField === 'areaSqFt') {
         const sqft = parseNum(r.areaSqFt);
         if (sqft !== null && sqft >= 0) {
@@ -478,7 +479,6 @@
         }
       }
 
-      // 3) Sq.M -> Sq.Ft
       if (changedField === 'areaSqM') {
         const sqm = parseNum(r.areaSqM);
         if (sqm !== null && sqm >= 0) {
@@ -489,9 +489,6 @@
         }
       }
 
-      // 4) Capital Value (Col 15): matches Karnal SAP Crystal Report
-      // [(Sq.M * LandRate) + (Sq.M * ConstRate * DepFactor)] * UseFactor
-      // OR if separate Building rate (Col 11) is given: Sq.M * BuildingRate * DepFactor * UseFactor
       let capChanged = false;
       if (areaChanged || ['rrLand', 'rrBuilding', 'rrConst', 'depRate', 'useFactor'].includes(changedField)) {
         const sqm = parseNum(r.areaSqM);
@@ -517,7 +514,6 @@
         }
       }
 
-      // 5) Tax (Col 17): Capital Value * TaxRate (₹ per ₹1,000, e.g. 0.65 or 1.55) / 1000
       if (capChanged || ['capValue', 'taxRate'].includes(changedField)) {
         const cap = parseNum(r.capValue);
         const rate = parseNum(r.taxRate);
@@ -697,6 +693,10 @@
         const r = res.record;
         const ex = r.extra || {};
 
+        // जुने माहिती क्लिअर करा म्हणजे दुसऱ्या अर्जाची माहिती मिसळणार नाही
+        Object.keys(vals).forEach(k => delete vals[k]);
+        n8Rows = [emptyN8Row()];
+
         Object.keys(ex).forEach(k => {
           if (k === 'n8RowsJson' && ex[k]) {
             try {
@@ -708,7 +708,6 @@
           }
         });
 
-        // Support older single-row Namuna 8 records
         if (!ex.n8RowsJson && (r.serviceId === 'namuna8' || ex.propDesc || ex.houseTax)) {
           n8Rows = [{
             propDesc: ex.propDesc || '', buildYear: ex.buildYear || '',
@@ -746,6 +745,15 @@
           residence: 'self_decl', rts_form: 'rts_form'
         };
         document.getElementById('certType').value = map[r.serviceId] || 'self_decl';
+
+        const pdfLinkEl = document.getElementById('savedPdfLink');
+        if (r.certPdfUrl) {
+          pdfLinkEl.href = r.certPdfUrl;
+          pdfLinkEl.classList.remove('hidden');
+        } else {
+          pdfLinkEl.classList.add('hidden');
+        }
+
         buildFields();
         renderCert();
         showToast('✅ Google Sheet मधून माहिती आली!', 'success');
@@ -763,67 +771,163 @@
       return vals.name || '';
     }
 
+    async function buildUnsignedPdfBase64() {
+      const orig = document.getElementById('a4Sheet');
+      const isLand = orig.classList.contains('is-landscape');
+
+      const clone = orig.cloneNode(true);
+      clone.style.position = 'fixed';
+      clone.style.left = '-10000px';
+      clone.style.top = '0';
+      clone.style.boxShadow = 'none';
+      clone.style.zIndex = '-1';
+
+      // स्वाक्षरीच्या जागेवर "स्वाक्षरीशिवाय (WITHOUT SIGNATURE)" लावा
+      clone.querySelectorAll('.sign-area').forEach(el => {
+        el.innerHTML = `<div style="border:1.5px dashed #b91c1c; background:#fef2f2; color:#991b1b; padding:8px 10px; border-radius:6px; font-size:11px; font-weight:700; text-align:center;">
+          🚫 स्वाक्षरीशिवाय (WITHOUT SIGNATURE)<br>
+          <span style="font-weight:400; font-size:9.5px;">फक्त पडताळणी प्रत — प्रत्यक्ष सही व शिक्क्याशिवाय मूळ दाखला ग्राह्य नाही</span>
+        </div>`;
+      });
+
+      // तिरका वॉटरमार्क जोडा (Edit न होणारी PDF प्रत)
+      const wm = document.createElement('div');
+      wm.style.cssText = 'position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:99;';
+      wm.innerHTML = `<span style="transform:rotate(-28deg); font-size:36px; font-weight:800; color:rgba(185,28,28,0.12); border:3px dashed rgba(185,28,28,0.18); padding:10px 22px; border-radius:10px; text-align:center; white-space:nowrap;">फक्त पडताळणीसाठी • स्वाक्षरीशिवाय</span>`;
+      clone.appendChild(wm);
+
+      document.body.appendChild(clone);
+      try {
+        await new Promise(r => setTimeout(r, 400));
+        const canvas = await html2canvas(clone, {
+          scale: 1.6,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: '#ffffff'
+        });
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: isLand ? 'landscape' : 'portrait',
+          unit: 'mm',
+          format: 'a4',
+          compress: true
+        });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const imgData = canvas.toDataURL('image/jpeg', 0.86);
+
+        let drawW = pageW - 6;
+        let drawH = (canvas.height * drawW) / canvas.width;
+        if (drawH > pageH - 6) {
+          drawH = pageH - 6;
+          drawW = (canvas.width * drawH) / canvas.height;
+        }
+        const x = (pageW - drawW) / 2;
+        const y = (pageH - drawH) / 2;
+        pdf.addImage(imgData, 'JPEG', x, y, drawW, drawH, undefined, 'FAST');
+
+        return pdf.output('datauristring').split(',')[1];
+      } finally {
+        document.body.removeChild(clone);
+      }
+    }
+
     async function saveDirectToSheet() {
       const t = document.getElementById('certType').value;
       const name = getApplicantNameByType(t).trim();
       if (!name) return showToast('कृपया आधी अर्जदाराचे / मालकाचे नाव भरा.', 'error');
-      try {
-        const svcMap = {
-  marriage: 'marriage', birth: 'birth', death: 'death',
-  yenebaki: 'yenebaki', namuna8: 'namuna8', niradhar: 'niradhar',
-  self_decl: 'residence', rts_form: 'other'
-};
-const res = await apiPost({
-  action: 'saveCert',
-  token: ses.token,
-  appNo,
-  serviceId: svcMap[t] || 'other',
-  service: document.getElementById('certType').selectedOptions[0].textContent,
-  name,
-  address: vals.addr || vals.husbandAddrMr || vals.villageMr || vals.gpMr || 'कर्नाळ',
-  extra: extraData,
-  pdfBase64
-});
-        const mappedId = svcMap[t] || 'other';
-        const svc = (typeof getServiceById === 'function' && getServiceById(mappedId)) || { id: mappedId, fee: 50 };
 
-        const extraData = {};
-        (FIELDS[t] || []).forEach(([id]) => { extraData[id] = vals[id] || ''; });
-        if (t === 'namuna8') extraData.n8RowsJson = JSON.stringify(n8Rows);
+      const btn = document.getElementById('btnSaveCert');
+      let appNo = document.getElementById('fAppNo').value.trim();
+
+      const svcMap = {
+        marriage: 'marriage', birth: 'birth', death: 'death',
+        yenebaki: 'yenebaki', namuna8: 'namuna8', niradhar: 'niradhar',
+        self_decl: 'residence', rts_form: 'other'
+      };
+      const mappedId = svcMap[t] || 'other';
+      const serviceLabel = document.getElementById('certType').selectedOptions[0].textContent;
+      const addrVal = vals.addr || vals.husbandAddrMr || vals.villageMr || vals.gpMr || 'कर्नाळ';
+
+      const extraData = {};
+      (FIELDS[t] || []).forEach(([id]) => { extraData[id] = vals[id] || ''; });
+      if (t === 'namuna8') extraData.n8RowsJson = JSON.stringify(n8Rows);
+
+      btn.disabled = true;
+      btn.textContent = '⏳ सेव्ह होत आहे...';
+
+      try {
+        if (!appNo) {
+          if (!confirm('अर्ज क्रमांक रिकामा आहे!\nपेमेंट केलेला अर्ज असेल तर आधी तो ID (उदा. GP-2026-31244) वर टाका.\nतरीही नवीन काउंटर अर्ज तयार करायचा का?')) {
+            return;
+          }
+          const svc = (typeof getServiceById === 'function' && getServiceById(mappedId)) || { id: mappedId, fee: 50 };
+          const createRes = await apiPost({
+            action: 'submit',
+            serviceId: svc.id,
+            service: serviceLabel,
+            name,
+            mobile: vals.phone || '',
+            address: addrVal,
+            utr: 'DIRECT-COUNTER',
+            fee: Number(vals.feeAmt || svc.fee || 50),
+            screenshotBase64: '',
+            extra: extraData
+          });
+          if (!createRes.ok) throw new Error(createRes.error);
+          appNo = createRes.record.appNo;
+          document.getElementById('fAppNo').value = appNo;
+          if ('certNo' in vals) vals.certNo = appNo;
+          buildFields();
+          renderCert();
+        }
+
+        showToast('⏳ Verification PDF तयार करून ' + appNo + ' वर सेव्ह करत आहोत...', 'info');
+        const pdfBase64 = await buildUnsignedPdfBase64();
 
         const res = await apiPost({
-          action: 'submit',
-          serviceId: svc.id,
-          service: document.getElementById('certType').selectedOptions[0].textContent,
+          action: 'saveCert',
+          token: ses.token,
+          appNo,
+          serviceId: mappedId,
+          service: serviceLabel,
           name,
-          mobile: vals.phone || '',
-          address: vals.addr || vals.husbandAddrMr || vals.villageMr || vals.gpMr || 'कर्नाळ',
-          utr: 'DIRECT-COUNTER',
-          fee: Number(vals.feeAmt || svc.fee || 50),
-          screenshotBase64: '',
-          extra: extraData
+          address: addrVal,
+          extra: extraData,
+          pdfBase64
         });
+        if (res.authError) {
+          alert('सत्र संपले आहे, कृपया पुन्हा लॉगिन करा.');
+          window.location.href = 'login.html';
+          return;
+        }
         if (!res.ok) throw new Error(res.error);
-        document.getElementById('fAppNo').value = res.record.appNo;
-        if ('certNo' in vals) vals.certNo = res.record.appNo;
-        buildFields();
-        renderCert();
-        showToast('✅ नोंदवले! QR ID: ' + res.record.appNo, 'success');
+
+        const pdfLinkEl = document.getElementById('savedPdfLink');
+        if (res.certPdfUrl) {
+          pdfLinkEl.href = res.certPdfUrl;
+          pdfLinkEl.classList.remove('hidden');
+        }
+        showToast('✅ ' + appNo + ' वर सेव्ह झाले व Verification PDF तयार झाली!', 'success');
       } catch (err) {
         showToast('❌ ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 सेव्ह करा व Verification PDF बनवा';
       }
     }
 
     function qrBlock(appNo) {
       const verifyUrl = `https://ajy2005.github.io/egram/verify.html?appNo=${encodeURIComponent(appNo || 'DEMO')}`;
-      const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(verifyUrl)}`;
+      const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(verifyUrl)}`;
       return `
         <div class="qr-verify-box">
-          <img src="${qrImg}" alt="Verify QR">
+          <img src="${qrImg}" crossorigin="anonymous" alt="Verify QR">
           <div class="qr-verify-txt">
             <strong>पडताळणीसाठी QR स्कॅन करा</strong><br>
             ID: <b>${escHtml(appNo || 'ASSK')}</b><br>
-            <span>online verify @ ASSK कर्नाळ</span>
+            <span>PDF Verify @ ASSK कर्नाळ</span>
           </div>
         </div>`;
     }
