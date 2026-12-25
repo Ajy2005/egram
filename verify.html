@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>अधिकृत दाखला पडताळणी (Read-Only) - ग्रामपंचायत कर्नाळ</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: #e2e8f0; }
+    .verify-topbar {
+      background: var(--navy); color: #fff; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 500; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .verify-topbar .vt-title { font-size: 16px; font-weight: 700; }
+    .verify-topbar .vt-sub { font-size: 12px; color: #fde047; }
+    .verify-wrap { max-width: 1400px; margin: 18px auto; padding: 0 14px 36px; overflow-x: auto; }
+
+    .status-strip {
+      max-width: 210mm; margin: 0 auto 12px; background: #fff; border-radius: 10px;
+      border-left: 6px solid #16a34a; padding: 11px 16px; box-shadow: var(--shadow);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 13.5px;
+    }
+    .status-strip.landscape { max-width: 287mm; }
+    .status-strip.pending { border-left-color: #d97706; background: #fffbeb; }
+    .status-strip.rejected { border-left-color: #dc2626; background: #fef2f2; }
+
+    /* Non-editable official sheet with watermark */
+    .a4-cert {
+      width: 210mm; min-height: 278mm; margin: 0 auto; background: #fff; color: #000;
+      padding: 12mm 14mm; border: 2px solid #000; box-shadow: 0 10px 28px rgba(0,0,0,0.16);
+      font-family: 'Mukta', 'Times New Roman', serif; position: relative; overflow: hidden;
+      font-size: 13.5px; line-height: 1.55; user-select: none; -webkit-user-select: none;
+    }
+    .a4-cert.is-landscape {
+      width: 287mm; min-height: 196mm; padding: 6mm 7mm; font-size: 10.5px; line-height: 1.25;
+      border: 1px solid #64748b;
+    }
+    .watermark-layer {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 2; overflow: hidden;
+    }
+    .watermark-layer span {
+      transform: rotate(-30deg); font-size: 40px; font-weight: 800; letter-spacing: 2px;
+      color: rgba(185, 28, 28, 0.085); text-align: center; line-height: 1.4; white-space: nowrap;
+      border: 3px dashed rgba(185, 28, 28, 0.13); padding: 10px 26px; border-radius: 10px;
+    }
+    .cert-inner-border {
+      position: relative; z-index: 3; border: 1px solid #333; padding: 9mm 10mm;
+      min-height: 252mm; display: flex; flex-direction: column;
+    }
+    .a4-cert.is-landscape .cert-inner-border { border: none; min-height: 182mm; padding: 1mm; }
+
+    .cert-emblem-img { width: auto; max-width: 120px; object-fit: contain; display: block; margin: 0 auto 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .marriage-top-grid { display: grid; grid-template-columns: 1fr 160px 1fr; border: 1px solid #000; margin-bottom: 6px; }
+    .marriage-photo-cell { display: flex; align-items: center; justify-content: center; min-height: 110px; padding: 6px; }
+    .marriage-photo-placeholder { width: 88px; height: 104px; border: 1px dashed #666; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #555; text-align: center; }
+    .marriage-emblem-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-left: 1px solid #ccc; border-right: 1px solid #ccc; padding: 6px 4px; }
+    .marriage-emblem-cell .motto { font-size: 10.5px; font-weight: 700; margin-top: 2px; }
+
+    .cert-hdr { text-align: center; margin-bottom: 10px; }
+    .cert-hdr .gov { font-size: 15px; font-weight: 700; }
+    .cert-hdr .sub { font-size: 12px; }
+    .cert-hdr .title-mr { font-size: 17px; font-weight: 800; text-decoration: underline; margin-top: 4px; }
+    .meta-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 5px 4px; margin: 8px 0 12px; }
+    .gp-top-line { text-align: center; font-size: 13.5px; line-height: 1.7; margin-bottom: 12px; }
+    .dispatch-row { display: flex; justify-content: flex-end; gap: 36px; font-size: 13px; margin: 10px 0 14px; }
+    .cert-body p { margin-bottom: 9px; text-align: justify; }
+    .dotted-val { border-bottom: 1px dotted #000; display: inline-block; min-width: 105px; padding: 0 4px; font-weight: 700; }
+
+    .bilingual-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    .bilingual-tbl td { border: 1px solid #666; padding: 6px 8px; width: 50%; vertical-align: top; }
+
+    /* Namuna 8 (27-column landscape) */
+    .n8-sap-title { text-align: center; font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .n8-sap-meta { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; padding: 0 8px; }
+    .n8-sap-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.6px; }
+    .n8-sap-tbl th, .n8-sap-tbl td { border: 1px solid #000; padding: 2px 1.5px; text-align: center; vertical-align: middle; word-wrap: break-word; overflow-wrap: break-word; line-height: 1.18; }
+    .n8-sap-tbl thead th { background: #e5e7eb; font-weight: 700; font-size: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .n8-sap-tbl tr.n8-colnum td { background: #f8fafc; font-weight: 700; font-size: 7.8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .n8-sap-tbl tbody td { vertical-align: top; padding-top: 4px; padding-bottom: 4px; }
+    .n8-sap-tbl tbody tr.n8-subrow td { height: 22mm; }
+    .n8-sap-tbl td.n8-left { text-align: left; padding: 4px 3px; white-space: pre-line; }
+    .n8-vert-th { writing-mode: vertical-rl; white-space: nowrap; display: inline-block; font-size: 7.6px; }
+    .n8-vert-val { writing-mode: vertical-rl; white-space: nowrap; display: inline-block; margin: 0 auto; font-size: 8.6px; font-weight: 600; line-height: 1; }
+    .n8-sap-disclaimer { margin-top: 8px; font-size: 9.2px; line-height: 1.45; }
+    .n8-sap-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; font-size: 10px; font-weight: 700; }
+
+    .cert-footer-zone { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; }
+    .qr-verify-box { display: flex; align-items: center; gap: 10px; border: 1px solid #444; padding: 6px 8px; border-radius: 6px; background: #fff; }
+    .qr-verify-box img { width: 78px; height: 78px; display: block; }
+    .a4-cert.is-landscape .qr-verify-box img { width: 52px; height: 52px; }
+    .qr-verify-txt { font-size: 10px; line-height: 1.35; max-width: 150px; }
+    .unsigned-box {
+      border: 1.5px dashed #b91c1c; background: #fef2f2; color: #991b1b;
+      padding: 8px 12px; border-radius: 6px; text-align: center; font-size: 11px; font-weight: 700; max-width: 260px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .verify-disclaimer { margin-top: 10px; border-top: 1.5px dashed #b91c1c; padding-top: 5px; text-align: center; font-size: 10.5px; color: #991b1b; font-weight: 700; }
+
+    .pdf-embed-wrap { max-width: 210mm; margin: 0 auto 14px; background: #fff; border-radius: 10px; padding: 12px; box-shadow: var(--shadow); }
+    .pdf-embed-wrap iframe { width: 100%; height: 78vh; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .msg-box { max-width: 560px; margin: 40px auto; background: #fff; border-radius: 14px; padding: 28px; text-align: center; box-shadow: var(--shadow); }
+
+    @page { size: A4 portrait; margin: 6mm; }
+    @page landscapePage { size: A4 landscape; margin: 4mm; }
+    @media print {
+      body { background: #fff !important; }
+      .verify-topbar, .status-strip, .pdf-embed-wrap, .no-print { display: none !important; }
+      .verify-wrap { padding: 0 !important; margin: 0 !important; }
+      .a4-cert { width: 100%; min-height: auto; border: 2px solid #000; box-shadow: none; padding: 8mm 10mm; }
+      .cert-inner-border { min-height: 256mm; }
+      .a4-cert.is-landscape { page: landscapePage; width: 100%; border: none; padding: 2mm; }
+      .a4-cert.is-landscape .cert-inner-border { min-height: 192mm; padding: 1mm; border: none; }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+  <div class="verify-topbar no-print">
+    <div>
+      <div class="vt-title">🔒 अधिकृत दाखला पडताळणी प्रत (Read-Only • एडिट होत नाही)</div>
+      <div class="vt-sub">ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली — स्वाक्षरीशिवाय (Without Sign)</div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a id="drivePdfBtn" href="#" target="_blank" class="btn btn-saffron btn-sm hidden">📄 मूळ लॉक केलेली PDF उघडा</a>
+      <button class="btn btn-green btn-sm" onclick="window.print()">📥 PDF सेव्ह / प्रिंट करा</button>
+      <a href="index.html" class="btn btn-light btn-sm">← पोर्टलवर परत</a>
+    </div>
+  </div>
+
+  <div class="verify-wrap">
+    <div id="stateBox" class="msg-box">⏳ Google Sheet मधून दाखल्याची माहिती पडताळत आहोत...</div>
+
+    <div id="statusStrip" class="status-strip hidden"></div>
+
+    <!-- Optional: Direct locked Google Drive PDF embed if certPdfUrl is saved -->
+    <div id="pdfEmbedWrap" class="pdf-embed-wrap hidden">
+      <div style="font-weight:700; color:var(--gov-blue); margin-bottom:8px;">📄 ग्रामपंचायतीने अपलोड केलेली मूळ PDF प्रत (View Only):</div>
+      <iframe id="pdfFrame" src=""></iframe>
+    </div>
+
+    <!-- Official Non-Editable Read-Only Certificate View (Without Signature) -->
+    <div id="sheetWrap" class="hidden">
+      <div class="a4-cert" id="a4Sheet">
+        <div class="watermark-layer"><span>फक्त पडताळणीसाठी • स्वाक्षरीशिवाय<br>READ-ONLY • ASSK कर्नाळ</span></div>
+        <div class="cert-inner-border" id="certOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=3"></script>
+  <script>
+    const safeEsc = s => (typeof escHtml === 'function')
+      ? escHtml(s)
+      : String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function maskAadhaar(val) {
+      const s = String(val ?? '').trim();
+      const digits = s.replace(/\D/g, '');
+      if (digits.length === 12) return 'XXXX-XXXX-' + digits.slice(-4);
+      return s || '—';
+    }
+
+    function maskMobile(val) {
+      const digits = String(val ?? '').replace(/\D/g, '');
+      if (digits.length >= 10) return 'XXXXXX' + digits.slice(-4);
+      return val || '—';
+    }
+
+    function emblemImgHtml(h = 62) {
+      return `<img src="emblem.png" alt="लोगो" class="cert-emblem-img" style="height:${h}px;"
+        onerror="this.onerror=null; this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-block';"><span style="display:none; font-size:${Math.round(h * 0.5)}px; line-height:1;">🏛️</span>`;
+    }
+
+    function qrBlock(appNo) {
+      const verifyUrl = `${location.origin}${location.pathname}?appNo=${encodeURIComponent(appNo)}`;
+      const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(verifyUrl)}`;
+      return `
+        <div class="qr-verify-box">
+          <img src="${qrImg}" alt="Verify QR">
+          <div class="qr-verify-txt">
+            <strong>पडताळणी QR कोड</strong><br>
+            ID: <b>${safeEsc(appNo)}</b><br>
+            <span>Read-Only • Verified</span>
+          </div>
+        </div>`;
+    }
+
+    function unsignedBlock(roleText) {
+      return `<div class="unsigned-box">
+        🚫 स्वाक्षरीशिवाय (WITHOUT SIGNATURE)<br>
+        <span style="font-weight:600; font-size:10px;">${safeEsc(roleText)}</span><br>
+        <span style="font-weight:400; font-size:9.5px;">प्रत्यक्ष सही व शिक्क्यानिशीच मूळ दाखला ग्राह्य</span>
+      </div>`;
+    }
+
+    function disclaimerLine() {
+      return `<div class="verify-disclaimer">
+        ⚠️ सूचना: ही माहिती थेट ग्रामपंचायत नोंदवहीवरून (Google Sheet) फक्त पडताळणीसाठी दाखवली आहे. ही प्रत एडिट करता येत नाही व यावर कोणतीही डिजिटल सही नाही.
+      </div>`;
+    }
+
+    function getDrivePreviewUrl(url) {
+      if (!url) return '';
+      const m = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+      return url;
+    }
+
+    function renderReadOnlyCert(r) {
+      const ex = r.extra || {};
+      const appNo = r.appNo;
+      const t = r.serviceId || 'other';
+      const v = (val, fb = '—') => safeEsc((val !== undefined && val !== null && String(val).trim() !== '') ? val : fb);
+      const dt = (val) => val ? safeEsc(typeof fmtDateIN === 'function' ? fmtDateIN(val) : val) : '—';
+
+      const sheet = document.getElementById('a4Sheet');
+      const strip = document.getElementById('statusStrip');
+      const isLand = t === 'namuna8';
+      sheet.classList.toggle('is-landscape', isLand);
+      strip.classList.toggle('landscape', isLand);
+
+      let stClass = '', stLabel = '⏳ प्रलंबित (Pending)';
+      if (r.status === 'Approved') stLabel = '✅ मंजूर (Verified by Gram Panchayat)';
+      else if (r.status === 'Rejected') { stClass = 'rejected'; stLabel = '❌ नाकारलेला (Rejected)'; }
+      else stClass = 'pending';
+
+      strip.className = `status-strip ${stClass} ${isLand ? 'landscape' : ''}`;
+      strip.innerHTML = `
+        <div><b>अर्ज क्र.:</b> ${v(appNo)} &nbsp;|&nbsp; <b>स्थिती:</b> ${stLabel}</div>
+        <div><b>सेवा:</b> ${v(r.service)} ${r.visitDate ? `&nbsp;|&nbsp; <b>भेट तारीख:</b> ${dt(r.visitDate)}` : ''}</div>`;
+      strip.classList.remove('hidden');
+
+      // Show locked Google Drive PDF directly if saved on the record
+      const pdfUrl = r.certPdfUrl || ex.certPdfUrl || '';
+      if (pdfUrl) {
+        const btn = document.getElementById('drivePdfBtn');
+        btn.href = pdfUrl;
+        btn.classList.remove('hidden');
+        document.getElementById('pdfFrame').src = getDrivePreviewUrl(pdfUrl);
+        document.getElementById('pdfEmbedWrap').classList.remove('hidden');
+      }
+
+      let html = '';
+
+      if (t === 'namuna8') {
+        let rows = [];
+        if (ex.n8RowsJson) {
+          try { const p = JSON.parse(ex.n8RowsJson); if (Array.isArray(p)) rows = p; } catch (_) {}
+        }
+        if (!rows.length) {
+          rows = [{
+            propDesc: ex.propDesc || '', buildYear: ex.buildYear || '',
+            areaSqFt: ex.areaSqFt || '', areaSqM: ex.areaSqM || '',
+            rrLand: ex.rrLand || '', rrBuilding: ex.rrBuilding || '', rrConst: ex.rrConst || '',
+            depRate: ex.depRate || '', useFactor: ex.useFactor || '',
+            capValue: ex.capValue || '', taxRate: ex.taxRate || '', houseTax: ex.houseTax || ''
+          }];
+        }
+        const rs = rows.length;
+        const rowsHtml = rows.map((row, i) => {
+          const areaTxt = (row.areaSqM || row.areaSqFt)
+            ? `${safeEsc(row.areaSqM || '-')}${row.areaSqFt ? `<br>(${safeEsc(row.areaSqFt)} चौ.फू)` : ''}`
+            : (ex.area ? safeEsc(ex.area) : '');
+          const left = i === 0 ? `
+            <td rowspan="${rs}">${safeEsc(ex.srNo || '')}</td>
+            <td rowspan="${rs}">${safeEsc(ex.street || '')}</td>
+            <td rowspan="${rs}">${safeEsc(ex.surveyNo || '-')}</td>
+            <td rowspan="${rs}"><b>${safeEsc(ex.propNo || ex.propertyNo || '')}</b></td>
+            <td rowspan="${rs}" class="n8-left">${safeEsc(ex.ownerName || r.name || '')}</td>
+            <td rowspan="${rs}">${safeEsc(ex.occupierName || 'खुद्द')}</td>` : '';
+          const right = i === 0 ? `
+            <td rowspan="${rs}">${safeEsc(ex.lightTax || '')}</td>
+            <td rowspan="${rs}">${safeEsc(ex.healthTax || '')}</td>
+            <td rowspan="${rs}">${safeEsc(ex.waterTax || '')}</td>
+            <td rowspan="${rs}"><b>${safeEsc(ex.totalTax || '')}</b></td>
+            <td rowspan="${rs}">${safeEsc(ex.apHouseTax || '')}</td>
+            <td rowspan="${rs}">${safeEsc(ex.apLightTax || '')}</td>
+            <td rowspan="${rs}">${safeEsc(ex.apHealthTax || '')}</td>
+            <td rowspan="${rs}">${safeEsc(ex.apWaterTax || '')}</td>
+            <td rowspan="${rs}"><b>${safeEsc(ex.apTotalTax || '')}</b></td>
+            <td rowspan="${rs}" class="n8-left">${safeEsc(ex.remarks27 || '')}</td>` : '';
+          return `<tr class="n8-subrow">
+            ${left}
+            <td class="n8-left">${safeEsc(row.propDesc || '')}</td>
+            <td>${safeEsc(row.buildYear || '')}</td>
+            <td>${areaTxt}</td>
+            <td>${row.rrLand ? `<span class="n8-vert-val">${safeEsc(row.rrLand)}</span>` : ''}</td>
+            <td>${row.rrBuilding ? `<span class="n8-vert-val">${safeEsc(row.rrBuilding)}</span>` : ''}</td>
+            <td>${row.rrConst ? `<span class="n8-vert-val">${safeEsc(row.rrConst)}</span>` : ''}</td>
+            <td>${row.depRate ? `<span class="n8-vert-val">${safeEsc(row.depRate)}</span>` : ''}</td>
+            <td>${safeEsc(row.useFactor || '')}</td>
+            <td>${row.capValue ? `<span class="n8-vert-val">${safeEsc(row.capValue)}</span>` : ''}</td>
+            <td>${safeEsc(row.taxRate || '')}</td>
+            <td><b>${safeEsc(row.houseTax || '')}</b></td>
+            ${right}
+          </tr>`;
+        }).join('');
+
+        html = `
+          <div class="n8-sap-title">सन ${v(ex.yearRange || ex.yearFrom || '2023-2024 ते 2026-2027')} साठी कर आकारणी नोंदवही</div>
+          <div class="n8-sap-meta">
+            <span>ग्रामपंचायत : ${v(ex.gpMr, 'कर्नाळ')}</span>
+            <span>तालुका : ${v(ex.talMr, 'मिरज')}</span>
+            <span>जिल्हा : ${v(ex.distMr, 'सांगली')}</span>
+            <span>वॉर्ड क्रमांक : ${v(ex.wardNo, '—')}</span>
+          </div>
+          <table class="n8-sap-tbl">
+            <colgroup>
+              <col style="width:2.5%"><col style="width:4.5%"><col style="width:2.5%"><col style="width:3.5%">
+              <col style="width:10.5%"><col style="width:3.5%"><col style="width:7.5%"><col style="width:3.0%">
+              <col style="width:4.5%"><col style="width:2.5%"><col style="width:2.2%"><col style="width:2.5%">
+              <col style="width:2.3%"><col style="width:2.5%"><col style="width:3.3%"><col style="width:2.7%">
+              <col style="width:2.8%"><col style="width:2.5%"><col style="width:2.5%"><col style="width:2.5%"><col style="width:3.0%">
+              <col style="width:2.0%"><col style="width:2.0%"><col style="width:2.0%"><col style="width:2.0%"><col style="width:2.0%">
+              <col style="width:16.7%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th rowspan="2">अ.क्र.</th><th rowspan="2">रस्त्याचे नाव</th><th rowspan="2">गट क्र.</th><th rowspan="2">मालमत्ता क्र.</th>
+                <th rowspan="2">मालकाचे नाव</th><th rowspan="2">भोगवटादार</th><th rowspan="2">मालमत्तेचे वर्णन</th>
+                <th rowspan="2">बांधकाम वर्ष</th><th rowspan="2">क्षेत्रफळ चौ.मी/(चौ.फू)</th>
+                <th colspan="3">रेडीरेकनर दर प्रती चौ.मी</th>
+                <th rowspan="2">घ<br>सा<br>रा</th><th rowspan="2">भा<br>रां<br>क</th><th rowspan="2">भांड<br>वली<br>मूल्य</th><th rowspan="2">करा<br>चा<br>दर</th>
+                <th colspan="5">वार्षिक कराची रक्कम (रुपयात)</th>
+                <th colspan="5">अपीलाचे निकाल व फेरफार</th>
+                <th rowspan="2">शेरा</th>
+              </tr>
+              <tr>
+                <th><span class="n8-vert-th">जमीन</span></th><th><span class="n8-vert-th">इमारत</span></th><th><span class="n8-vert-th">बांधकाम</span></th>
+                <th>इमारत कर</th><th>दिवाबत्ती</th><th>आरोग्य</th><th>पाणीपट्टी</th><th>एकूण</th>
+                <th><span class="n8-vert-th">इमारत</span></th><th><span class="n8-vert-th">दिवाबत्ती</span></th><th><span class="n8-vert-th">आरोग्य</span></th><th><span class="n8-vert-th">पाणी</span></th><th><span class="n8-vert-th">एकूण</span></th>
+              </tr>
+              <tr class="n8-colnum">
+                <td>१</td><td>२</td><td>३</td><td>४</td><td>५</td><td>६</td><td>७</td><td>८</td><td>९</td>
+                <td>१०</td><td>११</td><td>१२</td><td>१३</td><td>१४</td><td>१५</td><td>१६</td>
+                <td>१७</td><td>१८</td><td>१९</td><td>२०</td><td>२१</td>
+                <td>२२</td><td>२३</td><td>२४</td><td>२५</td><td>२६</td><td>२७</td>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="n8-sap-disclaimer">
+            सदरचा उतारा हा मालकी हक्काचा नसून करआकारणीचा आहे. सदरच्या उताऱ्यावरून खरेदी विक्रीचा व्यवहार झालेस त्यास ग्रामपंचायत जबाबदार राहणार नाही.<br>
+            शासन परिपत्रक क्र.VTM२६०३ /प्र.क्र.२०६८/पं.रा.४ दि २० नोव्हेंबर २००३ नुसार ग्रामीण भागातील घरांची नोंदणी पती-पत्नी यांच्या संयुक्त नांवे करण्याबाबत निर्देशित करण्यात आलेले आहे.
+          </div>
+          <div class="n8-sap-bottom">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <span>जावक क्र. - ${v(ex.jawakNo, appNo)}</span>
+              ${qrBlock(appNo)}
+            </div>
+            ${unsignedBlock('ग्रामपंचायत कर्नाळ — Read-Only प्रत')}
+            <div>दिनांक - ${v(ex.issueDate || r.date, '—')}</div>
+          </div>
+          ${disclaimerLine()}`;
+      } else if (t === 'marriage') {
+        html = `
+          <div class="marriage-top-grid">
+            <div class="marriage-photo-cell"><div class="marriage-photo-placeholder">पती फोटो<br>(मूळ प्रतीवर)</div></div>
+            <div class="marriage-emblem-cell">${emblemImgHtml(64)}<div class="motto">सत्यमेव जयते</div></div>
+            <div class="marriage-photo-cell"><div class="marriage-photo-placeholder">पत्नी फोटो<br>(मूळ प्रतीवर)</div></div>
+          </div>
+          <div class="cert-hdr">
+            <div class="gov">महाराष्ट्र शासन</div>
+            <div class="sub">नमुना “ई” &nbsp; Form No. E &nbsp;|&nbsp; [पहा कलम ६(१) आणि नियम ५]</div>
+            <div class="title-mr">विवाह नोंदणीचे प्रमाणपत्र &nbsp; CERTIFICATE OF REGISTRATION OF MARRIAGE</div>
+          </div>
+          <div class="meta-row"><span>जावक क्र.: ${v(ex.jawakNo, '—')}</span><span>दा. क्र. / ID: ${v(ex.certNo || appNo)}</span></div>
+          <div class="cert-body" style="line-height:1.9;">
+            <p>प्रमाणित करण्यात येते की, / Certified that the marriage between</p>
+            <p><b>पतीचे नाव:</b> ${v(ex.husbandMr || ex.groomName || r.name)} &nbsp;|&nbsp; <b>आधार क्र.:</b> ${safeEsc(maskAadhaar(ex.husbandAadhaar))}<br>
+               <b>Husband Name:</b> ${v(ex.husbandEn, '—')} &nbsp;|&nbsp; <b>पत्ता:</b> ${v(ex.husbandAddrMr || r.address, 'कर्नाळ')}</p>
+            <p><b>पत्नीचे नाव:</b> ${v(ex.wifeMr || ex.brideName)} &nbsp;|&nbsp; <b>आधार क्र.:</b> ${safeEsc(maskAadhaar(ex.wifeAadhaar))}<br>
+               <b>Wife Name:</b> ${v(ex.wifeEn, '—')} &nbsp;|&nbsp; <b>पत्ता:</b> ${v(ex.wifeAddrMr, '—')}</p>
+            <p><b>विवाह दिनांक:</b> ${v(ex.mDate || ex.marriageDate)} &nbsp;|&nbsp; <b>स्थळ:</b> ${v(ex.mPlaceMr || ex.marriagePlace, 'कर्नाळ')}</p>
+            <p>महाराष्ट्र विवाह मंडळाचे विनियमन आणि विवाह नोंदणी विधेयक, १९९८ अन्वये:<br>
+               <b>खंड क्र. (Volume):</b> ${v(ex.volNo, '—')} &nbsp;|&nbsp; <b>अनुक्रमांक (Serial No.):</b> ${v(ex.serNo, '—')} &nbsp;|&nbsp; <b>नोंदणी दिनांक:</b> ${v(ex.regDate || r.date)}</p>
+          </div>
+          <div class="cert-footer-zone">${qrBlock(appNo)}${unsignedBlock('निबंधक विवाह नोंदणी तथा ग्रामसेवक, कर्नाळ')}</div>
+          ${disclaimerLine()}`;
+      } else if (t === 'birth' || t === 'death') {
+        const isBirth = t === 'birth';
+        html = `
+          <div class="meta-row" style="border-top:none;"><span>प्रमाणपत्र क्र.: ${v(ex.certNo || appNo)}</span><span>नमुना ५ / Form 5</span></div>
+          <div class="cert-hdr">
+            ${emblemImgHtml(50)}
+            <div class="gov">महाराष्ट्र शासन / Government of Maharashtra — आरोग्य विभाग</div>
+            <div class="sub">स्थानिक क्षेत्र: ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</div>
+            <div class="title-mr">${isBirth ? 'जन्म प्रमाणपत्र / BIRTH CERTIFICATE' : 'मृत्यू प्रमाणपत्र / DEATH CERTIFICATE'}</div>
+          </div>
+          <table class="bilingual-tbl">
+            <tr><td><b>${isBirth ? 'बाळाचे पूर्ण नाव' : 'मयताचे पूर्ण नाव'}:</b><br>${v(isBirth ? (ex.childMr || ex.childName || r.name) : (ex.decMr || ex.deceasedName || r.name))} / ${v(isBirth ? ex.childEn : ex.decEn, '')}</td><td><b>लिंग / Sex:</b><br>${v(ex.sex)}</td></tr>
+            <tr><td><b>${isBirth ? 'जन्मतारीख' : 'मृत्यू तारीख'}:</b><br>${v(isBirth ? (ex.dob || ex.birthDate) : (ex.dod || ex.deathDate))}</td><td><b>ठिकाण:</b><br>${v(isBirth ? ex.pob : (ex.pod || ex.deathPlace), 'कर्नाळ')}</td></tr>
+            <tr><td><b>आईचे नाव:</b><br>${v(ex.mother)}</td><td><b>वडील / पतीचे नाव:</b><br>${v(ex.father || ex.parentsName)}</td></tr>
+            <tr><td><b>पत्ता:</b><br>${v(isBirth ? ex.addrBirth : ex.addrDeath, r.address || 'कर्नाळ')}</td><td><b>कायमचा पत्ता:</b><br>${v(ex.addrPerm, r.address || 'कर्नाळ')}</td></tr>
+            <tr><td><b>नोंदणी क्र.:</b> ${v(ex.regNo)}</td><td><b>नोंदणी दिनांक:</b> ${v(ex.regDate || r.date)}</td></tr>
+            <tr><td><b>आधार क्र.:</b> ${safeEsc(maskAadhaar(ex.aadhaar))}</td><td><b>दिनांक:</b> ${v(ex.issueDate || r.date)}</td></tr>
+          </table>
+          <div class="cert-footer-zone">${qrBlock(appNo)}${unsignedBlock('निबंधक, जन्म-मृत्यू नोंदणी अधिकारी, कर्नाळ')}</div>
+          ${disclaimerLine()}`;
+      } else if (t === 'yenebaki' || t === 'niradhar') {
+        const isND = t === 'yenebaki';
+        html = `
+          <div class="gp-top-line">
+            ग्रामपंचायत कार्यालय <span class="dotted-val">${v(ex.gpMr, 'कर्नाळ')}</span> ता. <span class="dotted-val" style="min-width:80px;">${v(ex.talMr, 'मिरज')}</span> जि. <span class="dotted-val" style="min-width:80px;">${v(ex.distMr, 'सांगली')}</span>
+          </div>
+          <div class="cert-hdr"><div class="title-mr">${isND ? 'थकबाकी नसल्याचे प्रमाणपत्र / No Dues Certificate' : 'निराधार असल्याचा दाखला / Certificate of Niradhar'}</div></div>
+          <div class="dispatch-row">
+            <div>जा.क्र.: <span class="dotted-val" style="min-width:95px;">${v(ex.jawakNo, appNo)}</span></div>
+            <div>दिनांक: <span class="dotted-val" style="min-width:95px;">${v(ex.issueDate || r.date)}</span></div>
+          </div>
+          <div class="cert-body" style="line-height:2.05;">
+            <p>श्री./श्रीमती <b>${v(ex.nameMr || r.name)}</b> (${v(ex.nameEn, '')})</p>
+            <p>आधारकार्ड क्र.: <b>${safeEsc(maskAadhaar(ex.aadhaar))}</b></p>
+            ${isND
+              ? `<p>हे/ह्या मौजे <b>${v(ex.villageMr, 'कर्नाळ')}</b> येथील कायमचे रहिवासी असून त्यांच्याकडे ग्रामपंचायतीची कोणत्याही प्रकारची थकबाकी नाही.${ex.propertyNo ? ` (मिळकत/पावती क्र.: <b>${v(ex.propertyNo)}</b>)` : ''}</p>
+                 <p>Certified that the applicant is a permanent resident of <b>${v(ex.villageEn, 'Karnal')}</b> and has no balance due towards Grampanchayat.</p>`
+              : `<p>हे/ह्या ग्रामपंचायत <b>${v(ex.gpMr, 'कर्नाळ')}</b> येथील रहिवासी असून स्थानिक चौकशीच्या आधारे निराधार असल्याचा दाखला त्यांचे विनंती अर्जानुसार देण्यात येत आहे.</p>
+                 <p>Certified that as per the local level enquiry, the applicant is Niradhar.</p>`}
+          </div>
+          <div class="cert-footer-zone">${qrBlock(appNo)}${unsignedBlock('सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी, कर्नाळ')}</div>
+          ${disclaimerLine()}`;
+      } else {
+        // General / Residence / Self-declaration / RTS verification copy
+        html = `
+          <div class="cert-hdr">
+            ${emblemImgHtml(52)}
+            <div class="gov">ग्रामपंचायत कार्यालय कर्नाळ, ता. मिरज, जि. सांगली</div>
+            <div class="title-mr">${v(r.service, 'अर्ज पडताळणी प्रत')}</div>
+          </div>
+          <div class="meta-row"><span>अर्ज क्र.: ${v(appNo)}</span><span>स्थिती: ${safeEsc(r.status)}</span></div>
+          <table class="bilingual-tbl">
+            <tr><td><b>अर्जदाराचे नाव:</b><br>${v(ex.name || r.name)}</td><td><b>मोबाईल:</b><br>${safeEsc(maskMobile(r.mobile))}</td></tr>
+            <tr><td><b>पत्ता:</b><br>${v(ex.addr || r.address, 'कर्नाळ')}</td><td><b>अर्ज दिनांक:</b><br>${v(ex.issueDate || r.date)}</td></tr>
+            <tr><td><b>आधार क्र.:</b><br>${safeEsc(maskAadhaar(ex.aadhaar))}</td><td><b>शुल्क:</b><br>₹${v(r.fee, '—')}</td></tr>
+            ${r.visitDate ? `<tr><td><b>भेट / तपासणी तारीख:</b><br>${dt(r.visitDate)}</td><td><b>शेरा:</b><br>${v(r.remarks, '—')}</td></tr>` : ''}
+          </table>
+          <div class="cert-footer-zone">${qrBlock(appNo)}${unsignedBlock('ग्रामपंचायत कर्नाळ — पडताळणी प्रत')}</div>
+          ${disclaimerLine()}`;
+      }
+
+      document.getElementById('certOut').innerHTML = html;
+      document.getElementById('sheetWrap').classList.remove('hidden');
+    }
+
+    async function loadVerified() {
+      const qs = new URLSearchParams(window.location.search);
+      const appNo = (qs.get('appNo') || qs.get('verify') || '').trim();
+      const st = document.getElementById('stateBox');
+
+      if (!appNo) {
+        st.innerHTML = '⚠️ <b>अर्ज क्रमांक सापडला नाही.</b><br><small>कृपया योग्य QR कोड स्कॅन करा.</small>';
+        return;
+      }
+
+      try {
+        const res = await verifyAppById(appNo);
+        if (!res.ok || !res.record) {
+          st.innerHTML = `❌ <b>${safeEsc(appNo)}</b> हा अर्ज क्रमांक ग्रामपंचायत नोंदीमध्ये सापडला नाही.`;
+          return;
+        }
+        st.classList.add('hidden');
+        renderReadOnlyCert(res.record);
+      } catch (err) {
+        st.innerHTML = `❌ माहिती लोड करताना अडचण आली: ${safeEsc(err.message)}`;
+      }
+    }
+
+    loadVerified();
+  </script>
+</body>
+</html>
