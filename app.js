@@ -3,7 +3,8 @@
 const ASSK_CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycby-P0fO1CDfGhksY-5vEvBqr_ihNLkB3MYbqQA2b2NIHJUB7u-W9qK_W24Nsxs8-G6c/exec',
   sessionKey: 'gp_karnal_cloud_session',
-  upiId: 'gpkarnal@upi',
+  upiId: '9529978587@upi',
+  payeeName: 'ASSK Grampanchayat Karnal',
   panchayatName: 'ग्रामपंचायत कर्नाळ',
   address: 'ता. मिरज, जि. सांगली - ४१६३०४',
   phone: '+91 98765 43210',
@@ -15,6 +16,7 @@ const ASSK_SERVICES = [
     id: 'marriage',
     name: 'विवाह नोंदणी दाखला (Marriage Certificate)',
     shortName: 'विवाह नोंदणी दाखला',
+    enNote: 'Marriage Certificate Fee',
     category: 'certificates',
     categoryLabel: 'विवाह / दाखला',
     tagClass: 'tag-hot',
@@ -44,6 +46,7 @@ const ASSK_SERVICES = [
     id: 'birth',
     name: 'जन्म नोंद दाखला (Birth Certificate)',
     shortName: 'जन्म नोंद दाखला',
+    enNote: 'Birth Certificate Fee',
     category: 'certificates',
     categoryLabel: 'दाखला',
     tagClass: 'tag-blue',
@@ -65,6 +68,7 @@ const ASSK_SERVICES = [
     id: 'death',
     name: 'मृत्यू नोंद दाखला (Death Certificate)',
     shortName: 'मृत्यू नोंद दाखला',
+    enNote: 'Death Certificate Fee',
     category: 'certificates',
     categoryLabel: 'दाखला',
     tagClass: 'tag-blue',
@@ -86,6 +90,7 @@ const ASSK_SERVICES = [
     id: 'residence',
     name: 'रहिवासी दाखला (Residence Certificate)',
     shortName: 'रहिवासी दाखला',
+    enNote: 'Residence Certificate Fee',
     category: 'certificates',
     categoryLabel: 'दाखला',
     tagClass: 'tag-green',
@@ -104,9 +109,31 @@ const ASSK_SERVICES = [
     ]
   },
   {
+    id: 'niradhar',
+    name: 'निराधार असल्याचा दाखला (Niradhar Certificate)',
+    shortName: 'निराधार दाखला',
+    enNote: 'Niradhar Certificate Fee',
+    category: 'certificates',
+    categoryLabel: 'दाखला',
+    tagClass: 'tag-green',
+    icon: '🤝',
+    fee: 30,
+    duration: '२ ते ३ दिवस',
+    authority: 'ग्रामसेवक / ग्रामविकास अधिकारी',
+    highlight: false,
+    desc: 'स्थानिक चौकशीच्या आधारे निराधार असल्याचा ग्रामपंचायत दाखला.',
+    warning: '',
+    docs: ['आधार कार्ड', 'रेशन कार्ड / रहिवासी पुरावा', 'अर्जदाराचा फोटो'],
+    extraFields: [
+      { id: 'wardNo', label: 'वॉर्ड क्र. / गल्ली', type: 'text', required: true },
+      { id: 'purpose', label: 'कारण / योजना', type: 'text', required: false }
+    ]
+  },
+  {
     id: 'namuna8',
     name: 'नमुना नं. ८ चा उतारा (Namuna 8)',
     shortName: 'नमुना नं. ८ चा उतारा',
+    enNote: 'Namuna 8 Extract Fee',
     category: 'tax',
     categoryLabel: 'कर / उतारा',
     tagClass: 'tag-purple',
@@ -127,6 +154,7 @@ const ASSK_SERVICES = [
     id: 'yenebaki',
     name: 'येणेबाकी नसल्याचा दाखला (No Dues)',
     shortName: 'येणेबाकी नसल्याचा दाखला',
+    enNote: 'No Dues Certificate Fee',
     category: 'tax',
     categoryLabel: 'कर / उतारा',
     tagClass: 'tag-purple',
@@ -147,6 +175,7 @@ const ASSK_SERVICES = [
     id: 'noc',
     name: 'परवाने व ना-हरकत प्रमाणपत्र (NOC)',
     shortName: 'ना-हरकत दाखला (NOC)',
+    enNote: 'NOC Certificate Fee',
     category: 'permits',
     categoryLabel: 'परवाना / NOC',
     tagClass: 'tag-blue',
@@ -167,6 +196,7 @@ const ASSK_SERVICES = [
     id: 'other',
     name: 'इतर ग्रामपंचायत दाखले / अर्ज',
     shortName: 'इतर दाखला',
+    enNote: 'GP Certificate Fee',
     category: 'permits',
     categoryLabel: 'इतर सेवा',
     tagClass: 'tag-green',
@@ -204,6 +234,13 @@ function getApplications() {
 
 function getServiceById(id) {
   return ASSK_SERVICES.find(s => s.id === id) || ASSK_SERVICES[0];
+}
+
+function buildUpiPaymentLink(service, customFee) {
+  const fee = Number(customFee !== undefined && customFee !== '' ? customFee : (service ? service.fee : 50));
+  const note = String((service && service.enNote) || 'GP Certificate Fee').slice(0, 40);
+  // '@' in pa= kept literal for best compatibility across PhonePe / GPay / Paytm / BHIM
+  return `upi://pay?pa=${ASSK_CONFIG.upiId}&pn=${encodeURIComponent(ASSK_CONFIG.payeeName)}&am=${fee.toFixed(2)}&cu=INR&tn=${encodeURIComponent(note)}`;
 }
 
 function fmtDateIN(iso) {
@@ -293,6 +330,12 @@ function buildVerificationSlipHTML(r) {
              <strong>⏳ अर्जाची व पेमेंटची तपासणी प्रलंबित आहे.</strong>
            </div>`);
 
+  const pdfBtn = r.certPdfUrl
+    ? `<div style="text-align:center; margin:12px 0;" class="no-print">
+         <a href="${escHtml(r.certPdfUrl)}" target="_blank" class="btn btn-green btn-sm">📄 Verification PDF उघडा</a>
+       </div>`
+    : '';
+
   return `
     <div class="letterhead-sheet" id="printableSlip">
       <div class="lh-header">
@@ -318,6 +361,7 @@ function buildVerificationSlipHTML(r) {
       </table>
 
       ${visitBlock}
+      ${pdfBtn}
 
       <div style="margin-top:24px; padding:14px 16px; border:2px dashed #dc2626; background:#fff5f5; border-radius:8px; color:#991b1b; font-weight:700; text-align:center; font-size:15px;">
         ⚠️ शेरा: ही माहिती फक्त पडताळणीसाठी (Verification) आहे.<br>
