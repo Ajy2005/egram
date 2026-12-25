@@ -115,41 +115,41 @@ html
       el.style.display = 'block';
     }
 
-    document.getElementById('loginForm').addEventListener('submit', e => {
-      e.preventDefault();
-      document.getElementById('loginAlert').style.display = 'none';
+  document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  document.getElementById('loginAlert').style.display = 'none';
 
-      const user = document.getElementById('username').value.trim();
-      const pass = document.getElementById('password').value;
-      const cap = document.getElementById('captchaInput').value.trim();
-      const rem = document.getElementById('rememberMe').checked;
+  const cap = document.getElementById('captchaInput').value.trim();
+  if (cap !== currentCaptcha) {
+    showErr('❌ चुकीचा कॅप्चा! कृपया पुन्हा प्रयत्न करा.');
+    document.getElementById('captchaInput').value = '';
+    return generateCaptcha();
+  }
 
-      if (cap !== currentCaptcha) {
-        showErr('❌ चुकीचा कॅप्चा! कृपया पुन्हा प्रयत्न करा.');
-        document.getElementById('captchaInput').value = '';
-        generateCaptcha();
-        return;
-      }
+  const btn = document.getElementById('loginBtn');
+  btn.textContent = 'लॉगिन तपासत आहे...';
+  btn.disabled = true;
 
-      const settings = getSettings();
-      const matched = settings.operators.find(op => op.id === user && op.pass === pass);
-      if (!matched) {
-        showErr('❌ चुकीचे युझरनेम किंवा पासवर्ड!');
-        generateCaptcha();
-        return;
-      }
-
-      const btn = document.getElementById('loginBtn');
-      btn.textContent = 'लॉगिन होत आहे...';
-      btn.disabled = true;
-
-      setSession({ id: matched.id, name: matched.name, role: matched.role }, rem);
-      setTimeout(() => {
-        window.location.href = 'dashboard.html';
-      }, 450);
+  try {
+    const res = await apiPost({
+      action: 'login',
+      username: document.getElementById('username').value.trim(),
+      password: document.getElementById('password').value
     });
-
-    generateCaptcha();
+    if (!res.ok) {
+      showErr('❌ ' + (res.error || 'चुकीचे युझरनेम किंवा पासवर्ड!'));
+      generateCaptcha();
+      return;
+    }
+    setSession({ token: res.token, ...res.user }, document.getElementById('rememberMe').checked);
+    window.location.href = 'dashboard.html';
+  } catch (err) {
+    showErr('❌ ' + err.message);
+  } finally {
+    btn.textContent = '🔐 सुरक्षित लॉगिन करा';
+    btn.disabled = false;
+  }
+});
   </script>
 </body>
 </html>
