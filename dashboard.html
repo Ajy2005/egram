@@ -17,7 +17,8 @@
       <div class="sidebar-menu">
         <button class="side-btn active" onclick="loadCloudApps()">🔄 सर्व अर्ज रिफ्रेश करा</button>
         <a href="index.html" class="side-btn">🏠 नागरिक पोर्टल पहा</a>
-        <a href="certificate.html" class="side-btn">📜 थेट दाखला काढा</a>
+        <a href="certificate.html" class="side-btn">📜 थेट दाखला / CRS अपलोड</a>
+        <a href="verify.html" class="side-btn">🔎 दाखला पडताळणी पेज</a>
       </div>
       <button class="side-btn side-logout" onclick="logoutOp()">🚪 लॉगआउट</button>
     </aside>
@@ -38,7 +39,7 @@
         <div class="stat-card"><div><div class="stat-num" id="stTotal">0</div><div class="stat-lbl">एकूण अर्ज</div></div><div class="stat-ico">📁</div></div>
         <div class="stat-card orange"><div><div class="stat-num" id="stPend">0</div><div class="stat-lbl">प्रलंबित (Pending)</div></div><div class="stat-ico">⏳</div></div>
         <div class="stat-card green"><div><div class="stat-num" id="stAppr">0</div><div class="stat-lbl">मंजूर (तारीख दिली)</div></div><div class="stat-ico">✅</div></div>
-        <div class="stat-card purple"><div><div class="stat-num" id="stMar">0</div><div class="stat-lbl">विवाह दाखले</div></div><div class="stat-ico">💍</div></div>
+        <div class="stat-card purple"><div><div class="stat-num" id="stCrs">0</div><div class="stat-lbl">जन्म / मृत्यू (CRS)</div></div><div class="stat-ico">🏛️</div></div>
       </div>
 
       <div class="card no-print">
@@ -49,6 +50,8 @@
             <button class="filter-tab" onclick="setFilter('Approved', this)">मंजूर</button>
             <button class="filter-tab" onclick="setFilter('Rejected', this)">नाकारलेले</button>
             <button class="filter-tab" onclick="setFilter('marriage', this)">💍 विवाह</button>
+            <button class="filter-tab" onclick="setFilter('crs', this)">🏛️ जन्म/मृत्यू</button>
+            <button class="filter-tab" onclick="setFilter('namuna8', this)">📋 नमुना ८</button>
           </div>
           <input id="dSearch" class="form-control" style="max-width:260px;" placeholder="अर्ज क्र., नाव किंवा UTR शोधा..." oninput="renderTable()">
         </div>
@@ -77,7 +80,7 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
   <script>
     const ses = getSession();
     if (!ses || !ses.token) window.location.href = 'login.html';
@@ -111,11 +114,15 @@
       document.getElementById('stTotal').textContent = allApps.length;
       document.getElementById('stPend').textContent = allApps.filter(r => r.status === 'Pending').length;
       document.getElementById('stAppr').textContent = allApps.filter(r => r.status === 'Approved').length;
-      document.getElementById('stMar').textContent = allApps.filter(r => r.serviceId === 'marriage').length;
+      document.getElementById('stCrs').textContent = allApps.filter(r => r.serviceId === 'birth' || r.serviceId === 'death').length;
 
       const q = document.getElementById('dSearch').value.trim().toLowerCase();
       const rows = [...allApps].reverse().filter(r => {
-        const mf = curFilter === 'all' || (curFilter === 'marriage' ? r.serviceId === 'marriage' : r.status === curFilter);
+        let mf = true;
+        if (curFilter === 'marriage') mf = r.serviceId === 'marriage';
+        else if (curFilter === 'crs') mf = r.serviceId === 'birth' || r.serviceId === 'death';
+        else if (curFilter === 'namuna8') mf = r.serviceId === 'namuna8';
+        else if (curFilter !== 'all') mf = r.status === curFilter;
         const mq = !q || (r.appNo + r.name + r.utr + r.mobile + r.service).toLowerCase().includes(q);
         return mf && mq;
       });
@@ -124,10 +131,14 @@
       if (!rows.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px;">कोणतेही अर्ज नाहीत.</td></tr>'; return; }
 
       tb.innerHTML = rows.map(r => {
+        const isCrs = r.serviceId === 'birth' || r.serviceId === 'death';
         const shot = r.screenshotUrl
           ? `<a href="${escHtml(r.screenshotUrl)}" target="_blank" style="color:var(--gov-blue); font-weight:700;">👁️ Drive पावती</a>`
           : `<span style="color:#94a3b8; font-size:12px;">फोटो नाही</span>`;
         const vd = r.visitDate ? `<br><small style="color:#15803d; font-weight:700;">📅 ${escHtml(fmtDateIN(r.visitDate))}</small>` : '';
+        const pdfBtn = r.certPdfUrl
+          ? `<a class="btn btn-outline btn-sm" href="${escHtml(r.certPdfUrl)}" target="_blank" title="तयार PDF पहा">📥 PDF</a>`
+          : '';
         return `
           <tr>
             <td><b>${escHtml(r.appNo)}</b><br><small>${escHtml(r.date)}</small></td>
@@ -137,8 +148,9 @@
             <td>${statusBadgeHtml(r.status)}${vd}</td>
             <td>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-green btn-sm" onclick="openReview('${escHtml(r.appNo)}')">🔎 तपासा / मंजूर</button>
-                <a class="btn btn-primary btn-sm" href="certificate.html?appNo=${encodeURIComponent(r.appNo)}">📜 दाखला व QR</a>
+                <button class="btn btn-green btn-sm" onclick="openReview('${escHtml(r.appNo)}')">🔎 तपासा</button>
+                <a class="btn btn-primary btn-sm" href="certificate.html?appNo=${encodeURIComponent(r.appNo)}">${isCrs ? '📤 CRS PDF' : '📜 दाखला व QR'}</a>
+                ${pdfBtn}
                 <button class="btn btn-red btn-sm" onclick="delRow('${escHtml(r.appNo)}')">🗑️</button>
               </div>
             </td>
@@ -149,18 +161,23 @@
     function openReview(appNo) {
       const r = allApps.find(x => x.appNo === appNo);
       if (!r) return;
+      const isCrs = r.serviceId === 'birth' || r.serviceId === 'death';
       const thumb = r.screenshotId
         ? `<img src="https://drive.google.com/thumbnail?id=${escHtml(r.screenshotId)}&sz=w800" style="max-width:100%; max-height:260px; border-radius:8px; border:1px solid #cbd5e1; margin:8px 0;">`
         : '';
       const extraHtml = r.extra && Object.keys(r.extra).length
-        ? `<div class="special-box">${Object.entries(r.extra).map(([k, v]) => `<p><b>${escHtml(k)}:</b> ${escHtml(v)}</p>`).join('')}</div>` : '';
+        ? `<div class="special-box">${Object.entries(r.extra).filter(([k]) => k !== 'n8RowsJson').map(([k, v]) => `<p><b>${escHtml(k)}:</b> ${escHtml(v)}</p>`).join('')}</div>` : '';
 
       document.getElementById('mTit').textContent = `अर्ज व पेमेंट तपासणी — ${r.appNo}`;
       document.getElementById('mBody').innerHTML = `
         <p><b>अर्जदार:</b> ${escHtml(r.name)} | <b>मोबाईल:</b> ${escHtml(r.mobile || '-')}</p>
         <p><b>सेवा:</b> ${escHtml(r.service)}</p>
         <p><b>शुल्क / UTR:</b> ₹${r.fee} | <b>${escHtml(r.utr || '-')}</b></p>
-        ${r.screenshotUrl ? `<p><a href="${escHtml(r.screenshotUrl)}" target="_blank" class="btn btn-outline btn-sm" style="margin-top:6px;">🔗 Google Drive वर पूर्ण पावती उघडा</a></p>` : ''}
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          ${r.screenshotUrl ? `<a href="${escHtml(r.screenshotUrl)}" target="_blank" class="btn btn-outline btn-sm">🔗 Drive वर पेमेंट पावती</a>` : ''}
+          ${r.certPdfUrl ? `<a href="${escHtml(r.certPdfUrl)}" target="_blank" class="btn btn-green btn-sm">📥 अपलोड केलेली PDF पहा</a>` : ''}
+          ${isCrs ? `<a href="https://dc.crsorgi.gov.in/crs/certificate-verification" target="_blank" rel="noopener noreferrer" class="btn btn-saffron btn-sm">🏛️ CRS ORGI पडताळणी</a>` : ''}
+        </div>
         ${thumb}${extraHtml}
         <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);">
         <div class="form-group">
@@ -181,21 +198,15 @@
     async function saveDecision(appNo, status) {
       const visitDate = document.getElementById('revDate').value;
       const remarks = document.getElementById('revRem').value.trim();
-      if (status === 'Approved' && !visitDate) {
-        return showToast('कृपया कागदपत्र तपासणीची तारीख निवडा.', 'error');
-      }
-      if (status === 'Rejected' && !remarks) {
-        return showToast('कृपया नाकारण्याचे कारण लिहा.', 'error');
-      }
+      if (status === 'Approved' && !visitDate) return showToast('कृपया कागदपत्र तपासणीची तारीख निवडा.', 'error');
+      if (status === 'Rejected' && !remarks) return showToast('कृपया नाकारण्याचे कारण लिहा.', 'error');
       try {
         const res = await apiPost({ action: 'update', token: ses.token, appNo, status, visitDate, remarks });
         if (!res.ok) throw new Error(res.error);
         closeMdl();
         showToast(status === 'Approved' ? '✅ मंजूर केले व तारीख सेव्ह झाली!' : '⚠️ अर्ज नाकारला.', 'success');
         loadCloudApps();
-      } catch (err) {
-        showToast('❌ ' + err.message, 'error');
-      }
+      } catch (err) { showToast('❌ ' + err.message, 'error'); }
     }
 
     async function delRow(appNo) {
@@ -208,9 +219,7 @@
       } catch (err) { showToast('❌ ' + err.message, 'error'); }
     }
 
-    function printSlip(appNo) {
-  window.location.href = 'certificate.html?appNo=' + encodeURIComponent(appNo);
-}
+    function printSlip(appNo) { window.location.href = 'certificate.html?appNo=' + encodeURIComponent(appNo); }
     function closeMdl() { document.getElementById('mdl').classList.remove('open'); }
     function logoutOp() { clearSession(); window.location.href = 'login.html'; }
 
@@ -218,3 +227,6 @@
   </script>
 </body>
 </html>
+```
+
+---
