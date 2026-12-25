@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator Login - ASSK Karnal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="gov-strip"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>ASSK Operator Portal</h1>
+      <p>Grampanchayat Karnal, Ta. Miraj, Ji. Sangli</p>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html" class="btn btn-primary">← Portal var parat</a>
+    </nav>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-head">
+        <h2>ASSK Login</h2>
+        <p>Fakt adhikrut operator sathi</p>
+      </div>
+      <div class="auth-body">
+        <div id="loginError" class="alert alert-error"></div>
+        <form id="loginForm">
+          <div class="field">
+            <label for="operatorId">Operator ID / Username</label>
+            <input type="text" id="operatorId" placeholder="Uda. AJAY2005" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Password taka" required>
+          </div>
+          <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%; justify-content:center;">
+            Surakshit Login Kara
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    © 2026 Grampanchayat Karnal | Ajay Creation
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
