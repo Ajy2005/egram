@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -30,7 +29,7 @@ html
     <div class="section-header">
       <div>
         <h2 class="section-title">📝 नवीन दाखला / सेवेसाठी ऑनलाईन अर्ज</h2>
-        <p class="section-sub">सेवा निवडा, आवश्यक माहिती भरा, ₹ शुल्क भरून UTR क्रमांक टाका आणि पावती जतन करा.</p>
+        <p class="section-sub">सेवा निवडा, आवश्यक माहिती भरा, दाखल्यानुसार शुल्क भरून UTR क्रमांक टाका आणि पावती जतन करा.</p>
       </div>
     </div>
 
@@ -62,22 +61,27 @@ html
             </div>
           </div>
 
-          <!-- Dynamic Service Specific Fields (Marriage, Birth, Death, Namuna 8...) -->
+          <!-- Dynamic Service Specific Fields -->
           <div id="extraFieldsContainer" class="special-box"></div>
 
-          <!-- Payment Section -->
+          <!-- Dynamic UPI Payment Section -->
           <div class="payment-box">
             <h4 style="color:#92400e; margin-bottom:12px;">💳 सेवा शुल्क भरणा व पुरावा (UPI Payment)</h4>
             <div class="upi-row">
-              <div class="qr-placeholder">
-                <div style="font-size:34px;">📱</div>
-                <span id="qrAmount">₹50 भरा</span>
-                <span style="color:#64748b; font-size:10.5px;">Scan / Pay UPI</span>
+              <div class="qr-placeholder" style="width:162px; height:180px; padding:6px; justify-content:space-between;">
+                <img id="upiQrImg" src="" alt="UPI Payment QR" style="width:146px; height:146px; object-fit:contain; display:block;">
+                <span id="qrAmount" style="color:#15803d; font-size:12.5px; font-weight:800;">₹50 भरा</span>
               </div>
               <div style="flex:1; min-width:220px;">
-                <p style="font-size:14.5px; margin-bottom:4px;"><b>सेवा शुल्क:</b> <span id="feeDisplay" style="color:var(--green-dark); font-weight:800;">₹50</span></p>
-                <p style="font-size:14px; margin-bottom:4px;"><b>UPI ID:</b> <span id="upiDisplay" style="color:var(--gov-blue); font-weight:700;">gpkarnal@upi</span></p>
-                <p style="font-size:12.5px; color:#78350f;">Google Pay / PhonePe / Paytm द्वारे पेमेंट केल्यावर १२ अंकी UTR / Transaction ID खाली प्रविष्ट करा.</p>
+                <p style="font-size:14.5px; margin-bottom:4px;"><b>दाखला:</b> <span id="paySvcName">—</span></p>
+                <p style="font-size:17px; margin-bottom:6px;"><b>सेवा शुल्क:</b> <span id="feeDisplay" style="color:var(--green-dark); font-weight:800;">₹50</span></p>
+                <p style="font-size:14px; margin-bottom:8px;">
+                  <b>UPI ID:</b>
+                  <span id="upiDisplay" style="color:var(--gov-blue); font-weight:800; background:#eff6ff; padding:2px 7px; border-radius:5px;">9529978587@upi</span>
+                  <button type="button" class="btn btn-outline btn-sm" style="padding:2px 9px; font-size:12px; margin-left:4px;" onclick="copyUpiId()">कॉपी</button>
+                </p>
+                <a id="upiPayLink" href="#" class="btn btn-green btn-sm" style="margin-bottom:8px;">📱 मोबाईल UPI अ‍ॅपने पेमेंट करा</a>
+                <p style="font-size:12.5px; color:#78350f;">Google Pay / PhonePe / Paytm द्वारे वरील QR स्कॅन करून पेमेंट झाल्यावर १२ अंकी UTR / Transaction ID खाली प्रविष्ट करा.</p>
               </div>
             </div>
 
@@ -102,16 +106,17 @@ html
         <!-- Success Receipt Box -->
         <div id="receiptBox" class="hidden" style="margin-top:24px; background:#f0fdf4; border:2px solid #22c55e; border-radius:12px; padding:22px;">
           <h3 style="color:#166534; margin-bottom:8px;">🎉 तुमचा अर्ज यशस्वीरित्या सादर झाला!</h3>
+          <p style="color:#15803d; font-size:13.5px; margin-bottom:10px;"><b>महत्त्वाचे:</b> कृपया तुमचा <b>अर्ज क्रमांक (Application ID)</b> लिहून ठेवा किंवा पावतीचा स्क्रीनशॉट घ्या.</p>
           <div id="receiptContent" style="font-size:15px; line-height:1.9;"></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-            <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ पावती प्रिंट करा</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ पावती प्रिंट करा</button>
             <a href="index.html#tracker" class="btn btn-outline btn-sm">🔎 स्थिती तपासा</a>
-            <button class="btn btn-saffron btn-sm" onclick="resetFormView()">➕ नवीन अर्ज करा</button>
+            <button type="button" class="btn btn-saffron btn-sm" onclick="resetFormView()">➕ नवीन अर्ज करा</button>
           </div>
         </div>
       </div>
 
-      <!-- Right Sidebar: Required Documents + Recent Apps -->
+      <!-- Right Sidebar -->
       <div style="display:flex; flex-direction:column; gap:20px;">
         <div class="card">
           <h3 class="card-title">📋 आवश्यक कागदपत्रे चेकलिस्ट</h3>
@@ -120,8 +125,11 @@ html
         </div>
 
         <div class="card">
-          <h3 class="card-title">🕒 अलीकडील अर्ज</h3>
-          <div id="recentAppsList" style="display:flex; flex-direction:column; gap:10px; font-size:14px;"></div>
+          <h3 class="card-title">🔎 अर्ज स्थिती कशी तपासायची?</h3>
+          <p style="font-size:14px; color:#475569; line-height:1.7;">
+            अर्ज सादर केल्यावर मिळालेला <b>GP-2026-XXXXX</b> हा अर्ज क्रमांक मुख्यपृष्ठावरील <b>अर्ज स्थिती</b> बॉक्समध्ये टाकून तुमची मंजुरी व कागदपत्र तपासणीची तारीख पाहू शकता.
+          </p>
+          <a href="index.html#tracker" class="btn btn-outline btn-sm btn-block" style="margin-top:12px;">मुख्यपृष्ठावर स्थिती तपासा</a>
         </div>
       </div>
     </div>
@@ -133,7 +141,7 @@ html
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
   <script>
     let uploadedScreenshot = '';
 
@@ -151,7 +159,28 @@ html
       }
 
       onServiceChange();
-      renderRecentApps();
+    }
+
+    function updatePaymentQr(service) {
+      const upiUrl = buildUpiPaymentLink(service, service.fee);
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(upiUrl)}`;
+
+      document.getElementById('upiQrImg').src = qrUrl;
+      document.getElementById('upiPayLink').href = upiUrl;
+      document.getElementById('paySvcName').textContent = service.shortName;
+      document.getElementById('feeDisplay').textContent = `₹${service.fee}`;
+      document.getElementById('qrAmount').textContent = `₹${service.fee} भरा`;
+    }
+
+    function copyUpiId() {
+      const upiId = getSettings().upiId;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upiId)
+          .then(() => showToast('✅ UPI ID कॉपी झाला: ' + upiId, 'success'))
+          .catch(() => prompt('हा UPI ID कॉपी करा:', upiId));
+      } else {
+        prompt('हा UPI ID कॉपी करा:', upiId);
+      }
     }
 
     function onServiceChange() {
@@ -172,9 +201,8 @@ html
         </div>
       `;
 
-      // Fee update
-      document.getElementById('feeDisplay').textContent = `₹${service.fee}`;
-      document.getElementById('qrAmount').textContent = `₹${service.fee} भरा`;
+      // Dynamic UPI QR & Fee update
+      updatePaymentQr(service);
 
       // Docs checklist
       document.getElementById('docsChecklist').innerHTML = service.docs.map((d, i) => `
@@ -212,43 +240,43 @@ html
     }
 
     document.getElementById('applyForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const btn = e.target.querySelector('button[type="submit"]');
-  const oldTxt = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = '⏳ अर्ज व पेमेंट पावती अपलोड होत आहे...';
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const oldTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ अर्ज व पेमेंट पावती अपलोड होत आहे...';
 
-  try {
-    const service = getServiceById(document.getElementById('serviceSelect').value);
-    const extra = {};
-    document.querySelectorAll('[data-extra]').forEach(el => extra[el.dataset.extra] = el.value.trim());
+      try {
+        const service = getServiceById(document.getElementById('serviceSelect').value);
+        const extra = {};
+        document.querySelectorAll('[data-extra]').forEach(el => extra[el.dataset.extra] = el.value.trim());
 
-    const res = await apiPost({
-      action: 'submit',
-      serviceId: service.id,
-      service: service.name,
-      name: document.getElementById('appName').value.trim(),
-      mobile: document.getElementById('appMobile').value.trim(),
-      address: document.getElementById('appAddress').value.trim(),
-      utr: document.getElementById('appUtr').value.trim(),
-      fee: service.fee,
-      screenshotBase64: uploadedScreenshot,
-      extra
+        const res = await apiPost({
+          action: 'submit',
+          serviceId: service.id,
+          service: service.name,
+          name: document.getElementById('appName').value.trim(),
+          mobile: document.getElementById('appMobile').value.trim(),
+          address: document.getElementById('appAddress').value.trim(),
+          utr: document.getElementById('appUtr').value.trim(),
+          fee: service.fee,
+          screenshotBase64: uploadedScreenshot,
+          extra
+        });
+
+        if (!res.ok) throw new Error(res.error || 'अर्ज सबमिट झाला नाही.');
+        const r = res.record;
+        document.getElementById('applyForm').classList.add('hidden');
+        document.getElementById('receiptBox').classList.remove('hidden');
+        document.getElementById('receiptContent').innerHTML = buildVerificationSlipHTML(r);
+        showToast(`✅ अर्ज ${r.appNo} नोंदवला! (Status: Pending)`, 'success');
+      } catch (err) {
+        showToast('❌ ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldTxt;
+      }
     });
-
-    if (!res.ok) throw new Error(res.error || 'अर्ज सबमिट झाला नाही.');
-    const r = res.record;
-    document.getElementById('applyForm').classList.add('hidden');
-    document.getElementById('receiptBox').classList.remove('hidden');
-    document.getElementById('receiptContent').innerHTML = buildVerificationSlipHTML(r);
-    showToast(`✅ अर्ज ${r.appNo} नोंदवला! (Status: Pending)`, 'success');
-  } catch (err) {
-    showToast('❌ ' + err.message, 'error');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = oldTxt;
-  }
-});
 
     function resetFormView() {
       document.getElementById('applyForm').reset();
@@ -257,21 +285,6 @@ html
       document.getElementById('receiptBox').classList.add('hidden');
       document.getElementById('applyForm').classList.remove('hidden');
       onServiceChange();
-    }
-
-    function renderRecentApps() {
-      const db = getApplications().slice(-4).reverse();
-      const box = document.getElementById('recentAppsList');
-      box.innerHTML = db.map(r => `
-        <div style="background:#f8fafc; border:1px solid var(--border); padding:10px 12px; border-radius:9px;">
-          <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
-            <b>${escHtml(r.appNo)}</b>
-            ${statusBadgeHtml(r.status)}
-          </div>
-          <div style="color:#475569; font-size:13px;">${escHtml(r.service)}</div>
-          <div style="color:#64748b; font-size:12.5px;">अर्जदार: ${escHtml(r.name)}</div>
-        </div>
-      `).join('');
     }
 
     initApplyPage();
