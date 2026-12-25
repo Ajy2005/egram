@@ -39,6 +39,7 @@
         <div class="stat-card"><div><div class="stat-num" id="stTotal">0</div><div class="stat-lbl">एकूण अर्ज</div></div><div class="stat-ico">📁</div></div>
         <div class="stat-card orange"><div><div class="stat-num" id="stPend">0</div><div class="stat-lbl">प्रलंबित (Pending)</div></div><div class="stat-ico">⏳</div></div>
         <div class="stat-card green"><div><div class="stat-num" id="stAppr">0</div><div class="stat-lbl">मंजूर (तारीख दिली)</div></div><div class="stat-ico">✅</div></div>
+        <div class="stat-card" style="border-left-color:#2563eb;"><div><div class="stat-num" id="stIssued">0</div><div class="stat-lbl">दाखला वाटप केले आहे</div></div><div class="stat-ico">📄</div></div>
         <div class="stat-card purple"><div><div class="stat-num" id="stCrs">0</div><div class="stat-lbl">जन्म / मृत्यू (CRS)</div></div><div class="stat-ico">🏛️</div></div>
       </div>
 
@@ -48,11 +49,11 @@
             <button class="filter-tab active" onclick="setFilter('all', this)">सर्व</button>
             <button class="filter-tab" onclick="setFilter('Pending', this)">प्रलंबित</button>
             <button class="filter-tab" onclick="setFilter('Approved', this)">मंजूर</button>
+            <button class="filter-tab" onclick="setFilter('Issued', this)">✅ दाखला वाटप</button>
             <button class="filter-tab" onclick="setFilter('Rejected', this)">नाकारलेले</button>
             <button class="filter-tab" onclick="setFilter('marriage', this)">💍 विवाह</button>
             <button class="filter-tab" onclick="setFilter('crs', this)">🏛️ जन्म/मृत्यू</button>
             <button class="filter-tab" onclick="setFilter('namuna8', this)">📋 नमुना ८</button>
-            <button class="filter-tab" onclick="setFilter('Issued', this)">✅ दाखला वाटप</button>
           </div>
           <input id="dSearch" class="form-control" style="max-width:260px;" placeholder="अर्ज क्र., नाव किंवा UTR शोधा..." oninput="renderTable()">
         </div>
@@ -92,6 +93,17 @@
 
     let allApps = [], curFilter = 'all';
 
+    function isIssued(status) {
+      return status === 'Issued' || status === 'दाखला वाटप केले आहे';
+    }
+
+    function dashStatusBadge(status) {
+      if (isIssued(status)) {
+        return '<span class="badge" style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd;">✅ दाखला वाटप केले आहे</span>';
+      }
+      return statusBadgeHtml(status);
+    }
+
     async function loadCloudApps() {
       try {
         const res = await apiPost({ action: 'list', token: ses.token });
@@ -115,6 +127,7 @@
       document.getElementById('stTotal').textContent = allApps.length;
       document.getElementById('stPend').textContent = allApps.filter(r => r.status === 'Pending').length;
       document.getElementById('stAppr').textContent = allApps.filter(r => r.status === 'Approved').length;
+      document.getElementById('stIssued').textContent = allApps.filter(r => isIssued(r.status)).length;
       document.getElementById('stCrs').textContent = allApps.filter(r => r.serviceId === 'birth' || r.serviceId === 'death').length;
 
       const q = document.getElementById('dSearch').value.trim().toLowerCase();
@@ -123,14 +136,17 @@
         if (curFilter === 'marriage') mf = r.serviceId === 'marriage';
         else if (curFilter === 'crs') mf = r.serviceId === 'birth' || r.serviceId === 'death';
         else if (curFilter === 'namuna8') mf = r.serviceId === 'namuna8';
-        else if (curFilter === 'Issued') mf = r.status === 'Issued' || r.status === 'दाखला वाटप केले आहे';
+        else if (curFilter === 'Issued') mf = isIssued(r.status);
         else if (curFilter !== 'all') mf = r.status === curFilter;
         const mq = !q || (r.appNo + r.name + r.utr + r.mobile + r.service).toLowerCase().includes(q);
         return mf && mq;
       });
 
       const tb = document.getElementById('tbody');
-      if (!rows.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px;">कोणतेही अर्ज नाहीत.</td></tr>'; return; }
+      if (!rows.length) {
+        tb.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px;">कोणतेही अर्ज नाहीत.</td></tr>';
+        return;
+      }
 
       tb.innerHTML = rows.map(r => {
         const isCrs = r.serviceId === 'birth' || r.serviceId === 'death';
@@ -147,7 +163,7 @@
             <td><b>${escHtml(r.name)}</b><br><small>📞 ${escHtml(r.mobile || '-')}</small></td>
             <td>${escHtml(r.service)}</td>
             <td><b>₹${r.fee}</b> | UTR: ${escHtml(r.utr || '-')}<br>${shot}</td>
-            <td>${statusBadgeHtml(r.status)}${vd}</td>
+            <td>${dashStatusBadge(r.status)}${vd}</td>
             <td>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button class="btn btn-green btn-sm" onclick="openReview('${escHtml(r.appNo)}')">🔎 तपासा</button>
@@ -191,7 +207,8 @@
           <textarea id="revRem" class="form-control" rows="2" placeholder="उदा. सकाळी ११ ते २ या वेळेत सर्व मूळ कागदपत्रांसह यावे.">${escHtml(r.remarks || '')}</textarea>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-green" onclick="saveDecision('${escHtml(r.appNo)}', 'Approved')">✅ पेमेंट मिळाले — मंजूर करून तारीख द्या</button>
+          <button class="btn btn-green" onclick="saveDecision('${escHtml(r.appNo)}', 'Approved')">✅ मंजूर करून तारीख द्या</button>
+          <button class="btn btn-primary" onclick="saveDecision('${escHtml(r.appNo)}', 'दाखला वाटप केले आहे')">📄 दाखला वाटप केले आहे</button>
           <button class="btn btn-red" onclick="saveDecision('${escHtml(r.appNo)}', 'Rejected')">❌ नाकारा</button>
         </div>`;
       document.getElementById('mdl').classList.add('open');
@@ -206,7 +223,8 @@
         const res = await apiPost({ action: 'update', token: ses.token, appNo, status, visitDate, remarks });
         if (!res.ok) throw new Error(res.error);
         closeMdl();
-        showToast(status === 'Approved' ? '✅ मंजूर केले व तारीख सेव्ह झाली!' : '⚠️ अर्ज नाकारला.', 'success');
+        if (isIssued(status)) showToast('✅ स्थिती: दाखला वाटप केले आहे!', 'success');
+        else showToast(status === 'Approved' ? '✅ मंजूर केले व तारीख सेव्ह झाली!' : '⚠️ अर्ज नाकारला.', 'success');
         loadCloudApps();
       } catch (err) { showToast('❌ ' + err.message, 'error'); }
     }
@@ -229,6 +247,3 @@
   </script>
 </body>
 </html>
-```
-
----
