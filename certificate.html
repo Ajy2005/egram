@@ -475,6 +475,38 @@ rts_form: [
             <div class="sign-area"><div class="sign-blank"></div><strong>सही व शिक्का / Signature with Stamp</strong><br>ग्रामसेवक / ग्रामविकास अधिकारी</div>
           </div>
           ${disclaimerLine()}`;
+        } else if (t === 'namuna8') {
+  html = `
+    <div class="meta-row" style="border-top:none;"><span>नमुना नं. ८</span><span>सन ${v('yearRange')} या वर्षासाठी कर आकारणी नोंदवही उतारा</span></div>
+    <div class="cert-hdr"><div class="gov">कार्यालय ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</div><div class="title-mr">मालमत्ता कर आकारणी नोंदवही (नमुना ८ उतारा)</div></div>
+    <table class="fam-tbl">
+      <tr><th>रस्त्याचे नाव</th><th>सिटी सर्व्हे क्र.</th><th>मालमत्ता क्र.</th><th>मालकाचे नाव</th><th>भोगवटादार</th><th>वर्णन</th><th>क्षेत्रफळ</th></tr>
+      <tr><td>${v('street')}</td><td>${v('surveyNo')}</td><td>${v('propNo')}</td><td><b>${v('ownerName')}</b></td><td>${v('occupierName')}</td><td>${v('propDesc')}</td><td>${v('area')}</td></tr>
+    </table>
+    <table class="fam-tbl" style="margin-top:14px;">
+      <tr><th>भांडवली मूल्य (रु.)</th><th>घरपट्टी कर</th><th>दिवाबत्ती कर</th><th>आरोग्य कर</th><th>पाणीपट्टी कर</th><th>एकूण कर (रु.)</th></tr>
+      <tr><td>${v('capValue')}</td><td>${v('houseTax')}</td><td>${v('lightTax')}</td><td>${v('healthTax')}</td><td>${v('waterTax')}</td><td><b>${v('totalTax')}</b></td></tr>
+    </table>
+    <p style="margin-top:12px;">दिनांक: ${v('issueDate')} | अर्ज क्र.: ${escHtml(appNo)}</p>
+    <div class="cert-footer-zone">${qrBlock(appNo)}<div class="sign-area"><div class="sign-blank"></div><strong>सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी</strong><br>ग्रामपंचायत कर्नाळ</div></div>
+    ${disclaimerLine()}`;
+} else if (t === 'rts_form') {
+  html = `
+    <div class="cert-hdr"><div class="title-mr">महाराष्ट्र लोकसेवा हक्क अधिनियम - २०१५ अंतर्गत अर्जाचा नमुना</div></div>
+    <div class="meta-row"><span>अर्ज नोंदणी क्र.: ${escHtml(appNo)}</span><span>दिनांक: ${v('issueDate')}</span></div>
+    <div class="cert-body" style="line-height:1.9;">
+      <p><b>प्रति,</b> सरपंच / ग्रामसेवक / निबंधक, ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</p>
+      <p><b>अर्जदाराचे नाव:</b> ${v('name')} | <b>दूरध्वनी:</b> ${v('phone')}<br><b>पत्ता:</b> ${v('addr')}</p>
+      <p><b>विषय:</b> महाराष्ट्र लोकसेवा हक्क अधिनियम - २०१५ अंतर्गत <b>${v('reqCert')}</b> मिळणेबाबत.</p>
+      <p>महोदय, मी खालील स्वाक्षरी करणार वरील पत्त्यावर राहत असून मला <b>${v('reqCert')}</b> (तपशील: ${v('reqDetail')}) आवश्यक आहे. सदर दाखल्याकरिता आवश्यक शुल्क रु. <b>${v('feeAmt')}</b> भरण्यास तयार आहे. तरी दाखला मिळावा ही विनंती.</p>
+      <p style="margin-top:26px; text-align:right;">आपला विश्वासू,<br>_____________________<br>अर्जदाराची सही (${v('name')})</p>
+    </div>
+    <div style="border-top:2px dashed #000; margin:18px 0; padding-top:12px;">
+      <h4 style="text-align:center; text-decoration:underline;">पोच (पोचपावती)</h4>
+      <p style="line-height:1.9;">श्री./श्रीमती <b>${v('name')}</b> यांचा <b>${v('reqCert')}</b> मागणी अर्ज दिनांक <b>${v('issueDate')}</b> रोजी प्राप्त झाला.<br>अर्ज नोंदणी क्र.: <b>${escHtml(appNo)}</b></p>
+    </div>
+    <div class="cert-footer-zone">${qrBlock(appNo)}<div class="sign-area"><div class="sign-blank"></div><strong>पदनिर्देशित अधिकारी</strong><br>ग्रामपंचायत कर्नाळ</div></div>
+    ${disclaimerLine()}`;
       } else {
         const sTit = document.getElementById('selfType').value;
         let line = 'येथील कायम/तात्पुरते रहिवासी आहे.';
