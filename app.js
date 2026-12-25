@@ -10,7 +10,7 @@ const ASSK_CONFIG = {
   settingsKey: 'gp_karnal_settings_v2',
   sessionKey: 'gp_karnal_session_v2',
   // Google Apps Script Web App URL (इच्छिक - पुढे जोडायचे असल्यास येथे लिंक टाका)
-  googleScriptUrl: ''
+  googleScriptUrl: 'https://script.google.com/macros/s/AKfycbxcwI3kIhbBzHIssZ0E82as2k4M_XE3b5UntFtCUqPbtFhauvzvyyZHI4aUVn4ulU9Q/exec'
 };
 
 const DEFAULT_SETTINGS = {
