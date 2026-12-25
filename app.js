@@ -1,7 +1,7 @@
 /* ASSK Grampanchayat Karnal - Cloud app.js (Google Sheet + Drive + Apps Script) */
 
 const ASSK_CONFIG = {
-  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycby-P0fO1CDfGhksY-5vEvBqr_ihNLkB3MYbqQA2b2NIHJUB7u-W9qK_W24Nsxs8-G6c/exec',
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzcCN-i9AC0qSTCJm9YOFk6N0g5Bsvnkc9kqCkrUsZZVXjXoY_muW8CShki3FV2OK8f/exec',
   sessionKey: 'gp_karnal_cloud_session',
   upiId: '9529978587@upi',
   payeeName: 'ASSK Grampanchayat Karnal',
@@ -302,7 +302,14 @@ function toggleMobileMenu() {
   if (nav) nav.classList.toggle('open');
 }
 
+function isIssuedStatus(status) {
+  return status === 'Issued' || status === 'दाखला वाटप केले आहे';
+}
+
 function statusBadgeHtml(status) {
+  if (isIssuedStatus(status)) {
+    return '<span class="badge" style="background:#dbeafe; color:#1e40af; border:1px solid #93c5fd;">✅ दाखला वाटप केले आहे</span>';
+  }
   if (status === 'Approved') return '<span class="badge badge-approved">✅ मंजूर (तपासणीसाठी बोलाविले)</span>';
   if (status === 'Rejected') return '<span class="badge badge-rejected">❌ नाकारले</span>';
   return '<span class="badge badge-pending">⏳ पेमेंट तपासणी प्रलंबित</span>';
@@ -317,18 +324,23 @@ function buildVerificationSlipHTML(r) {
       }).join('')
     : '';
 
-  const visitBlock = r.status === 'Approved' && r.visitDate
-    ? `<div style="background:#f0fdf4; border:2px solid #16a34a; border-radius:8px; padding:12px 16px; margin:16px 0; color:#14532d;">
-         <strong style="font-size:17px;">📅 कागदपत्र तपासणीसाठी येण्याची तारीख: ${escHtml(fmtDateIN(r.visitDate))}</strong><br>
-         <span>${escHtml(r.remarks || 'कृपया सर्व मूळ कागदपत्रांसह ग्रामपंचायत कार्यालयात उपस्थित राहावे.')}</span>
+  const visitBlock = isIssuedStatus(r.status)
+    ? `<div style="background:#eff6ff; border:2px solid #2563eb; border-radius:8px; padding:12px 16px; margin:16px 0; color:#1e3a8a;">
+         <strong style="font-size:17px;">✅ दाखला वाटप केले आहे (Certificate Issued)</strong><br>
+         <span>${escHtml(r.remarks || 'तुमचा दाखला तयार करून अपलोड करण्यात आला आहे. खालील बटनावरून PDF डाउनलोड करू शकता.')}</span>
        </div>`
-    : (r.status === 'Rejected'
-        ? `<div style="background:#fef2f2; border:2px solid #dc2626; border-radius:8px; padding:12px 16px; margin:16px 0; color:#991b1b;">
-             <strong>❌ अर्ज नाकारण्यात आला आहे.</strong><br>कारण: ${escHtml(r.remarks || '-')}
+    : (r.status === 'Approved' && r.visitDate
+        ? `<div style="background:#f0fdf4; border:2px solid #16a34a; border-radius:8px; padding:12px 16px; margin:16px 0; color:#14532d;">
+             <strong style="font-size:17px;">📅 कागदपत्र तपासणीसाठी येण्याची तारीख: ${escHtml(fmtDateIN(r.visitDate))}</strong><br>
+             <span>${escHtml(r.remarks || 'कृपया सर्व मूळ कागदपत्रांसह ग्रामपंचायत कार्यालयात उपस्थित राहावे.')}</span>
            </div>`
-        : `<div style="background:#fefce8; border:2px solid #d97706; border-radius:8px; padding:12px 16px; margin:16px 0; color:#854d0e;">
-             <strong>⏳ अर्जाची व पेमेंटची तपासणी प्रलंबित आहे.</strong>
-           </div>`);
+        : (r.status === 'Rejected'
+            ? `<div style="background:#fef2f2; border:2px solid #dc2626; border-radius:8px; padding:12px 16px; margin:16px 0; color:#991b1b;">
+                 <strong>❌ अर्ज नाकारण्यात आला आहे.</strong><br>कारण: ${escHtml(r.remarks || '-')}
+               </div>`
+            : `<div style="background:#fefce8; border:2px solid #d97706; border-radius:8px; padding:12px 16px; margin:16px 0; color:#854d0e;">
+                 <strong>⏳ अर्जाची व पेमेंटची तपासणी प्रलंबित आहे.</strong>
+               </div>`));
 
   const pdfBtn = r.certPdfUrl
     ? `<div style="text-align:center; margin:12px 0;" class="no-print">
