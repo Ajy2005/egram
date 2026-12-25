@@ -6,10 +6,10 @@
   <title>ASSK अधिकृत दाखला व QR जनरेटर - ग्रामपंचायत कर्नाळ</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .cert-layout { display: grid; grid-template-columns: 370px 1fr; gap: 20px; align-items: start; padding: 20px; max-width: 1460px; margin: 0 auto; }
+    .cert-layout { display: grid; grid-template-columns: 385px 1fr; gap: 20px; align-items: start; padding: 20px; max-width: 1540px; margin: 0 auto; }
     .editor-panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); max-height: calc(100vh - 90px); overflow-y: auto; position: sticky; top: 75px; }
     .editor-panel h3 { color: var(--gov-blue); margin-bottom: 12px; font-size: 18px; border-bottom: 2px solid var(--saffron); padding-bottom: 6px; }
-    .preview-wrap { background: #e2e8f0; padding: 20px; border-radius: 12px; overflow-x: auto; }
+    .preview-wrap { background: #e2e8f0; padding: 18px; border-radius: 12px; overflow-x: auto; }
 
     /* A4 Official Certificate Sheet */
     .a4-cert {
@@ -18,26 +18,18 @@
       font-family: 'Mukta', 'Times New Roman', serif; position: relative; font-size: 13.5px; line-height: 1.55;
     }
     .a4-cert.is-landscape {
-      width: 285mm; min-height: 195mm; padding: 8mm 10mm; font-size: 11px; line-height: 1.3;
+      width: 287mm; min-height: 196mm; padding: 6mm 7mm; font-size: 10.5px; line-height: 1.25;
+      border: 1px solid #94a3b8;
     }
     .cert-inner-border { border: 1px solid #333; padding: 9mm 10mm; min-height: 254mm; display: flex; flex-direction: column; }
-    .a4-cert.is-landscape .cert-inner-border { min-height: 178mm; padding: 5mm 6mm; }
+    .a4-cert.is-landscape .cert-inner-border { border: none; min-height: 182mm; padding: 1mm 1mm; }
 
     /* Logo / Emblem */
     .cert-emblem-img {
-      width: auto;
-      max-width: 120px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 3px;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      width: auto; max-width: 120px; object-fit: contain; display: block; margin: 0 auto 3px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .brand-emblem.has-logo {
-      background: #fff !important;
-      padding: 4px;
-      border: 1px solid var(--border);
-    }
+    .brand-emblem.has-logo { background: #fff !important; padding: 4px; border: 1px solid var(--border); }
 
     /* Marriage PDF Top Box */
     .marriage-top-grid { display: grid; grid-template-columns: 1fr 160px 1fr; border: 1px solid #000; margin-bottom: 6px; }
@@ -55,8 +47,6 @@
     .cert-hdr .gov { font-size: 15px; font-weight: 700; }
     .cert-hdr .sub { font-size: 12px; }
     .cert-hdr .title-mr { font-size: 17px; font-weight: 800; text-decoration: underline; margin-top: 4px; }
-    .cert-hdr .title-en { font-size: 13.5px; font-weight: 700; letter-spacing: 0.2px; }
-
     .meta-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 5px 4px; margin: 8px 0 12px; }
     .gp-top-line { text-align: center; font-size: 13.5px; line-height: 1.7; margin-bottom: 12px; }
     .dispatch-row { display: flex; justify-content: flex-end; gap: 36px; font-size: 13px; margin: 10px 0 14px; text-align: left; }
@@ -67,22 +57,40 @@
     .bilingual-tbl td { border: 1px solid #999; padding: 6px 8px; width: 50%; vertical-align: top; }
     .bilingual-tbl b { color: #000; }
 
-    /* Namuna 8 (27-column official landscape register) */
-    .n8-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 12.5px; }
-    .n8-box { border: 1.5px solid #000; padding: 3px 10px; }
-    .n8-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9.8px; margin-bottom: 10px; }
-    .n8-tbl th, .n8-tbl td { border: 1px solid #000; padding: 3px 2px; text-align: center; vertical-align: middle; word-wrap: break-word; min-width: 0; }
-    .n8-tbl thead th { background: #f8fafc; font-weight: 700; }
-    .n8-tbl .n8-colnum td, .n8-tbl .n8-colnum th { font-weight: 700; background: #fff; padding: 2px; font-size: 9px; }
-    .n8-tbl tbody tr.n8-data-row td { height: 28mm; vertical-align: top; padding-top: 6px; font-size: 10.5px; }
-    .n8-sign-line { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px; font-weight: 700; font-size: 11.5px; }
+    /* Namuna 8 (Exact Karnal SAP Crystal Reports 27-column single-row Landscape layout) */
+    .n8-sap-title { text-align: center; font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .n8-sap-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; padding: 0 10px; }
+    .n8-sap-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.6px; }
+    .n8-sap-tbl th, .n8-sap-tbl td {
+      border: 1px solid #000; padding: 2px 1.5px; text-align: center; vertical-align: middle;
+      word-wrap: break-word; overflow-wrap: break-word; min-width: 0; line-height: 1.18;
+    }
+    .n8-sap-tbl thead th { background: #e5e7eb; font-weight: 700; font-size: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .n8-sap-tbl tr.n8-colnum td { background: #f8fafc; font-weight: 700; font-size: 7.8px; padding: 1.5px 1px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .n8-sap-tbl tbody td { vertical-align: top; padding-top: 4px; padding-bottom: 4px; font-size: 8.6px; }
+    .n8-sap-tbl tbody tr.n8-subrow td { height: 22mm; }
+    .n8-sap-tbl td.n8-left { text-align: left; padding: 4px 3px; white-space: pre-line; }
+    .n8-vert-th { writing-mode: vertical-rl; white-space: nowrap; display: inline-block; padding: 2px 0; font-size: 7.6px; }
+    .n8-vert-val { writing-mode: vertical-rl; white-space: nowrap; display: inline-block; margin: 0 auto; font-size: 8.6px; font-weight: 600; line-height: 1; }
+    .n8-sap-disclaimer { margin-top: 8px; font-size: 9.2px; line-height: 1.45; }
+    .n8-sap-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; font-size: 10px; font-weight: 700; }
+
+    /* Sidebar Sub-row editor cards */
+    .n8-row-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 9px; margin-bottom: 10px; }
+    .n8-row-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-weight: 700; color: var(--gov-blue); font-size: 13px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 4px; }
+    .n8-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .n8-mini-grid .full { grid-column: 1 / -1; }
+    .n8-mini-grid label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 2px; }
+    .n8-mini-grid input { width: 100%; padding: 5px 6px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 12.5px; }
+    .n8-mini-grid input.auto-field { background: #eff6ff; border-color: #93c5fd; font-weight: 700; color: #1e3a8a; }
 
     .cert-footer-zone { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; }
-    .a4-cert.is-landscape .cert-footer-zone { padding-top: 10px; }
+    .a4-cert.is-landscape .cert-footer-zone { padding-top: 6px; }
     .qr-verify-box { display: flex; align-items: center; gap: 10px; border: 1px solid #444; padding: 6px 8px; border-radius: 6px; background: #fff; }
     .qr-verify-box img { width: 82px; height: 82px; display: block; }
-    .a4-cert.is-landscape .qr-verify-box img { width: 62px; height: 62px; }
+    .a4-cert.is-landscape .qr-verify-box img { width: 52px; height: 52px; }
     .qr-verify-txt { font-size: 10.5px; line-height: 1.35; max-width: 150px; }
+    .a4-cert.is-landscape .qr-verify-txt { font-size: 8.8px; }
     .sign-area { text-align: center; font-size: 12.5px; line-height: 1.45; min-width: 225px; }
     .sign-blank { height: 42px; }
     .verify-disclaimer { margin-top: 10px; border-top: 1.5px dashed #b91c1c; padding-top: 5px; text-align: center; font-size: 10.5px; color: #991b1b; font-weight: 700; }
@@ -99,15 +107,15 @@
     }
 
     @page { size: A4 portrait; margin: 6mm; }
-    @page landscapePage { size: A4 landscape; margin: 5mm; }
+    @page landscapePage { size: A4 landscape; margin: 4mm; }
     @media print {
       body { background: #fff !important; }
       .gov-strip, .navbar, .editor-panel, .no-print, .toast { display: none !important; }
       .cert-layout, .preview-wrap { display: block !important; padding: 0 !important; margin: 0 !important; background: #fff !important; }
       .a4-cert { width: 100%; min-height: auto; border: 2px solid #000; box-shadow: none; padding: 8mm 10mm; }
       .cert-inner-border { min-height: 256mm; }
-      .a4-cert.is-landscape { page: landscapePage; width: 100%; padding: 4mm 5mm; }
-      .a4-cert.is-landscape .cert-inner-border { min-height: 185mm; padding: 4mm; }
+      .a4-cert.is-landscape { page: landscapePage; width: 100%; border: none; padding: 2mm 2mm; }
+      .a4-cert.is-landscape .cert-inner-border { min-height: 192mm; padding: 1mm; border: none; }
     }
   </style>
 </head>
@@ -144,13 +152,13 @@
       <div class="small-fg">
         <label>अधिकृत नमुना निवडा</label>
         <select id="certType" onchange="buildFields(); renderCert();">
+          <option value="namuna8">📋 नमुना नं. ८ / ८अ (कर्नाळ २७ रकाने Landscape)</option>
           <option value="marriage">💍 विवाह नोंदणी (नमुना "ई" / Form E)</option>
           <option value="birth">👶 जन्म प्रमाणपत्र (नमुना ५ / Form 5)</option>
           <option value="death">📜 मृत्यू प्रमाणपत्र (नमुना ५ / Form 5)</option>
           <option value="yenebaki">✅ थकबाकी नसल्याचे (No Dues)</option>
           <option value="niradhar">🤝 निराधार असल्याचा दाखला</option>
           <option value="self_decl">📋 स्वयंघोषणापत्रे (GR २०१९)</option>
-          <option value="namuna8">📋 नमुना नं. ८ चा उतारा (२७ रकाने Landscape)</option>
           <option value="rts_form">📝 लोकसेवा हक्क अर्ज व पोचपावती</option>
         </select>
       </div>
@@ -179,6 +187,18 @@
       </div>
 
       <div id="dynamicFields"></div>
+
+      <!-- Multi-row Editor specifically for Namuna 8 (Property sub-rows: घर / पहिला मजला / पडसर इ.) -->
+      <div id="n8RowsWrap" class="hidden" style="margin-top:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+          <b style="color:var(--gov-blue); font-size:13.5px;">🏗️ मिळकत उप-नोंदी (रकाने ७ ते १७)</b>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11.5px;" onclick="loadDemo312()">🧪 उदाहरण ३१२</button>
+            <button type="button" class="btn btn-primary btn-sm" style="padding:4px 8px; font-size:11.5px;" onclick="addN8Row()">+ उप-नोंद जोडा</button>
+          </div>
+        </div>
+        <div id="n8RowsContainer"></div>
+      </div>
 
       <div class="small-fg" style="background:#f0f9ff; border:1px solid #bae6fd; padding:9px; border-radius:8px; margin-top:10px;">
         <label>🏛️ शासकीय चिन्ह / ग्रामपंचायत लोगो (PNG)</label>
@@ -221,9 +241,22 @@
       window.location.href = 'login.html';
     }
 
+    const SQFT_PER_SQM = 10.7639;
     const photos = { p1: '', p2: '' };
     const vals = {};
     const todayIN = new Date().toLocaleDateString('en-IN');
+
+    // Namuna 8 sub-rows (Columns 7–17 per row)
+    function emptyN8Row() {
+      return {
+        propDesc: '', buildYear: '',
+        areaLenFt: '', areaWidFt: '', areaSqFt: '', areaSqM: '',
+        rrLand: '', rrBuilding: '', rrConst: '',
+        depRate: '', useFactor: '1',
+        capValue: '', taxRate: '', houseTax: ''
+      };
+    }
+    let n8Rows = [emptyN8Row()];
 
     // --- Logo / Emblem Handling ---
     let customLogo = '';
@@ -273,6 +306,31 @@
     }
 
     const FIELDS = {
+      namuna8: [
+        ['yearRange', 'कालावधी (उदा. २०२३-२०२४ ते २०२६-२०२७)', '2023-2024 ते 2026-2027'],
+        ['gpMr', 'ग्रामपंचायत', 'कर्नाळ'],
+        ['talMr', 'तालुका', 'मिरज'],
+        ['distMr', 'जिल्हा', 'सांगली'],
+        ['wardNo', 'वॉर्ड क्रमांक', ''],
+        ['jawakNo', 'जावक क्रमांक', ''],
+        ['srNo', '१. अ.क्र.', ''],
+        ['street', '२. रस्त्याचे / गल्लीचे नाव', ''],
+        ['surveyNo', '३. गट क्र. / भूमापन क्र.', '-'],
+        ['propNo', '४. मालमत्ता क्रमांक', ''],
+        ['ownerName', '५. मालकाचे (धारण करणाऱ्याचे) नाव (textarea)', ''],
+        ['occupierName', '६. भोगवटा करणाऱ्याचे नाव', 'खुद्द'],
+        ['lightTax', '१८. दिवाबत्ती कर (रु.)', '25'],
+        ['healthTax', '१९. आरोग्य कर (रु.)', '25'],
+        ['waterTax', '२०. पाणीपट्टी कर (रु.)', ''],
+        ['totalTax', '२१. एकूण वार्षिक कर (रु. - ऑटो)', ''],
+        ['apHouseTax', '२२. अपील/फेरफार - इमारत कर', ''],
+        ['apLightTax', '२३. अपील/फेरफार - दिवाबत्ती कर', ''],
+        ['apHealthTax', '२४. अपील/फेरफार - आरोग्य कर', ''],
+        ['apWaterTax', '२५. अपील/फेरफार - पाणीपट्टी कर', ''],
+        ['apTotalTax', '२६. अपील/फेरफार - एकूण (ऑटो)', ''],
+        ['remarks27', '२७. नंतर वाढ/घट शेरा (आदेश संदर्भासह) (textarea)', ''],
+        ['issueDate', 'उतारा दिल्याचा दिनांक', todayIN]
+      ],
       marriage: [
         ['jawakNo', 'जावक क्र.', ''],
         ['certNo', 'दा. क्र. / Cert No.', 'GP-KARNAL-2026-01'],
@@ -368,42 +426,6 @@
         ['extraLine', 'विशेष तपशील (उदा. पतीचे नाव / वय / सदस्य नावे)', ''],
         ['issueDate', 'दिनांक', todayIN]
       ],
-      namuna8: [
-        ['yearFrom', 'सन पासून (उदा. २०२५-२०२६)', '2025-2026'],
-        ['yearTo', 'सन पर्यंत (उदा. २०२८-२०२९)', '2028-2029'],
-        ['pageNo', 'पान क्र.', ''],
-        ['gpMr', 'कार्यालय ग्रामपंचायत', 'कर्नाळ'],
-        ['talMr', 'ता.', 'मिरज'],
-        ['distMr', 'जि.', 'सांगली'],
-        ['srNo', '१. अ.क्र.', '1'],
-        ['street', '२. रस्त्याचे नाव', 'कर्नाळ'],
-        ['surveyNo', '३. सिटी सर्व्हे क्र.', ''],
-        ['propNo', '४. मालमत्ता क्र.', ''],
-        ['ownerName', '५. मालकाचे नाव', ''],
-        ['occupierName', '६. भोगवटादाराचे नाव', ''],
-        ['propDesc', '७. मालमत्तेचे वर्णन', 'घर / पक्के बांधकाम'],
-        ['buildYear', '८. मिळकत बांधकामाचे वर्ष', ''],
-        ['area', '९. क्षेत्रफळ (चौ.फूट / चौ.मी.)', ''],
-        ['rrLand', '१०. रेडिरेकनर दर - जमीन (रु.)', ''],
-        ['rrBuilding', '११. रेडिरेकनर दर - इमारत (रु.)', ''],
-        ['rrConst', '१२. रेडिरेकनर दर - बांधकाम (रु.)', ''],
-        ['depRate', '१३. घसारा दर', ''],
-        ['useFactor', '१४. इमारतीच्या वापरानुसार भारांक', ''],
-        ['capValue', '१५. भांडवली मूल्य (रुपये)', ''],
-        ['taxRate', '१६. कराचा दर (पैसे)', ''],
-        ['houseTax', '१७. घरपट्टी कर (रु.)', ''],
-        ['lightTax', '१८. दिवाबत्ती कर (रु.)', ''],
-        ['healthTax', '१९. आरोग्य कर (रु.)', ''],
-        ['waterTax', '२०. पाणीपट्टी कर (रु.)', ''],
-        ['totalTax', '२१. एकूण कर (रु. - ऑटो)', ''],
-        ['apHouseTax', '२२. अपील/फेरफार - घरपट्टी कर', ''],
-        ['apLightTax', '२३. अपील/फेरफार - दिवाबत्ती कर', ''],
-        ['apHealthTax', '२४. अपील/फेरफार - आरोग्य कर', ''],
-        ['apWaterTax', '२५. अपील/फेरफार - पाणीपट्टी कर', ''],
-        ['apTotalTax', '२६. अपील/फेरफार - एकूण (ऑटो)', ''],
-        ['remarks27', '२७. शेरा (आदेश संदर्भासह)', ''],
-        ['issueDate', 'दिनांक', todayIN]
-      ],
       rts_form: [
         ['name', 'अर्जदाराचे पूर्ण नाव', ''],
         ['addr', 'पत्ता', 'कर्नाळ, ता. मिरज, जि. सांगली'],
@@ -415,26 +437,216 @@
       ]
     };
 
-    function autoCalcNamuna8(changedId) {
-      const sumKeys = (keys) => {
-        let any = false, sum = 0;
-        keys.forEach(k => {
-          const raw = String(vals[k] || '').trim();
-          if (raw !== '' && !isNaN(Number(raw))) { any = true; sum += Number(raw); }
-        });
-        return any ? String(Number(sum.toFixed(2))) : '';
-      };
-      if (['houseTax', 'lightTax', 'healthTax', 'waterTax'].includes(changedId)) {
-        const tot = sumKeys(['houseTax', 'lightTax', 'healthTax', 'waterTax']);
-        vals.totalTax = tot;
-        const el = document.getElementById('fld_totalTax');
-        if (el) el.value = tot;
+    function parseNum(v) {
+      const s = String(v ?? '').trim().replace(/,/g, '');
+      if (s === '' || s === '-') return null;
+      const n = Number(s);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function setN8RowVal(idx, key, val) {
+      n8Rows[idx][key] = val;
+      const el = document.getElementById(`n8r_${idx}_${key}`);
+      if (el) el.value = val;
+    }
+
+    function calcN8Row(idx, changedField) {
+      const r = n8Rows[idx];
+      let areaChanged = false;
+
+      // 1) Length x Width (ft) -> Sq.Ft & Sq.M
+      if (changedField === 'areaLenFt' || changedField === 'areaWidFt') {
+        const L = parseNum(r.areaLenFt);
+        const W = parseNum(r.areaWidFt);
+        if (L !== null && W !== null && L >= 0 && W >= 0) {
+          const sqft = L * W;
+          const sqm = sqft / SQFT_PER_SQM;
+          setN8RowVal(idx, 'areaSqFt', String(Number(sqft.toFixed(2))));
+          setN8RowVal(idx, 'areaSqM', sqm.toFixed(2));
+          areaChanged = true;
+        }
       }
-      if (['apHouseTax', 'apLightTax', 'apHealthTax', 'apWaterTax'].includes(changedId)) {
-        const tot = sumKeys(['apHouseTax', 'apLightTax', 'apHealthTax', 'apWaterTax']);
-        vals.apTotalTax = tot;
-        const el = document.getElementById('fld_apTotalTax');
-        if (el) el.value = tot;
+
+      // 2) Sq.Ft -> Sq.M
+      if (changedField === 'areaSqFt') {
+        const sqft = parseNum(r.areaSqFt);
+        if (sqft !== null && sqft >= 0) {
+          setN8RowVal(idx, 'areaSqM', (sqft / SQFT_PER_SQM).toFixed(2));
+          areaChanged = true;
+        } else {
+          setN8RowVal(idx, 'areaSqM', '');
+        }
+      }
+
+      // 3) Sq.M -> Sq.Ft
+      if (changedField === 'areaSqM') {
+        const sqm = parseNum(r.areaSqM);
+        if (sqm !== null && sqm >= 0) {
+          setN8RowVal(idx, 'areaSqFt', (sqm * SQFT_PER_SQM).toFixed(2));
+          areaChanged = true;
+        } else {
+          setN8RowVal(idx, 'areaSqFt', '');
+        }
+      }
+
+      // 4) Capital Value (Col 15): matches Karnal SAP Crystal Report
+      // [(Sq.M * LandRate) + (Sq.M * ConstRate * DepFactor)] * UseFactor
+      // OR if separate Building rate (Col 11) is given: Sq.M * BuildingRate * DepFactor * UseFactor
+      let capChanged = false;
+      if (areaChanged || ['rrLand', 'rrBuilding', 'rrConst', 'depRate', 'useFactor'].includes(changedField)) {
+        const sqm = parseNum(r.areaSqM);
+        const rrLand = parseNum(r.rrLand) ?? 0;
+        const rrBuilding = parseNum(r.rrBuilding) ?? 0;
+        const rrConst = parseNum(r.rrConst) ?? 0;
+        const dep = parseNum(r.depRate) ?? 1;
+        const factor = parseNum(r.useFactor) ?? 1;
+
+        if (sqm !== null && sqm > 0 && (rrBuilding > 0 || rrLand > 0 || rrConst > 0)) {
+          let cap = 0;
+          if (rrBuilding > 0) {
+            cap = sqm * rrBuilding * dep * factor;
+          } else if (rrLand > 0 && rrConst > 0) {
+            cap = ((sqm * rrLand) + (sqm * rrConst * dep)) * factor;
+          } else if (rrConst > 0) {
+            cap = sqm * rrConst * dep * factor;
+          } else {
+            cap = sqm * rrLand * factor;
+          }
+          setN8RowVal(idx, 'capValue', String(Math.round(cap)));
+          capChanged = true;
+        }
+      }
+
+      // 5) Tax (Col 17): Capital Value * TaxRate (₹ per ₹1,000, e.g. 0.65 or 1.55) / 1000
+      if (capChanged || ['capValue', 'taxRate'].includes(changedField)) {
+        const cap = parseNum(r.capValue);
+        const rate = parseNum(r.taxRate);
+        if (cap !== null && cap >= 0 && rate !== null && rate >= 0) {
+          setN8RowVal(idx, 'houseTax', String(Math.round((cap * rate) / 1000)));
+        }
+      }
+
+      recalcN8Totals();
+    }
+
+    function recalcN8Totals() {
+      const sumHouse = n8Rows.reduce((s, r) => s + (parseNum(r.houseTax) ?? 0), 0);
+      const total = sumHouse + (parseNum(vals.lightTax) ?? 0) + (parseNum(vals.healthTax) ?? 0) + (parseNum(vals.waterTax) ?? 0);
+      const anyVal = n8Rows.some(r => parseNum(r.houseTax) !== null) ||
+        parseNum(vals.lightTax) !== null || parseNum(vals.healthTax) !== null || parseNum(vals.waterTax) !== null;
+      vals.totalTax = anyVal ? String(Number(total.toFixed(2))) : '';
+      const totEl = document.getElementById('fld_totalTax');
+      if (totEl) totEl.value = vals.totalTax;
+
+      const apKeys = ['apHouseTax', 'apLightTax', 'apHealthTax', 'apWaterTax'];
+      let apAny = false, apSum = 0;
+      apKeys.forEach(k => {
+        const n = parseNum(vals[k]);
+        if (n !== null) { apAny = true; apSum += n; }
+      });
+      vals.apTotalTax = apAny ? String(Number(apSum.toFixed(2))) : '';
+      const apEl = document.getElementById('fld_apTotalTax');
+      if (apEl) apEl.value = vals.apTotalTax;
+    }
+
+    function onN8Input(idx, key, value) {
+      n8Rows[idx][key] = value;
+      calcN8Row(idx, key);
+      renderCert();
+    }
+
+    function addN8Row() {
+      n8Rows.push(emptyN8Row());
+      renderN8RowsEditor();
+      renderCert();
+    }
+
+    function removeN8Row(idx) {
+      if (n8Rows.length <= 1) return showToast('किमान १ उप-नोंद असणे आवश्यक आहे.', 'error');
+      n8Rows.splice(idx, 1);
+      renderN8RowsEditor();
+      recalcN8Totals();
+      renderCert();
+    }
+
+    function renderN8RowsEditor() {
+      const box = document.getElementById('n8RowsContainer');
+      if (!box) return;
+      box.innerHTML = n8Rows.map((r, i) => `
+        <div class="n8-row-card">
+          <div class="n8-row-card-head">
+            <span>उप-नोंद #${i + 1}</span>
+            ${n8Rows.length > 1 ? `<button type="button" class="btn btn-red btn-sm" style="padding:2px 7px; font-size:11px;" onclick="removeN8Row(${i})">🗑️ काढा</button>` : ''}
+          </div>
+          <div class="n8-mini-grid">
+            <div class="full"><label>७. मालमत्तेचे वर्णन</label><input id="n8r_${i}_propDesc" value="${escHtml(r.propDesc)}" placeholder="उदा. अर्ध पक्के घर / पडसर" oninput="onN8Input(${i},'propDesc',this.value)"></div>
+            <div><label>८. बांधकाम वर्ष</label><input id="n8r_${i}_buildYear" value="${escHtml(r.buildYear)}" placeholder="उदा. 1995" oninput="onN8Input(${i},'buildYear',this.value)"></div>
+            <div><label>९अ×९ब लांबी × रुंदी (फूट)</label>
+              <div style="display:flex; gap:3px;">
+                <input id="n8r_${i}_areaLenFt" value="${escHtml(r.areaLenFt)}" placeholder="लां." oninput="onN8Input(${i},'areaLenFt',this.value)">
+                <input id="n8r_${i}_areaWidFt" value="${escHtml(r.areaWidFt)}" placeholder="रुं." oninput="onN8Input(${i},'areaWidFt',this.value)">
+              </div>
+            </div>
+            <div><label>९. क्षेत्रफळ (चौ. फूट)</label><input id="n8r_${i}_areaSqFt" class="auto-field" value="${escHtml(r.areaSqFt)}" placeholder="उदा. 384" oninput="onN8Input(${i},'areaSqFt',this.value)"></div>
+            <div><label>९. क्षेत्रफळ (चौ. मी.)</label><input id="n8r_${i}_areaSqM" class="auto-field" value="${escHtml(r.areaSqM)}" placeholder="उदा. 35.67" oninput="onN8Input(${i},'areaSqM',this.value)"></div>
+            <div><label>१०. जमीन दर (/चौ.मी.)</label><input id="n8r_${i}_rrLand" value="${escHtml(r.rrLand)}" placeholder="1500" oninput="onN8Input(${i},'rrLand',this.value)"></div>
+            <div><label>११. इमारत दर (स्वतंत्र)</label><input id="n8r_${i}_rrBuilding" value="${escHtml(r.rrBuilding)}" placeholder="-" oninput="onN8Input(${i},'rrBuilding',this.value)"></div>
+            <div><label>१२. बांधकाम दर (/चौ.मी.)</label><input id="n8r_${i}_rrConst" value="${escHtml(r.rrConst)}" placeholder="10541" oninput="onN8Input(${i},'rrConst',this.value)"></div>
+            <div><label>१३. घसारा गुणक</label><input id="n8r_${i}_depRate" value="${escHtml(r.depRate)}" placeholder="उदा. 0.6 किंवा 1" oninput="onN8Input(${i},'depRate',this.value)"></div>
+            <div><label>१४. वापर भारांक</label><input id="n8r_${i}_useFactor" value="${escHtml(r.useFactor)}" placeholder="1" oninput="onN8Input(${i},'useFactor',this.value)"></div>
+            <div><label>१५. भांडवली मूल्य (ऑटो)</label><input id="n8r_${i}_capValue" class="auto-field" value="${escHtml(r.capValue)}" oninput="onN8Input(${i},'capValue',this.value)"></div>
+            <div><label>१६. दर (रु. प्रति ₹१,०००)</label><input id="n8r_${i}_taxRate" value="${escHtml(r.taxRate)}" placeholder="0.65 / 1.55" oninput="onN8Input(${i},'taxRate',this.value)"></div>
+            <div><label>१७. इमारत/जागा कर (ऑटो)</label><input id="n8r_${i}_houseTax" class="auto-field" value="${escHtml(r.houseTax)}" oninput="onN8Input(${i},'houseTax',this.value)"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadDemo312() {
+      vals.yearRange = '2023-2024 ते 2026-2027';
+      vals.gpMr = 'कर्नाळ';
+      vals.talMr = 'मिरज';
+      vals.distMr = 'सांगली';
+      vals.wardNo = '2';
+      vals.srNo = '404';
+      vals.street = 'छत्रपती चौक';
+      vals.surveyNo = '-';
+      vals.propNo = '312';
+      vals.ownerName = 'मारुतीसिंग गुलाबसिंग रजपूत\nविक्रम उर्फ दिलीप गुलाबसिंग रजपूत[\nमायावती आण्णाप्पासिंग रजपूत]\n[मंगल गुलाबसिंग रजपूत]\n[शंकुतला बाळासिंग रजपूत]\n[संतोष बाळासिंग रजपूत]';
+      vals.occupierName = 'खुद्द';
+      vals.lightTax = '25';
+      vals.healthTax = '25';
+      vals.waterTax = '';
+      vals.remarks27 = 'मा.इंस्पेक्टर सो सा.जी.म.सह बँक सांगली शाखा कर्नाळ यांचेकडील दि. ४-५-२००६ चे पत्रानुसार मी नं ३१० व हिस्सा वर र.रु १८,०००/- बोजानोंद केला. दि ४-५-२००६\nमासिक सभा दि.२८/११/२०२३ ठ.क्र ५/१ ने खरेदीपत्र क्र.२२१२/२०१० ने नोंद करण्यात आली.';
+      n8Rows = [
+        {
+          propDesc: 'अर्ध पक्के घर (दगड विटांचे मातीचे घर) पहिला मजला -',
+          buildYear: '1995', areaLenFt: '', areaWidFt: '',
+          areaSqFt: '384', areaSqM: '35.67',
+          rrLand: '1500', rrBuilding: '', rrConst: '10541',
+          depRate: '0.6', useFactor: '1',
+          capValue: '', taxRate: '0.65', houseTax: ''
+        },
+        {
+          propDesc: 'पडसर/खुली जागा',
+          buildYear: '-', areaLenFt: '', areaWidFt: '',
+          areaSqFt: '144', areaSqM: '13.38',
+          rrLand: '1500', rrBuilding: '', rrConst: '',
+          depRate: '', useFactor: '1',
+          capValue: '', taxRate: '1.55', houseTax: ''
+        }
+      ];
+      buildFields();
+      calcN8Row(0, 'rrConst');
+      calcN8Row(1, 'rrLand');
+      renderN8RowsEditor();
+      renderCert();
+      if (typeof showToast === 'function') showToast('✅ कर्नाळ उदाहरण मालमत्ता ३१२ लोड झाले!', 'success');
+    }
+
+    function autoCalcNamuna8(changedId) {
+      if (document.getElementById('certType').value === 'namuna8') {
+        recalcN8Totals();
       }
     }
 
@@ -442,6 +654,7 @@
       const t = document.getElementById('certType').value;
       document.getElementById('selfTypeWrap').classList.toggle('hidden', t !== 'self_decl');
       document.getElementById('genderWrap').classList.toggle('hidden', t !== 'niradhar');
+      document.getElementById('n8RowsWrap').classList.toggle('hidden', t !== 'namuna8');
       document.getElementById('photoUploadZone').classList.toggle('hidden', !(t === 'marriage' || t === 'self_decl'));
       document.getElementById('p2Wrap').classList.toggle('hidden', t !== 'marriage');
       document.getElementById('p1Lbl').textContent = t === 'marriage' ? 'पती फोटो (डावीकडे)' : 'अर्जदाराचा फोटो';
@@ -450,9 +663,20 @@
       const list = FIELDS[t] || [];
       document.getElementById('dynamicFields').innerHTML = list.map(([id, lbl, def]) => {
         if (vals[id] === undefined) vals[id] = def;
-        return `<div class="small-fg"><label>${escHtml(lbl)}</label>
+        const isTa = lbl.includes('(textarea)');
+        const cleanLbl = lbl.replace(' (textarea)', '');
+        if (isTa) {
+          return `<div class="small-fg"><label>${escHtml(cleanLbl)}</label>
+            <textarea id="fld_${id}" rows="3" oninput="vals['${id}']=this.value; autoCalcNamuna8('${id}'); renderCert();">${escHtml(vals[id])}</textarea></div>`;
+        }
+        return `<div class="small-fg"><label>${escHtml(cleanLbl)}</label>
           <input id="fld_${id}" value="${escHtml(vals[id])}" oninput="vals['${id}']=this.value; autoCalcNamuna8('${id}'); renderCert();"></div>`;
       }).join('');
+
+      if (t === 'namuna8') {
+        renderN8RowsEditor();
+        recalcN8Totals();
+      }
     }
 
     function loadPhoto(inp, key) {
@@ -474,8 +698,27 @@
         const ex = r.extra || {};
 
         Object.keys(ex).forEach(k => {
-          if (typeof ex[k] === 'string' || typeof ex[k] === 'number') vals[k] = String(ex[k]);
+          if (k === 'n8RowsJson' && ex[k]) {
+            try {
+              const parsed = JSON.parse(ex[k]);
+              if (Array.isArray(parsed) && parsed.length) n8Rows = parsed;
+            } catch (_) {}
+          } else if (typeof ex[k] === 'string' || typeof ex[k] === 'number') {
+            vals[k] = String(ex[k]);
+          }
         });
+
+        // Support older single-row Namuna 8 records
+        if (!ex.n8RowsJson && (r.serviceId === 'namuna8' || ex.propDesc || ex.houseTax)) {
+          n8Rows = [{
+            propDesc: ex.propDesc || '', buildYear: ex.buildYear || '',
+            areaLenFt: ex.areaLenFt || '', areaWidFt: ex.areaWidFt || '',
+            areaSqFt: ex.areaSqFt || '', areaSqM: ex.areaSqM || '',
+            rrLand: ex.rrLand || '', rrBuilding: ex.rrBuilding || '', rrConst: ex.rrConst || '',
+            depRate: ex.depRate || '', useFactor: ex.useFactor || '1',
+            capValue: ex.capValue || '', taxRate: ex.taxRate || '', houseTax: ex.houseTax || ''
+          }];
+        }
 
         vals.certNo = vals.certNo || r.appNo;
         vals.jawakNo = vals.jawakNo || r.appNo.replace(/\D/g, '').slice(-8) || r.appNo;
@@ -498,14 +741,9 @@
         vals.ownerName = ex.ownerName || (r.serviceId === 'namuna8' ? r.name : '') || '';
 
         const map = {
-          marriage: 'marriage',
-          birth: 'birth',
-          death: 'death',
-          yenebaki: 'yenebaki',
-          niradhar: 'niradhar',
-          namuna8: 'namuna8',
-          residence: 'self_decl',
-          rts_form: 'rts_form'
+          marriage: 'marriage', birth: 'birth', death: 'death',
+          yenebaki: 'yenebaki', niradhar: 'niradhar', namuna8: 'namuna8',
+          residence: 'self_decl', rts_form: 'rts_form'
         };
         document.getElementById('certType').value = map[r.serviceId] || 'self_decl';
         buildFields();
@@ -520,7 +758,7 @@
       if (t === 'marriage') return vals.husbandMr || vals.husbandEn || '';
       if (t === 'birth') return vals.childMr || vals.childEn || '';
       if (t === 'death') return vals.decMr || vals.decEn || '';
-      if (t === 'namuna8') return vals.ownerName || vals.occupierName || '';
+      if (t === 'namuna8') return (vals.ownerName || vals.occupierName || '').split('\n')[0];
       if (t === 'yenebaki' || t === 'niradhar') return vals.nameMr || vals.nameEn || '';
       return vals.name || '';
     }
@@ -531,20 +769,16 @@
       if (!name) return showToast('कृपया आधी अर्जदाराचे / मालकाचे नाव भरा.', 'error');
       try {
         const svcMap = {
-          marriage: 'marriage',
-          birth: 'birth',
-          death: 'death',
-          yenebaki: 'yenebaki',
-          namuna8: 'namuna8',
-          niradhar: 'niradhar',
-          self_decl: 'residence',
-          rts_form: 'other'
+          marriage: 'marriage', birth: 'birth', death: 'death',
+          yenebaki: 'yenebaki', namuna8: 'namuna8', niradhar: 'niradhar',
+          self_decl: 'residence', rts_form: 'other'
         };
         const mappedId = svcMap[t] || 'other';
         const svc = (typeof getServiceById === 'function' && getServiceById(mappedId)) || { id: mappedId, fee: 50 };
 
         const extraData = {};
         (FIELDS[t] || []).forEach(([id]) => { extraData[id] = vals[id] || ''; });
+        if (t === 'namuna8') extraData.n8RowsJson = JSON.stringify(n8Rows);
 
         const res = await apiPost({
           action: 'submit',
@@ -596,7 +830,129 @@
       const vt = (k) => escHtml(vals[k] || '');
       let html = '';
 
-      if (t === 'marriage') {
+      if (t === 'namuna8') {
+        const rs = n8Rows.length;
+        const rowsHtml = n8Rows.map((r, i) => {
+          const areaTxt = (r.areaSqM || r.areaSqFt)
+            ? `${escHtml(r.areaSqM || '-')}${r.areaSqFt ? `<br>(${escHtml(r.areaSqFt)} चौ.फू)` : ''}`
+            : '';
+          const commonLeft = i === 0 ? `
+            <td rowspan="${rs}">${vt('srNo')}</td>
+            <td rowspan="${rs}">${vt('street')}</td>
+            <td rowspan="${rs}">${vt('surveyNo')}</td>
+            <td rowspan="${rs}"><b>${vt('propNo')}</b></td>
+            <td rowspan="${rs}" class="n8-left">${vt('ownerName')}</td>
+            <td rowspan="${rs}">${vt('occupierName')}</td>` : '';
+          const commonRight = i === 0 ? `
+            <td rowspan="${rs}">${vt('lightTax')}</td>
+            <td rowspan="${rs}">${vt('healthTax')}</td>
+            <td rowspan="${rs}">${vt('waterTax')}</td>
+            <td rowspan="${rs}"><b>${vt('totalTax')}</b></td>
+            <td rowspan="${rs}">${vt('apHouseTax')}</td>
+            <td rowspan="${rs}">${vt('apLightTax')}</td>
+            <td rowspan="${rs}">${vt('apHealthTax')}</td>
+            <td rowspan="${rs}">${vt('apWaterTax')}</td>
+            <td rowspan="${rs}"><b>${vt('apTotalTax')}</b></td>
+            <td rowspan="${rs}" class="n8-left">${vt('remarks27')}</td>` : '';
+
+          return `<tr class="n8-subrow">
+            ${commonLeft}
+            <td class="n8-left">${escHtml(r.propDesc || '')}</td>
+            <td>${escHtml(r.buildYear || '')}</td>
+            <td>${areaTxt}</td>
+            <td>${r.rrLand ? `<span class="n8-vert-val">${escHtml(r.rrLand)}</span>` : ''}</td>
+            <td>${r.rrBuilding ? `<span class="n8-vert-val">${escHtml(r.rrBuilding)}</span>` : ''}</td>
+            <td>${r.rrConst ? `<span class="n8-vert-val">${escHtml(r.rrConst)}</span>` : ''}</td>
+            <td>${r.depRate ? `<span class="n8-vert-val">${escHtml(r.depRate)}</span>` : ''}</td>
+            <td>${escHtml(r.useFactor || '')}</td>
+            <td>${r.capValue ? `<span class="n8-vert-val">${escHtml(r.capValue)}</span>` : ''}</td>
+            <td>${escHtml(r.taxRate || '')}</td>
+            <td><b>${escHtml(r.houseTax || '')}</b></td>
+            ${commonRight}
+          </tr>`;
+        }).join('');
+
+        html = `
+          <div class="n8-sap-title">सन ${v('yearRange', '________')} साठी कर आकारणी नोंदवही</div>
+          <div class="n8-sap-meta">
+            <span>ग्रामपंचायत : ${v('gpMr', 'कर्नाळ')}</span>
+            <span>तालुका : ${v('talMr', 'मिरज')}</span>
+            <span>जिल्हा : ${v('distMr', 'सांगली')}</span>
+            <span>वॉर्ड क्रमांक : ${v('wardNo', '___')}</span>
+          </div>
+
+          <table class="n8-sap-tbl">
+            <colgroup>
+              <col style="width:2.5%"><col style="width:4.5%"><col style="width:2.5%"><col style="width:3.5%">
+              <col style="width:10.5%"><col style="width:3.5%"><col style="width:7.5%"><col style="width:3.0%">
+              <col style="width:4.5%">
+              <col style="width:2.5%"><col style="width:2.2%"><col style="width:2.5%">
+              <col style="width:2.3%"><col style="width:2.5%"><col style="width:3.3%"><col style="width:2.7%">
+              <col style="width:2.8%"><col style="width:2.5%"><col style="width:2.5%"><col style="width:2.5%"><col style="width:3.0%">
+              <col style="width:2.0%"><col style="width:2.0%"><col style="width:2.0%"><col style="width:2.0%"><col style="width:2.0%">
+              <col style="width:16.7%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th rowspan="2">अ.क्र.</th>
+                <th rowspan="2">रस्त्याचे नाव/<br>गल्लीचे नाव</th>
+                <th rowspan="2">गट क्र./<br>भूमापन क्र.</th>
+                <th rowspan="2">मालमत्ता<br>क्रमांक</th>
+                <th rowspan="2">मालकाचे (धारण करणाऱ्याचे) नाव</th>
+                <th rowspan="2">भोगवटा<br>करणाऱ्याचे नाव</th>
+                <th rowspan="2">मालमत्तेचे<br>वर्णन</th>
+                <th rowspan="2">मिळकत बांधकामाचे वर्ष<br>(वयोमान वर्षामध्ये)</th>
+                <th rowspan="2">क्षेत्रफळ<br>चौ.मी/<br>(चौ.फू)</th>
+                <th colspan="3">रेडीरेकनर दर<br>प्रती चौ.मी</th>
+                <th rowspan="2">घ<br>सा<br>रा<br>दर</th>
+                <th rowspan="2">इमा.<br>वापरा<br>नुसार<br>भारांक</th>
+                <th rowspan="2">भांड<br>वली<br>मूल्य</th>
+                <th rowspan="2">करा<br>चा<br>दर</th>
+                <th colspan="5">वार्षिक कराची रक्कम (रुपयात)</th>
+                <th colspan="5">अपीलाचे निकाल व त्यानंतर केलेले फेरफार</th>
+                <th rowspan="2">नंतर वाढ किंवा घट झालेल्या बाबतीत आदेशाच्या संदर्भासह शेरा</th>
+              </tr>
+              <tr>
+                <th><span class="n8-vert-th">जमीन</span></th>
+                <th><span class="n8-vert-th">इमारत</span></th>
+                <th><span class="n8-vert-th">बांधकाम</span></th>
+                <th>इमारत कर</th>
+                <th>दिवा बत्ती कर</th>
+                <th>आरोग्य कर</th>
+                <th>पाणी पट्टी</th>
+                <th>एकूण</th>
+                <th><span class="n8-vert-th">इमारत कर</span></th>
+                <th><span class="n8-vert-th">दिवाबत्ती कर</span></th>
+                <th><span class="n8-vert-th">आरोग्य कर</span></th>
+                <th><span class="n8-vert-th">पाणीपट्टी</span></th>
+                <th><span class="n8-vert-th">एकूण</span></th>
+              </tr>
+              <tr class="n8-colnum">
+                <td>१</td><td>२</td><td>३</td><td>४</td><td>५</td><td>६</td><td>७</td><td>८</td><td>९</td>
+                <td>१०</td><td>११</td><td>१२</td><td>१३</td><td>१४</td><td>१५</td><td>१६</td>
+                <td>१७</td><td>१८</td><td>१९</td><td>२०</td><td>२१</td>
+                <td>२२</td><td>२३</td><td>२४</td><td>२५</td><td>२६</td><td>२७</td>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+
+          <div class="n8-sap-disclaimer">
+            सदरचा उतारा हा मालकी हक्काचा नसून करआकारणीचा आहे. सदरच्या उताऱ्यावरून खरेदी विक्रीचा व्यवहार झालेस त्यास ग्रामपंचायत जबाबदार राहणार नाही.<br>
+            शासन परिपत्रक क्र.VTM२६०३ /प्र.क्र.२०६८/पं.रा.४ दि २० नोव्हेंबर २००३ नुसार ग्रामीण भागातील घरांची नोंदणी पती-पत्नी यांच्या संयुक्त नांवे करण्याबाबत निर्देशित करण्यात आलेले आहे.
+          </div>
+
+          <div class="n8-sap-bottom">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <span>जावक क्रमांक - <span class="dotted-val" style="min-width:90px;">${v('jawakNo', '')}</span></span>
+              ${qrBlock(appNo)}
+            </div>
+            <div>येणे प्रमाणे उतारा दिला असे दिनांक - ${v('issueDate', todayIN)}</div>
+          </div>
+          ${disclaimerLine()}`;
+      } else if (t === 'marriage') {
         html = `
           <div class="marriage-top-grid">
             <div class="marriage-photo-cell">
@@ -712,9 +1068,7 @@
             ग्रामपंचायत कार्यालय <span class="dotted-val">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:85px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:85px;">${v('distMr', '')}</span><br>
             Grampanchayat office <span class="dotted-val">${v('gpEn', '')}</span> Tal. <span class="dotted-val" style="min-width:85px;">${v('talEn', '')}</span> Dist. <span class="dotted-val" style="min-width:85px;">${v('distEn', '')}</span>
           </div>
-          <div class="cert-hdr">
-            <div class="title-mr">थकबाकी नसल्याचे प्रमाणपत्र &nbsp; No dues certificate</div>
-          </div>
+          <div class="cert-hdr"><div class="title-mr">थकबाकी नसल्याचे प्रमाणपत्र &nbsp; No dues certificate</div></div>
           <div class="dispatch-row">
             <div>जा.क्र.: <span class="dotted-val" style="min-width:95px;">${v('jawakNo', '')}</span><br>Dispatch no.: <span class="dotted-val" style="min-width:80px;">${v('jawakNo', '')}</span></div>
             <div>दिनांक: <span class="dotted-val" style="min-width:95px;">${v('issueDate', '')}</span><br>Date: <span class="dotted-val" style="min-width:95px;">${v('issueDate', '')}</span></div>
@@ -731,20 +1085,10 @@
             <p>सदर दाखला त्यांचे विनंती अर्जानुसार देण्यात येत आहे. Certificate is issued on request of applicant.</p>
           </div>
           <div style="margin-top:26px; display:flex; justify-content:space-between; align-items:flex-end;">
-            <div>
-              ठिकाण: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span><br><br>
-              Place: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span>
-            </div>
-            <div class="sign-area">
-              <div class="sign-blank"></div>
-              <strong>सही व शिक्का Signature with stamp</strong><br>
-              सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी
-            </div>
+            <div>ठिकाण: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span><br><br>Place: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span></div>
+            <div class="sign-area"><div class="sign-blank"></div><strong>सही व शिक्का Signature with stamp</strong><br>सरपंच / ग्रामसेवक / ग्रामविकास अधिकारी</div>
           </div>
-          <div class="cert-footer-zone" style="padding-top:18px;">
-            ${qrBlock(appNo)}
-            <div style="font-size:11px; color:#555;">दिनांक / Date: ${v('issueDate', '')}</div>
-          </div>
+          <div class="cert-footer-zone" style="padding-top:18px;">${qrBlock(appNo)}<div style="font-size:11px; color:#555;">दिनांक / Date: ${v('issueDate', '')}</div></div>
           ${disclaimerLine()}`;
       } else if (t === 'niradhar') {
         const pron = document.getElementById('niradharGender').value === 'he' ? 'he' : 'she';
@@ -753,9 +1097,7 @@
             ग्रामपंचायत कार्यालय <span class="dotted-val">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:85px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:85px;">${v('distMr', '')}</span><br>
             Grampanchayat office <span class="dotted-val">${v('gpEn', '')}</span> Tal. <span class="dotted-val" style="min-width:85px;">${v('talEn', '')}</span> Dist. <span class="dotted-val" style="min-width:85px;">${v('distEn', '')}</span>
           </div>
-          <div class="cert-hdr">
-            <div class="title-mr">निराधार असल्याचा दाखला &nbsp; Certificate of Niradhar</div>
-          </div>
+          <div class="cert-hdr"><div class="title-mr">निराधार असल्याचा दाखला &nbsp; Certificate of Niradhar</div></div>
           <div class="dispatch-row">
             <div>जा.क्र.: <span class="dotted-val" style="min-width:95px;">${v('jawakNo', '')}</span><br>Dispatch no.: <span class="dotted-val" style="min-width:80px;">${v('jawakNo', '')}</span></div>
             <div>दिनांक: <span class="dotted-val" style="min-width:95px;">${v('issueDate', '')}</span><br>Date: <span class="dotted-val" style="min-width:95px;">${v('issueDate', '')}</span></div>
@@ -772,127 +1114,10 @@
             <p>Is a resident and certified that as per the local level enquiry, ${pron} is Niradhar. Certificate is issued on request of applicant.</p>
           </div>
           <div style="margin-top:26px; display:flex; justify-content:space-between; align-items:flex-end;">
-            <div>
-              ठिकाण: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span><br><br>
-              Place: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span>
-            </div>
-            <div class="sign-area">
-              <div class="sign-blank"></div>
-              <strong>सही व शिक्का Signature with stamp</strong><br>
-              ग्रामसेवक / ग्रामविकास अधिकारी<br>
-              Gramsevak / Village Development Officer
-            </div>
+            <div>ठिकाण: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span><br><br>Place: <span class="dotted-val" style="min-width:110px;">${v('issuePlace', '')}</span></div>
+            <div class="sign-area"><div class="sign-blank"></div><strong>सही व शिक्का Signature with stamp</strong><br>ग्रामसेवक / ग्रामविकास अधिकारी<br>Gramsevak / Village Development Officer</div>
           </div>
-          <div class="cert-footer-zone" style="padding-top:18px;">
-            ${qrBlock(appNo)}
-            <div style="font-size:11px; color:#555;">दिनांक / Date: ${v('issueDate', '')}</div>
-          </div>
-          ${disclaimerLine()}`;
-      } else if (t === 'namuna8') {
-        html = `
-          <div class="n8-header-row">
-            <div class="n8-box">नमुना नं. ८</div>
-            <div style="text-align:center; flex:1; padding:0 12px;">
-              <div style="font-size:14px;">सन <span class="dotted-val" style="min-width:85px;">${v('yearFrom', '')}</span> ते <span class="dotted-val" style="min-width:85px;">${v('yearTo', '')}</span> या वर्षासाठी कर आकारणी नोंदवही</div>
-              <div style="margin-top:3px;">कार्यालय ग्रामपंचायत <span class="dotted-val" style="min-width:120px;">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:90px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:90px;">${v('distMr', '')}</span></div>
-            </div>
-            <div class="n8-box">पान क्र. ${v('pageNo', '____')}</div>
-          </div>
-
-          <table class="n8-tbl">
-            <thead>
-              <tr>
-                <th rowspan="2" style="width:4%;">अ.क्र</th>
-                <th rowspan="2" style="width:9%;">रस्त्याचे नाव</th>
-                <th rowspan="2" style="width:7%;">सिटी सर्व्हे क्र.</th>
-                <th rowspan="2" style="width:7%;">मालमत्ता क्र.</th>
-                <th rowspan="2" style="width:13%;">मालकाचे नाव</th>
-                <th rowspan="2" style="width:12%;">भोगवटादाराचे नाव</th>
-                <th rowspan="2" style="width:11%;">मालमत्तेचे वर्णन</th>
-                <th rowspan="2" style="width:7%;">मिळकत बांधकामाचे वर्ष</th>
-                <th rowspan="2" style="width:9%;">क्षेत्रफळ<br>चौ. फूट / चौ.मी.</th>
-                <th colspan="3" style="width:21%;">रेडिरेकनर दर प्रति चौ.मी. (रुपये)</th>
-              </tr>
-              <tr>
-                <th>जमीन</th>
-                <th>इमारत</th>
-                <th>बांधकाम</th>
-              </tr>
-              <tr class="n8-colnum">
-                <td>१</td><td>२</td><td>३</td><td>४</td><td>५</td><td>६</td>
-                <td>७</td><td>८</td><td>९</td><td>१०</td><td>११</td><td>१२</td>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="n8-data-row">
-                <td>${vt('srNo')}</td>
-                <td>${vt('street')}</td>
-                <td>${vt('surveyNo')}</td>
-                <td><b>${vt('propNo')}</b></td>
-                <td><b>${vt('ownerName')}</b></td>
-                <td>${vt('occupierName')}</td>
-                <td>${vt('propDesc')}</td>
-                <td>${vt('buildYear')}</td>
-                <td>${vt('area')}</td>
-                <td>${vt('rrLand')}</td>
-                <td>${vt('rrBuilding')}</td>
-                <td>${vt('rrConst')}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <table class="n8-tbl">
-            <thead>
-              <tr>
-                <th rowspan="2" style="width:5%;">घसारा दर</th>
-                <th rowspan="2" style="width:7%;">इमारतीच्या वापरानुसार भारांक</th>
-                <th rowspan="2" style="width:8%;">भांडवली मूल्य (रुपये)</th>
-                <th rowspan="2" style="width:5%;">कराचा दर (पैसे)</th>
-                <th colspan="5" style="width:29%;">कराची रक्कम रुपये</th>
-                <th colspan="5" style="width:29%;">अपिलाचे निकाल आणि त्यानंतर केलेले फेरफार</th>
-                <th rowspan="2" style="width:17%;">नंतर वाढ किंवा घट झाल्याच्या बाबतीत आदेशाच्या संदर्भासह शेरा (टीप:- शेरा व दुरुस्त्या सरपंचाने अनुप्रमाणित कराव्यात.)</th>
-              </tr>
-              <tr>
-                <th>घरपट्टी कर</th><th>दिवाबत्ती कर</th><th>आरोग्य कर</th><th>पाणीपट्टी कर</th><th>एकूण</th>
-                <th>घरपट्टी कर</th><th>दिवाबत्ती कर</th><th>आरोग्य कर</th><th>पाणीपट्टी कर</th><th>एकूण</th>
-              </tr>
-              <tr class="n8-colnum">
-                <td>१३</td><td>१४</td><td>१५</td><td>१६</td>
-                <td>१७</td><td>१८</td><td>१९</td><td>२०</td><td>२१</td>
-                <td>२२</td><td>२३</td><td>२४</td><td>२५</td><td>२६</td><td>२७</td>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="n8-data-row">
-                <td>${vt('depRate')}</td>
-                <td>${vt('useFactor')}</td>
-                <td>${vt('capValue')}</td>
-                <td>${vt('taxRate')}</td>
-                <td>${vt('houseTax')}</td>
-                <td>${vt('lightTax')}</td>
-                <td>${vt('healthTax')}</td>
-                <td>${vt('waterTax')}</td>
-                <td><b>${vt('totalTax')}</b></td>
-                <td>${vt('apHouseTax')}</td>
-                <td>${vt('apLightTax')}</td>
-                <td>${vt('apHealthTax')}</td>
-                <td>${vt('apWaterTax')}</td>
-                <td><b>${vt('apTotalTax')}</b></td>
-                <td style="text-align:left;">${vt('remarks27')}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="n8-sign-line">
-            <div>दिनांक: ${v('issueDate', '____/____/20____')}</div>
-            <div>सरपंच</div>
-            <div>ग्रामसेवक / ग्रामविकास अधिकारी ग्रा.पं. <span class="dotted-val" style="min-width:120px;">${v('gpMr', '')}</span></div>
-          </div>
-
-          <div class="cert-footer-zone">
-            ${qrBlock(appNo)}
-            <div style="font-size:10.5px; text-align:right;">अर्ज क्र.: <b>${escHtml(appNo)}</b></div>
-          </div>
+          <div class="cert-footer-zone" style="padding-top:18px;">${qrBlock(appNo)}<div style="font-size:11px; color:#555;">दिनांक / Date: ${v('issueDate', '')}</div></div>
           ${disclaimerLine()}`;
       } else if (t === 'rts_form') {
         html = `
@@ -938,11 +1163,7 @@
           </div>
           <div class="cert-footer-zone">
             ${qrBlock(appNo)}
-            <div class="sign-area">
-              <div>दिनांक: ${v('issueDate')} | ठिकाण: कर्नाळ</div>
-              <div class="sign-blank"></div>
-              <strong>अर्जदाराची सही</strong><br>नाव: ${v('name')}
-            </div>
+            <div class="sign-area"><div>दिनांक: ${v('issueDate')} | ठिकाण: कर्नाळ</div><div class="sign-blank"></div><strong>अर्जदाराची सही</strong><br>नाव: ${v('name')}</div>
           </div>
           ${disclaimerLine()}`;
       }
