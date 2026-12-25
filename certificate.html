@@ -23,14 +23,29 @@
     .cert-inner-border { border: 1px solid #333; padding: 9mm 10mm; min-height: 254mm; display: flex; flex-direction: column; }
     .a4-cert.is-landscape .cert-inner-border { min-height: 178mm; padding: 5mm 6mm; }
 
+    /* Logo / Emblem */
+    .cert-emblem-img {
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 3px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .brand-emblem.has-logo {
+      background: #fff !important;
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+
     /* Marriage PDF Top Box */
     .marriage-top-grid { display: grid; grid-template-columns: 1fr 160px 1fr; border: 1px solid #000; margin-bottom: 6px; }
     .marriage-photo-cell { display: flex; align-items: center; justify-content: center; min-height: 118px; padding: 6px; overflow: hidden; }
     .marriage-photo-cell img { width: 95px; height: 112px; object-fit: cover; border: 1px solid #333; }
     .marriage-photo-placeholder { width: 95px; height: 112px; border: 1px dashed #666; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #555; }
-    .marriage-emblem-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-left: 1px solid #ccc; border-right: 1px solid #ccc; padding: 4px; }
-    .marriage-emblem-cell .emblem-mark { font-size: 38px; line-height: 1; }
-    .marriage-emblem-cell .motto { font-size: 10px; font-weight: 700; margin-top: 2px; }
+    .marriage-emblem-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-left: 1px solid #ccc; border-right: 1px solid #ccc; padding: 6px 4px; }
+    .marriage-emblem-cell .motto { font-size: 10.5px; font-weight: 700; margin-top: 2px; }
 
     .top-photos { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .photo-box { width: 92px; height: 112px; border: 1px solid #222; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; color: #555; overflow: hidden; background: #fafafa; }
@@ -101,7 +116,7 @@
 
   <nav class="navbar no-print">
     <a href="dashboard.html" class="brand">
-      <div class="brand-emblem">🏛️</div>
+      <div class="brand-emblem" id="navBrandEmblem">🏛️</div>
       <div class="brand-text">
         <h1>ASSK दाखला व QR जनरेटर</h1>
         <p>ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</p>
@@ -165,6 +180,12 @@
 
       <div id="dynamicFields"></div>
 
+      <div class="small-fg" style="background:#f0f9ff; border:1px solid #bae6fd; padding:9px; border-radius:8px; margin-top:10px;">
+        <label>🏛️ शासकीय चिन्ह / ग्रामपंचायत लोगो (PNG)</label>
+        <input id="logoFileInp" type="file" accept="image/*" onchange="loadLogo(this)">
+        <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="resetLogo()">डिफॉल्ट (emblem.png) वापरा</button>
+      </div>
+
       <div id="photoUploadZone" style="background:#f8fafc; border:1px solid var(--border); padding:10px; border-radius:8px; margin-top:10px;">
         <div class="small-fg" id="p1Wrap">
           <label id="p1Lbl">पती / अर्जदार फोटो (डावीकडे)</label>
@@ -176,7 +197,6 @@
         </div>
       </div>
 
-      <!-- Fixed: Button moved outside <select> -->
       <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveDirectToSheet()">💾 Sheet मध्ये नोंदवा व QR तयार करा</button>
       <button class="btn btn-green btn-block" style="margin-top:8px;" onclick="window.print()">🖨️ थेट A4 प्रिंट / PDF सेव्ह करा</button>
       <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">
@@ -204,6 +224,53 @@
     const photos = { p1: '', p2: '' };
     const vals = {};
     const todayIN = new Date().toLocaleDateString('en-IN');
+
+    // --- Logo / Emblem Handling ---
+    let customLogo = '';
+    try { customLogo = localStorage.getItem('assk_custom_logo') || ''; } catch (_) {}
+
+    function updateNavLogo() {
+      const box = document.getElementById('navBrandEmblem');
+      if (!box) return;
+      const src = customLogo || 'emblem.png';
+      box.classList.add('has-logo');
+      box.innerHTML = `<img src="${src}" alt="Logo" style="width:100%; height:100%; object-fit:contain;"
+        onerror="this.onerror=null; const p=this.parentElement; p.classList.remove('has-logo'); p.innerHTML='🏛️';">`;
+    }
+
+    function loadLogo(inp) {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = e => {
+        customLogo = e.target.result;
+        try {
+          localStorage.setItem('assk_custom_logo', customLogo);
+          if (typeof showToast === 'function') showToast('✅ लोगो सेव्ह झाला!', 'success');
+        } catch (_) {
+          if (typeof showToast === 'function') showToast('⚠️ लोगो फक्त या सेशनसाठी लावला आहे (फाईल मोठी आहे).', 'error');
+        }
+        updateNavLogo();
+        renderCert();
+      };
+      rd.readAsDataURL(f);
+    }
+
+    function resetLogo() {
+      customLogo = '';
+      try { localStorage.removeItem('assk_custom_logo'); } catch (_) {}
+      const inp = document.getElementById('logoFileInp');
+      if (inp) inp.value = '';
+      updateNavLogo();
+      renderCert();
+      if (typeof showToast === 'function') showToast('डिफॉल्ट (emblem.png) लोगो निवडला.', 'info');
+    }
+
+    function emblemImgHtml(h = 68) {
+      const src = customLogo || 'emblem.png';
+      return `<img src="${src}" alt="लोगो" class="cert-emblem-img" style="height:${h}px;"
+        onerror="this.onerror=null; this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-block';"><span class="emblem-fallback" style="display:none; font-size:${Math.round(h * 0.5)}px; line-height:1;">🏛️</span>`;
+    }
 
     const FIELDS = {
       marriage: [
@@ -406,7 +473,6 @@
         const r = res.record;
         const ex = r.extra || {};
 
-        // Restore any exact saved fields first
         Object.keys(ex).forEach(k => {
           if (typeof ex[k] === 'string' || typeof ex[k] === 'number') vals[k] = String(ex[k]);
         });
@@ -477,7 +543,6 @@
         const mappedId = svcMap[t] || 'other';
         const svc = (typeof getServiceById === 'function' && getServiceById(mappedId)) || { id: mappedId, fee: 50 };
 
-        // Store only active fields cleanly
         const extraData = {};
         (FIELDS[t] || []).forEach(([id]) => { extraData[id] = vals[id] || ''; });
 
@@ -532,14 +597,13 @@
       let html = '';
 
       if (t === 'marriage') {
-        // Matches PDF Page 1: नमुना "ई" / form no. E
         html = `
           <div class="marriage-top-grid">
             <div class="marriage-photo-cell">
               ${photos.p1 ? `<img src="${photos.p1}" alt="Husband Photo">` : '<div class="marriage-photo-placeholder">फोटो</div>'}
             </div>
             <div class="marriage-emblem-cell">
-              <div class="emblem-mark">🏛️</div>
+              ${emblemImgHtml(68)}
               <div class="motto">सत्यमेव जयते</div>
             </div>
             <div class="marriage-photo-cell">
@@ -600,7 +664,7 @@
         html = `
           <div class="meta-row" style="border-top:none;"><span>प्रमाणपत्र क्र.: ${v('certNo')}</span><span>नमुना ५ / Form 5</span></div>
           <div class="cert-hdr">
-            <div style="font-size:26px;">🏛️</div>
+            <div>${emblemImgHtml(50)}</div>
             <div class="gov">महाराष्ट्र शासन / Government of Maharashtra — आरोग्य विभाग</div>
             <div class="sub">स्थानिक क्षेत्र: ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</div>
             <div class="title-mr">जन्म प्रमाणपत्र / BIRTH CERTIFICATE</div>
@@ -623,7 +687,7 @@
         html = `
           <div class="meta-row" style="border-top:none;"><span>प्रमाणपत्र क्र.: ${v('certNo')}</span><span>नमुना ५ / Form 5</span></div>
           <div class="cert-hdr">
-            <div style="font-size:26px;">🏛️</div>
+            <div>${emblemImgHtml(50)}</div>
             <div class="gov">महाराष्ट्र शासन / Government of Maharashtra — आरोग्य विभाग</div>
             <div class="sub">स्थानिक क्षेत्र: ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली</div>
             <div class="title-mr">मृत्यू प्रमाणपत्र / DEATH CERTIFICATE</div>
@@ -643,7 +707,6 @@
           </div>
           ${disclaimerLine()}`;
       } else if (t === 'yenebaki') {
-        // Matches PDF Page 2: थकबाकी नसल्याचे प्रमाणपत्र / No dues certificate
         html = `
           <div class="gp-top-line">
             ग्रामपंचायत कार्यालय <span class="dotted-val">${v('gpMr', '')}</span> ता. <span class="dotted-val" style="min-width:85px;">${v('talMr', '')}</span> जि. <span class="dotted-val" style="min-width:85px;">${v('distMr', '')}</span><br>
@@ -684,7 +747,6 @@
           </div>
           ${disclaimerLine()}`;
       } else if (t === 'niradhar') {
-        // Matches PDF Page 4: निराधार असल्याचा दाखला / Certificate of Niradhar
         const pron = document.getElementById('niradharGender').value === 'he' ? 'he' : 'she';
         html = `
           <div class="gp-top-line">
@@ -727,7 +789,6 @@
           </div>
           ${disclaimerLine()}`;
       } else if (t === 'namuna8') {
-        // Matches PDF Page 3: नमुना नं. ८ (27 columns Landscape Register)
         html = `
           <div class="n8-header-row">
             <div class="n8-box">नमुना नं. ८</div>
@@ -738,7 +799,6 @@
             <div class="n8-box">पान क्र. ${v('pageNo', '____')}</div>
           </div>
 
-          <!-- Table 1: Columns 1 to 12 -->
           <table class="n8-tbl">
             <thead>
               <tr>
@@ -781,7 +841,6 @@
             </tbody>
           </table>
 
-          <!-- Table 2: Columns 13 to 27 -->
           <table class="n8-tbl">
             <thead>
               <tr>
@@ -892,6 +951,7 @@
     }
 
     buildFields();
+    updateNavLogo();
     renderCert();
     const qp = new URLSearchParams(window.location.search).get('appNo');
     if (qp) loadFromSheet(qp);
