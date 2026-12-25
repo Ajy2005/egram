@@ -804,7 +804,7 @@
     }
 
     function qrBlock(appNo) {
-      const verifyUrl = `https://ajy2005.github.io/egram/index.html?verify=${encodeURIComponent(appNo || 'DEMO')}`;
+      const verifyUrl = `https://ajy2005.github.io/egram/verify.html?appNo=${encodeURIComponent(appNo || 'DEMO')}`;
       const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(verifyUrl)}`;
       return `
         <div class="qr-verify-box">
