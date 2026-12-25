@@ -1,7 +1,6 @@
 /* ASSK Grampanchayat Karnal - Cloud app.js (Google Sheet + Drive + Apps Script) */
 
 const ASSK_CONFIG = {
-  // खाली तुमच्या Apps Script ची Web App URL (/exec ने संपणारी) पेस्ट करा:
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbx13_9e_coHWjmeEkTfLS7d2WARhoRjp8mj1qmQOKiriCvnWGAeBiaIacABBUdAuOmr/exec',
   sessionKey: 'gp_karnal_cloud_session',
   upiId: 'gpkarnal@upi',
@@ -13,12 +12,26 @@ const ASSK_CONFIG = {
 
 const ASSK_SERVICES = [
   {
-    id: 'marriage', name: 'विवाह नोंदणी दाखला (Marriage Certificate)', shortName: 'विवाह नोंदणी दाखला',
-    category: 'certificates', categoryLabel: 'विवाह / दाखला', tagClass: 'tag-hot', icon: '💍',
-    fee: 50, duration: '५ ते ७ दिवस', authority: 'विवाह निबंधक / ग्रामसेवक', highlight: true,
+    id: 'marriage',
+    name: 'विवाह नोंदणी दाखला (Marriage Certificate)',
+    shortName: 'विवाह नोंदणी दाखला',
+    category: 'certificates',
+    categoryLabel: 'विवाह / दाखला',
+    tagClass: 'tag-hot',
+    icon: '💍',
+    fee: 50,
+    duration: '५ ते ७ दिवस',
+    authority: 'विवाह निबंधक / ग्रामसेवक',
+    highlight: true,
     desc: 'महाराष्ट्र विवाह नोंदणी कायद्यानुसार अधिकृत विवाह नोंदणी प्रमाणपत्र.',
     warning: 'कागदपत्र तपासणीसाठी दिलेल्या तारखेला वधू-वर आणि ३ साक्षीदार यांची ओळखपत्रे सोबत आणावीत.',
-    docs: ['लग्नपत्रिका (मूळ किंवा झेरॉक्स)', 'वधू व वर दोघांचे आधार कार्ड व वयाचा पुरावा', 'लग्नाचे २ फोटो व पासपोर्ट साईज फोटो', '३ साक्षीदारांचे आधार कार्ड / मतदान कार्ड', 'चालू वर्षाची घरपट्टी पावती'],
+    docs: [
+      'लग्नपत्रिका (मूळ किंवा झेरॉक्स)',
+      'वधू व वर दोघांचे आधार कार्ड व वयाचा पुरावा',
+      'लग्नाचे २ फोटो व पासपोर्ट साईज फोटो',
+      '३ साक्षीदारांचे आधार कार्ड / मतदान कार्ड',
+      'चालू वर्षाची घरपट्टी पावती'
+    ],
     extraFields: [
       { id: 'groomName', label: 'वराचे पूर्ण नाव', type: 'text', required: true },
       { id: 'brideName', label: 'वधूचे पूर्ण नाव', type: 'text', required: true },
@@ -28,9 +41,17 @@ const ASSK_SERVICES = [
     ]
   },
   {
-    id: 'birth', name: 'जन्म नोंद दाखला (Birth Certificate)', shortName: 'जन्म नोंद दाखला',
-    category: 'certificates', categoryLabel: 'दाखला', tagClass: 'tag-blue', icon: '👶',
-    fee: 50, duration: '३ ते ५ दिवस', authority: 'ग्रामपंचायत निबंधक',
+    id: 'birth',
+    name: 'जन्म नोंद दाखला (Birth Certificate)',
+    shortName: 'जन्म नोंद दाखला',
+    category: 'certificates',
+    categoryLabel: 'दाखला',
+    tagClass: 'tag-blue',
+    icon: '👶',
+    fee: 50,
+    duration: '३ ते ५ दिवस',
+    authority: 'ग्रामपंचायत निबंधक',
+    highlight: false,
     desc: 'ग्रामपंचायत कर्नाळ कार्यक्षेत्रातील जन्माची अधिकृत नोंद.',
     warning: 'CRS QR कोड दाखल्यासाठी १ ते दीड महिना लागू शकतो.',
     docs: ['दवाखाना जन्म अहवाल', 'आई-वडिलांचे आधार कार्ड', 'विहित अर्ज / जुना दाखला झेरॉक्स'],
@@ -41,9 +62,17 @@ const ASSK_SERVICES = [
     ]
   },
   {
-    id: 'death', name: 'मृत्यू नोंद दाखला (Death Certificate)', shortName: 'मृत्यू नोंद दाखला',
-    category: 'certificates', categoryLabel: 'दाखला', tagClass: 'tag-blue', icon: '📜',
-    fee: 50, duration: '३ ते ५ दिवस', authority: 'ग्रामपंचायत निबंधक',
+    id: 'death',
+    name: 'मृत्यू नोंद दाखला (Death Certificate)',
+    shortName: 'मृत्यू नोंद दाखला',
+    category: 'certificates',
+    categoryLabel: 'दाखला',
+    tagClass: 'tag-blue',
+    icon: '📜',
+    fee: 50,
+    duration: '३ ते ५ दिवस',
+    authority: 'ग्रामपंचायत निबंधक',
+    highlight: false,
     desc: 'ग्रामपंचायत कर्नाळ क्षेत्रातील मृत्यूची अधिकृत शासकीय नोंद.',
     warning: 'CRS QR कोड दाखल्यासाठी १ ते दीड महिना लागू शकतो.',
     docs: ['डॉक्टर मृत्यू प्रमाणपत्र', 'मयताचे आधार कार्ड', 'स्मशानभूमी पावती'],
@@ -54,10 +83,19 @@ const ASSK_SERVICES = [
     ]
   },
   {
-    id: 'residence', name: 'रहिवासी दाखला (Residence Certificate)', shortName: 'रहिवासी दाखला',
-    category: 'certificates', categoryLabel: 'दाखला', tagClass: 'tag-green', icon: '🏠',
-    fee: 40, duration: '१ ते ३ दिवस', authority: 'सरपंच / ग्रामसेवक',
-    desc: 'अर्जदार कर्नाळ गावातील स्थानिक रहिवासी असल्याचा पुरावा.', warning: '',
+    id: 'residence',
+    name: 'रहिवासी दाखला (Residence Certificate)',
+    shortName: 'रहिवासी दाखला',
+    category: 'certificates',
+    categoryLabel: 'दाखला',
+    tagClass: 'tag-green',
+    icon: '🏠',
+    fee: 40,
+    duration: '१ ते ३ दिवस',
+    authority: 'सरपंच / ग्रामसेवक',
+    highlight: false,
+    desc: 'अर्जदार कर्नाळ गावातील स्थानिक रहिवासी असल्याचा पुरावा.',
+    warning: '',
     docs: ['शिधापत्रिका (Ration Card)', 'आधार / मतदान कार्ड', 'वीज बिल व घरपट्टी पावती'],
     extraFields: [
       { id: 'wardNo', label: 'वॉर्ड क्र. / गल्ली', type: 'text', required: true },
@@ -66,83 +104,143 @@ const ASSK_SERVICES = [
     ]
   },
   {
-    id: 'namuna8', name: 'नमुना नं. ८ चा उतारा (Namuna 8)', shortName: 'नमुना नं. ८ चा उतारा',
-    category: 'tax', categoryLabel: 'कर / उतारा', tagClass: 'tag-purple', icon: '📋',
-    fee: 50, duration: '१ दिवस', authority: 'ग्रामसेवक',
-    desc: 'मालमत्तेची नोंद व कर आकारणी उतारा.', warning: 'चालू कर थकबाकी नसावी.',
+    id: 'namuna8',
+    name: 'नमुना नं. ८ चा उतारा (Namuna 8)',
+    shortName: 'नमुना नं. ८ चा उतारा',
+    category: 'tax',
+    categoryLabel: 'कर / उतारा',
+    tagClass: 'tag-purple',
+    icon: '📋',
+    fee: 50,
+    duration: '१ दिवस',
+    authority: 'ग्रामसेवक',
+    highlight: false,
+    desc: 'मालमत्तेची नोंद व कर आकारणी उतारा.',
+    warning: 'चालू कर थकबाकी नसावी.',
     docs: ['चालू कर पावती', 'आधार कार्ड'],
-    extraFields: [{ id: 'propertyNo', label: 'मिळकत क्र.', type: 'text', required: true }, { id: 'wardNo', label: 'वॉर्ड क्र.', type: 'text', required: false }]
+    extraFields: [
+      { id: 'propertyNo', label: 'मिळकत क्र.', type: 'text', required: true },
+      { id: 'wardNo', label: 'वॉर्ड क्र.', type: 'text', required: false }
+    ]
   },
   {
-    id: 'yenebaki', name: 'येणेबाकी नसल्याचा दाखला (No Dues)', shortName: 'येणेबाकी नसल्याचा दाखला',
-    category: 'tax', categoryLabel: 'कर / उतारा', tagClass: 'tag-purple', icon: '✅',
-    fee: 30, duration: '१ दिवस', authority: 'ग्रामसेवक / लिपिक',
-    desc: 'घरपट्टी व पाणीपट्टी पूर्ण भरल्याचा दाखला.', warning: 'थकबाकी असल्यास दाखला मिळणार नाही.',
+    id: 'yenebaki',
+    name: 'येणेबाकी नसल्याचा दाखला (No Dues)',
+    shortName: 'येणेबाकी नसल्याचा दाखला',
+    category: 'tax',
+    categoryLabel: 'कर / उतारा',
+    tagClass: 'tag-purple',
+    icon: '✅',
+    fee: 30,
+    duration: '१ दिवस',
+    authority: 'ग्रामसेवक / लिपिक',
+    highlight: false,
+    desc: 'घरपट्टी व पाणीपट्टी पूर्ण भरल्याचा दाखला.',
+    warning: 'थकबाकी असल्यास दाखला मिळणार नाही.',
     docs: ['घरपट्टी व पाणीपट्टी पावती', 'आधार कार्ड'],
-    extraFields: [{ id: 'propertyNo', label: 'मिळकत क्र.', type: 'text', required: true }, { id: 'receiptNo', label: 'पावती क्र.', type: 'text', required: false }]
+    extraFields: [
+      { id: 'propertyNo', label: 'मिळकत क्र.', type: 'text', required: true },
+      { id: 'receiptNo', label: 'पावती क्र.', type: 'text', required: false }
+    ]
   },
   {
-    id: 'noc', name: 'परवाने व ना-हरकत प्रमाणपत्र (NOC)', shortName: 'ना-हरकत दाखला (NOC)',
-    category: 'permits', categoryLabel: 'परवाना / NOC', tagClass: 'tag-blue', icon: '🏗️',
-    fee: 100, duration: '३ ते ७ दिवस', authority: 'मासिक सभा / सरपंच',
-    desc: 'बांधकाम, व्यवसाय, नळ किंवा वीज मीटरसाठी NOC.', warning: '',
+    id: 'noc',
+    name: 'परवाने व ना-हरकत प्रमाणपत्र (NOC)',
+    shortName: 'ना-हरकत दाखला (NOC)',
+    category: 'permits',
+    categoryLabel: 'परवाना / NOC',
+    tagClass: 'tag-blue',
+    icon: '🏗️',
+    fee: 100,
+    duration: '३ ते ७ दिवस',
+    authority: 'मासिक सभा / सरपंच',
+    highlight: false,
+    desc: 'बांधकाम, व्यवसाय, नळ किंवा वीज मीटरसाठी NOC.',
+    warning: '',
     docs: ['आधार कार्ड व नमुना ८ उतारा', 'चालू कर पावती'],
-    extraFields: [{ id: 'nocType', label: 'NOC प्रकार', type: 'text', required: true }, { id: 'propertyNo', label: 'मिळकत / गट क्र.', type: 'text', required: true }]
+    extraFields: [
+      { id: 'nocType', label: 'NOC प्रकार', type: 'text', required: true },
+      { id: 'propertyNo', label: 'मिळकत / गट क्र.', type: 'text', required: true }
+    ]
   },
   {
-    id: 'other', name: 'इतर ग्रामपंचायत दाखले / अर्ज', shortName: 'इतर दाखला',
-    category: 'permits', categoryLabel: 'इतर सेवा', tagClass: 'tag-green', icon: '📁',
-    fee: 50, duration: '२ ते ५ दिवस', authority: 'ग्रामपंचायत कार्यालय',
-    desc: 'शौचालय, हयातीचा दाखला व इतर प्रमाणपत्रे.', warning: '',
+    id: 'other',
+    name: 'इतर ग्रामपंचायत दाखले / अर्ज',
+    shortName: 'इतर दाखला',
+    category: 'permits',
+    categoryLabel: 'इतर सेवा',
+    tagClass: 'tag-green',
+    icon: '📁',
+    fee: 50,
+    duration: '२ ते ५ दिवस',
+    authority: 'ग्रामपंचायत कार्यालय',
+    highlight: false,
+    desc: 'शौचालय, हयातीचा दाखला व इतर प्रमाणपत्रे.',
+    warning: '',
     docs: ['आधार कार्ड', 'संबंधित पुरावा'],
-    extraFields: [{ id: 'otherTitle', label: 'कोणता दाखला हवा?', type: 'text', required: true }, { id: 'purpose', label: 'तपशील', type: 'text', required: false }]
+    extraFields: [
+      { id: 'otherTitle', label: 'कोणता दाखला हवा?', type: 'text', required: true },
+      { id: 'purpose', label: 'तपशील', type: 'text', required: false }
+    ]
   }
 ];
 
 function escHtml(s) {
-  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
-function getServiceById(id) { return ASSK_SERVICES.find(s => s.id === id) || ASSK_SERVICES[0]; }
+
+function getSettings() {
+  return ASSK_CONFIG;
+}
+
+function getApplications() {
+  return [];
+}
+
+function getServiceById(id) {
+  return ASSK_SERVICES.find(s => s.id === id) || ASSK_SERVICES[0];
+}
+
 function fmtDateIN(iso) {
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '-';
   const [y, m, d] = iso.split('-');
   return `${d}/${m}/${y}`;
 }
 
-/* --- Cloud API Helper --- */
-function ensureApiUrl_() {
-  if (!ASSK_CONFIG.SCRIPT_URL || ASSK_CONFIG.SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
-    throw new Error('कृपया app.js मध्ये तुमची Google Apps Script URL टाका.');
-  }
-}
-
 async function apiPost(payload) {
-  ensureApiUrl_();
   const res = await fetch(ASSK_CONFIG.SCRIPT_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // CORS preflight टाळण्यासाठी
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload)
   });
   return await res.json();
 }
 
 async function verifyAppById(appNo) {
-  ensureApiUrl_();
   const url = `${ASSK_CONFIG.SCRIPT_URL}?action=verify&appNo=${encodeURIComponent(appNo.trim())}`;
   const res = await fetch(url);
   return await res.json();
 }
 
-/* --- Session Helpers --- */
 function getSession() {
-  try { return JSON.parse(sessionStorage.getItem(ASSK_CONFIG.sessionKey) || localStorage.getItem(ASSK_CONFIG.sessionKey)); }
-  catch { return null; }
+  try {
+    return JSON.parse(sessionStorage.getItem(ASSK_CONFIG.sessionKey) || localStorage.getItem(ASSK_CONFIG.sessionKey));
+  } catch {
+    return null;
+  }
 }
+
 function setSession(obj, remember) {
   const txt = JSON.stringify(obj);
   sessionStorage.setItem(ASSK_CONFIG.sessionKey, txt);
   if (remember) localStorage.setItem(ASSK_CONFIG.sessionKey, txt);
 }
+
 function clearSession() {
   sessionStorage.removeItem(ASSK_CONFIG.sessionKey);
   localStorage.removeItem(ASSK_CONFIG.sessionKey);
@@ -150,23 +248,29 @@ function clearSession() {
 
 function showToast(msg, type = 'info') {
   let el = document.getElementById('assk-toast');
-  if (!el) { el = document.createElement('div'); el.id = 'assk-toast'; el.className = 'toast'; document.body.appendChild(el); }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'assk-toast';
+    el.className = 'toast';
+    document.body.appendChild(el);
+  }
   el.textContent = msg;
   el.className = `toast show ${type}`;
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
 }
+
 function toggleMobileMenu() {
   const nav = document.getElementById('navLinks');
   if (nav) nav.classList.toggle('open');
 }
+
 function statusBadgeHtml(status) {
   if (status === 'Approved') return '<span class="badge badge-approved">✅ मंजूर (तपासणीसाठी बोलाविले)</span>';
   if (status === 'Rejected') return '<span class="badge badge-rejected">❌ नाकारले</span>';
   return '<span class="badge badge-pending">⏳ पेमेंट तपासणी प्रलंबित</span>';
 }
 
-/* --- पडताळणी प्रत / प्रमाणपत्र मसुदा (सही नाही! फक्त Verification शेरा) --- */
 function buildVerificationSlipHTML(r) {
   const svc = getServiceById(r.serviceId);
   const extraRows = r.extra && Object.keys(r.extra).length
