@@ -123,9 +123,8 @@
         if (curFilter === 'marriage') mf = r.serviceId === 'marriage';
         else if (curFilter === 'crs') mf = r.serviceId === 'birth' || r.serviceId === 'death';
         else if (curFilter === 'namuna8') mf = r.serviceId === 'namuna8';
+        else if (curFilter === 'Issued') mf = r.status === 'Issued' || r.status === 'दाखला वाटप केले आहे';
         else if (curFilter !== 'all') mf = r.status === curFilter;
-        const mq = !q || (r.appNo + r.name + r.utr + r.mobile + r.service).toLowerCase().includes(q);
-        return mf && mq;
       });
 
       const tb = document.getElementById('tbody');
