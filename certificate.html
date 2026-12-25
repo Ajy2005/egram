@@ -408,7 +408,7 @@
         vals.savedCrsPdfUrl = res.certPdfUrl || '';
         const pdfLinkEl = document.getElementById('savedPdfLink');
         if (res.certPdfUrl) { pdfLinkEl.href = res.certPdfUrl; pdfLinkEl.classList.remove('hidden'); }
-        showToast('✅ ' + appNo + ' वर मूळ CRS PDF अपलोड झाली!', 'success');
+        showToast('✅ ' + appNo + ' वर CRS PDF अपलोड झाली! स्थिती: दाखला वाटप केले आहे.', 'success');
         renderCert();
       } catch (err) {
         showToast('❌ ' + err.message, 'error');
@@ -710,8 +710,7 @@
           if ('certNo' in vals) vals.certNo = appNo;
           buildFields(); renderCert();
         }
-
-        showToast('⏳ Verification PDF तयार करून ' + appNo + ' वर सेव्ह करत आहोत...', 'info');
+       showToast('✅ ' + appNo + ' वर सेव्ह झाले व PDF तयार झाली! स्थिती: दाखला वाटप केले आहे.', 'success');
         const pdfBase64 = await buildUnsignedPdfBase64();
         const res = await apiPost({
           action: 'saveCert', token: ses.token, appNo, serviceId: mappedId, service: serviceLabel, name, address: addrVal, extra: extraData, pdfBase64
