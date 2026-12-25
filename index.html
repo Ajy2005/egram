@@ -1,402 +1,330 @@
+html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASSK ग्रामपंचायत कर्नाळ - सेवा पोर्टल</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap');
-:root{--bg:#f1f5f9;--navy:#0f172a;--blue:#1e3a8a;--saf:#ea580c;--grn:#16a34a;--red:#dc2626;--txt:#1e293b;--mut:#64748b;--bd:#e2e8f0}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Mukta',sans-serif}
-body{background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column}
-a{text-decoration:none;color:inherit}
-.strip{height:5px;background:linear-gradient(90deg,#ff9933 33%,#fff 33% 66%,#138808 66%);position:sticky;top:0;z-index:99}
-.nav{background:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 10px #0001;position:sticky;top:5px;z-index:98;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
-.logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;display:grid;place-items:center;font-size:22px}
-.brand h1{font-size:18px;color:var(--blue);line-height:1.1}.brand small{color:var(--saf);font-weight:700}
-.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.links a,.links button{padding:7px 12px;border-radius:8px;border:none;background:none;font-size:15px;font-weight:700;cursor:pointer;color:var(--txt)}
-.links a:hover,.links button:hover{background:#eff6ff;color:var(--blue)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:8px;border:none;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
-.btn:hover{opacity:.92;transform:translateY(-1px)}
-.b-saf{background:var(--saf);color:#fff!important}.b-blu{background:var(--blue);color:#fff!important}
-.b-grn{background:var(--grn);color:#fff!important}.b-red{background:var(--red);color:#fff!important}
-.b-out{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.b-sm{padding:5px 10px;font-size:13px}
-.hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:46px 18px;text-align:center}
-.hero h2{font-size:clamp(24px,4vw,38px);margin-bottom:8px}.hero h2 span{color:#fb923c}
-.hero p{max-width:680px;margin:0 auto 20px;color:#e2e8f0;font-size:16px}
-.sbar{max-width:540px;margin:0 auto 18px;display:flex;background:#fff;border-radius:10px;padding:5px;gap:6px}
-.sbar input{flex:1;border:none;outline:none;padding:9px 12px;font-size:15px}
-.ticker{background:#fff7ed;border-bottom:1px solid #fed7aa;display:flex;align-items:center;overflow:hidden;font-size:14px}
-.ticker b{background:var(--saf);color:#fff;padding:7px 14px;flex-shrink:0}
-.tmove{white-space:nowrap;padding-left:100%;animation:tk 25s linear infinite;color:#9a3412;font-weight:600}
-@keyframes tk{to{transform:translateX(-100%)}}
-.wrap{max-width:1200px;width:100%;margin:0 auto;padding:24px 16px;flex:1}
-.banner{background:linear-gradient(120deg,#fff1f2,#fff7ed);border:1.5px solid #fdba74;border-radius:12px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tab{padding:7px 14px;border-radius:99px;border:1.5px solid var(--bd);background:#fff;font-weight:700;cursor:pointer;font-size:14px}
-.tab.act,.tab:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px;box-shadow:0 3px 12px #0f172a0d;display:flex;flex-direction:column;gap:9px}
-.card.hl{border-color:#fb923c;background:linear-gradient(#fffaf5,#fff)}
-.card h3{font-size:18px;color:var(--navy)}.meta{font-size:13px;background:#f8fafc;padding:7px 10px;border-radius:8px;color:var(--mut);display:flex;justify-content:space-between}
-.warn{background:#fef2f2;border-left:4px solid var(--red);padding:7px 10px;border-radius:6px;font-size:13px;color:#991b1b}
-.pill{padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#dbeafe;color:#1e40af}
-.p-hot{background:#fee2e2;color:#b91c1c}.p-ok{background:#dcfce7;color:#166534}.p-pend{background:#fef3c7;color:#92400e}
-.tracker{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:14px;padding:24px;margin-top:30px}
-.tbox{background:#fff;color:var(--txt);border-radius:10px;padding:14px;margin-top:14px;display:none}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.fg{margin-bottom:12px}.fg label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
-.fc{width:100%;padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;background:#f8fafc;outline:none}
-.fc:focus{border-color:var(--blue);background:#fff}
-.sbox{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:14px;margin:12px 0}
-.pbox{background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:10px;padding:14px;margin:12px 0}
-.twrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}
-th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px;vertical-align:middle}
-th{background:#f8fafc;color:var(--navy)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:#fff;border:1px solid var(--bd);border-left:4px solid var(--blue);border-radius:10px;padding:14px}
-.stat b{font-size:24px;color:var(--navy);display:block}.stat small{color:var(--mut);font-weight:700}
-.modal{position:fixed;inset:0;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:16px;z-index:200}
-.modal.open{display:flex}.mbox{background:#fff;max-width:620px;width:100%;max-height:90vh;overflow:auto;border-radius:14px;padding:22px}
-.lh{background:#fff;border:2px solid var(--navy);padding:28px;border-radius:8px;max-width:780px;margin:14px auto;color:#000}
-.lh-h{text-align:center;border-bottom:3px double var(--navy);padding-bottom:10px;margin-bottom:16px}
-.lh-b{font-size:16px;line-height:2;text-align:justify;min-height:140px}
-.lh-s{display:flex;justify-content:space-between;margin-top:52px;font-weight:700;text-align:center}
-.cap{background:#1e293b;color:#fde047;font-family:monospace;font-size:21px;font-weight:800;letter-spacing:5px;padding:8px 14px;border-radius:8px;user-select:none}
-.hide{display:none!important}
-.toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:9px;font-weight:700;z-index:300;display:none}
-footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:18px;font-size:13.5px;margin-top:auto}
-@media print{.strip,.nav,.noprint,footer,.toast{display:none!important}body{background:#fff}.lh{border:none;padding:10px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ग्रामपंचायत कर्नाळ - आपले सरकार सेवा केंद्र (ASSK)</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="strip"></div>
-<nav class="nav">
-  <div class="brand" onclick="go('home')">
-    <div class="logo">🏛️</div>
-    <div><h1>ASSK कर्नाळ</h1><small>ग्रामपंचायत कर्नाळ • ता. मिरज, जि. सांगली</small></div>
-  </div>
-  <div class="links">
-    <button onclick="go('home')">मुख्यपृष्ठ</button>
-    <button onclick="go('apply','marriage')">💍 विवाह अर्ज</button>
-    <button onclick="go('apply')">📝 ऑनलाईन अर्ज</button>
-    <button onclick="go('dash')" id="navOp" class="btn b-saf b-sm">🔐 ऑपरेटर लॉगिन</button>
-  </div>
-</nav>
+  <div class="gov-strip"></div>
 
-<!-- HOME VIEW -->
-<section id="v-home">
-  <header class="hero">
-    <h2>विवाह, जन्म, मृत्यू व सर्व दाखले आता <span>एकाच क्लिकवर</span></h2>
-    <p>आपले सरकार सेवा केंद्र (ASSK), ग्रामपंचायत कर्नाळ — पारदर्शक, जलद आणि डिजिटल नागरिक सेवा.</p>
-    <div class="sbar">
-      <input id="hSearch" placeholder="दाखला शोधा (उदा. विवाह, जन्म, नमुना ८)" oninput="renderServices()">
-      <button class="btn b-saf" onclick="document.getElementById('svcSec').scrollIntoView({behavior:'smooth'})">शोधा</button>
+  <!-- Top Info Strip -->
+  <div class="top-info">
+    <span>📍 ग्रामपंचायत कर्नाळ, ता. मिरज, जि. सांगली - ४१६३०४</span>
+    <span>🕒 वेळ: सोम - शुक्र स. १० ते सायं. ५ | हेल्पडेस्क: <strong>1800-120-8040</strong></span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-emblem">🏛️</div>
+      <div class="brand-text">
+        <h1>ASSK कर्नाळ</h1>
+        <p>आपले सरकार सेवा केंद्र</p>
+      </div>
+    </a>
+    <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active">मुख्यपृष्ठ</a>
+      <a href="#services">सर्व सेवा व दाखले</a>
+      <a href="#tracker">अर्ज स्थिती</a>
+      <a href="#portals">शासकीय पोर्टल्स</a>
+      <a href="apply.html" class="btn btn-green btn-sm">📝 ऑनलाईन अर्ज करा</a>
+      <a href="login.html" class="btn btn-saffron btn-sm">🔐 ऑपरेटर लॉगिन</a>
     </div>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <button class="btn b-saf" onclick="go('apply','marriage')">💍 विवाह नोंदणी अर्ज</button>
-      <button class="btn b-grn" onclick="go('apply')">📄 इतर दाखला अर्ज</button>
-      <button class="btn b-out" onclick="document.getElementById('trkSec').scrollIntoView({behavior:'smooth'})">🔎 अर्ज स्थिती पहा</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">✨ डिजिटल ग्रामपंचायत कर्नाळ • पारदर्शक व जलद सेवा</div>
+      <h2>विवाह, जन्म, मृत्यू व सर्व सरकारी दाखले आता <span>एकाच क्लिकवर</span></h2>
+      <p>आपले सरकार सेवा केंद्र (ASSK) मार्फत विवाह नोंदणी दाखला, CRS जन्म-मृत्यू प्रमाणपत्र, रहिवासी दाखला, नमुना नं. ८ चा उतारा व येणेबाकी दाखला मिळवण्याची सोपी व सुरक्षित डिजिटल प्रणाली.</p>
+
+      <div class="search-box-hero">
+        <input type="text" id="heroSearch" placeholder="तुम्हाला कोणता दाखला हवा आहे? (उदा. विवाह, जन्म, नमुना ८)" onkeyup="handleHeroSearch(event)">
+        <button class="btn btn-saffron" onclick="searchAndScroll()">🔍 शोधा</button>
+      </div>
+
+      <div class="hero-actions">
+        <a href="apply.html?service=marriage" class="btn btn-saffron">💍 विवाह दाखला अर्ज</a>
+        <a href="apply.html" class="btn btn-light">📄 इतर दाखल्यांसाठी अर्ज</a>
+        <a href="#tracker" class="btn btn-light">🔎 अर्जाची स्थिती पहा</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>८+</strong>
+          <span>ऑनलाईन सेवा</span>
+        </div>
+        <div class="hero-stat">
+          <strong>२४ तास</strong>
+          <span>अर्ज सुविधा</span>
+        </div>
+        <div class="hero-stat">
+          <strong>QR कोड</strong>
+          <span>CRS दाखले</span>
+        </div>
+        <div class="hero-stat">
+          <strong>१००%</strong>
+          <span>पारदर्शक प्रक्रिया</span>
+        </div>
+      </div>
     </div>
   </header>
-  <div class="ticker"><b>📢 सूचना</b><div class="tmove">🔹 विवाह नोंदणी दाखल्यासाठी लग्नपत्रिका, वधू-वर आधार कार्ड व ३ साक्षीदार ओळखपत्र आवश्यक. &nbsp;|&nbsp; 🔹 घरपट्टी व पाणीपट्टी थकबाकी वेळेवर भरावी. &nbsp;|&nbsp; 🔹 CRS QR जन्म/मृत्यू दाखल्यासाठी १ ते १.५ महिने कालावधी लागू शकतो.</div></div>
-  <main class="wrap">
-    <div class="banner">
-      <div><h3 style="color:#9a3412">💍 विवाह नोंदणी दाखला (Marriage Certificate) विशेष कक्ष</h3><p style="font-size:14px;color:#7c2d12">आवश्यक कागदपत्रे तपासा आणि थेट ऑनलाईन अर्ज करून त्वरित पावती क्रमांक मिळवा.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn b-out b-sm" onclick="showDocs('marriage')">📋 कागदपत्रे</button>
-        <button class="btn b-saf b-sm" onclick="go('apply','marriage')">आता अर्ज करा →</button>
+
+  <!-- Live Notice Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-label">📢 ताज्या सूचना</div>
+    <div class="ticker-track">
+      <div class="ticker-content">
+        🔹 विवाह नोंदणी दाखल्यासाठी वधू-वर आधार कार्ड, लग्नपत्रिका व ३ साक्षीदार ओळखपत्र अनिवार्य आहे. &nbsp;&nbsp;|&nbsp;&nbsp;
+        🔹 घरपट्टी व पाणीपट्टी थकबाकी वेळेवर भरून ग्रामपंचायत सेवांचा लाभ घ्यावा. &nbsp;&nbsp;|&nbsp;&nbsp;
+        🔹 CRS QR कोड जन्म/मृत्यू दाखल्यांसाठी १ ते दीड महिना कालावधी लागू शकतो. &nbsp;&nbsp;|&nbsp;&nbsp;
+        🔹 अर्जाची स्थिती खालील लाईव्ह ट्रॅकरमध्ये अर्ज क्रमांक किंवा UTR नंबर टाकून तपासा.
       </div>
     </div>
-    <div id="svcSec">
-      <h2 style="margin-bottom:10px;color:var(--navy)">ऑनलाईन दाखले व सेवा</h2>
-      <div class="tabs">
-        <button class="tab act" onclick="setCat('all',this)">सर्व सेवा</button>
-        <button class="tab" onclick="setCat('cert',this)">💍 विवाह व दाखले</button>
-        <button class="tab" onclick="setCat('tax',this)">💳 कर व उतारे</button>
-        <button class="tab" onclick="setCat('noc',this)">🏗️ परवाने / इतर</button>
-      </div>
-      <div class="grid" id="svcGrid"></div>
-    </div>
-    <div class="tracker" id="trkSec">
-      <h3>🔎 तुमच्या अर्जाची स्थिती तपासा</h3>
-      <p style="color:#cbd5e1;font-size:14px;margin-bottom:10px">अर्ज क्र. (उदा. <b>GP-2026-10421</b>), मोबाईल नंबर किंवा UTR टाका.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;max-width:600px">
-        <input id="trkIn" class="fc" style="flex:1;min-width:200px" placeholder="अर्ज क्र. / मोबाईल / UTR">
-        <button class="btn b-saf" onclick="trackApp()">स्थिती पहा</button>
-      </div>
-      <div id="trkOut" class="tbox"></div>
-    </div>
-    <h2 style="margin:28px 0 12px;color:var(--navy)">🌐 महत्त्वाची शासकीय पोर्टल्स</h2>
-    <div class="grid">
-      <a class="card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><h3>🏛️ आपले सरकार</h3><p>सर्व शासकीय दाखले व ऑनलाईन अर्ज.</p></a>
-      <a class="card" href="https://dc.crsorgi.gov.in/" target="_blank"><h3>👶 CRS जन्म-मृत्यू</h3><p>QR कोड जन्म व मृत्यू नोंदणी पोर्टल.</p></a>
-      <a class="card" href="https://egramswaraj.gov.in/" target="_blank"><h3>📊 ई-ग्रामस्वराज</h3><p>ग्रामपंचायत विकास कामे व हिशोब.</p></a>
-      <a class="card" href="https://bhulekh.mahabhumi.gov.in/" target="_blank"><h3>🌾 महाभूलेख ७/१२</h3><p>डिजिटल सातबारा व ८अ उतारा.</p></a>
-    </div>
-  </main>
-</section>
-
-<!-- APPLY VIEW -->
-<section id="v-apply" class="hide">
-  <main class="wrap" style="max-width:860px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-      <h2>📝 ऑनलाईन दाखला / सेवा अर्ज</h2>
-      <button class="btn b-out b-sm" onclick="go('home')">← मुख्यपृष्ठ</button>
-    </div>
-    <div class="card">
-      <form id="appForm">
-        <div class="fg"><label>सेवा प्रकार निवडा *</label><select id="aSvc" class="fc" onchange="onSvcChange()"></select></div>
-        <div class="fgrid">
-          <div class="fg"><label>अर्जदाराचे पूर्ण नाव *</label><input id="aName" class="fc" required></div>
-          <div class="fg"><label>मोबाईल क्रमांक *</label><input id="aMob" class="fc" pattern="[0-9]{10}" placeholder="१० अंकी नंबर" required></div>
-        </div>
-        <div class="fg"><label>पत्ता / वॉर्ड क्र. *</label><input id="aAddr" class="fc" placeholder="वॉर्ड क्र. __, कर्नाळ" required></div>
-        <div id="aExtra" class="sbox"></div>
-        <div class="sbox" style="background:#f8fafc;border-color:var(--bd)">
-          <h4 style="margin-bottom:6px">📋 आवश्यक कागदपत्रे (खात्री करा)</h4>
-          <ul id="aDocs" style="list-style:none;font-size:14px;line-height:1.8"></ul>
-        </div>
-        <div class="pbox">
-          <h4>💳 सेवा शुल्क: <span id="aFee" style="color:var(--grn)">₹50</span> | UPI ID: <span style="color:var(--blue)">gpkarnal@upi</span></h4>
-          <p style="font-size:13px;color:#78350f;margin-bottom:8px">PhonePe / GPay ने शुल्क भरून १२ अंकी UTR क्र. खाली टाका.</p>
-          <div class="fgrid">
-            <div class="fg"><label>बँक UTR / ट्रॅन्झॅक्शन क्र. *</label><input id="aUtr" class="fc" required></div>
-            <div class="fg"><label>पावती स्क्रीनशॉट (ऐच्छिक)</label><input id="aImg" type="file" accept="image/*" class="fc" onchange="readImg(this)"></div>
-          </div>
-          <img id="aPrev" class="hide" style="max-height:120px;border-radius:8px;margin-top:6px">
-        </div>
-        <button class="btn b-grn" style="width:100%;padding:12px;font-size:17px">✅ अर्ज सादर करा</button>
-      </form>
-      <div id="aReceipt" class="hide" style="margin-top:16px;background:#f0fdf4;border:2px solid var(--grn);border-radius:10px;padding:16px"></div>
-    </div>
-  </main>
-</section>
-
-<!-- LOGIN VIEW -->
-<section id="v-login" class="hide">
-  <main class="wrap" style="max-width:460px;padding-top:40px">
-    <div class="card">
-      <h2 style="text-align:center;color:var(--blue)">🔐 ASSK ऑपरेटर लॉगिन</h2>
-      <p style="text-align:center;font-size:13.5px;color:var(--mut)">डेमो: <b>admin</b> / <b>1234</b> किंवा <b>AJAY2005</b> / <b>assk@2026</b></p>
-      <form id="logForm">
-        <div class="fg"><label>युझरनेम *</label><input id="lUser" class="fc" required></div>
-        <div class="fg"><label>पासवर्ड *</label><input id="lPass" type="password" class="fc" required></div>
-        <div class="fg">
-          <label>कॅप्चा *</label>
-          <div style="display:flex;gap:8px;margin-bottom:6px"><div id="capTxt" class="cap" style="flex:1;text-align:center"></div><button type="button" class="btn b-out b-sm" onclick="mkCap()">🔄</button></div>
-          <input id="lCap" class="fc" placeholder="वरील कॅप्चा टाका" required autocomplete="off">
-        </div>
-        <button class="btn b-saf" style="width:100%;padding:11px">लॉगिन करा</button>
-      </form>
-    </div>
-  </main>
-</section>
-
-<!-- DASHBOARD VIEW -->
-<section id="v-dash" class="hide">
-  <main class="wrap">
-    <div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-      <div><h2>📊 ऑपरेटर डॅशबोर्ड — ASSK कर्नाळ</h2><small id="opInfo" style="color:var(--mut)"></small></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn b-out b-sm" onclick="dTab('apps')">अर्ज यादी</button>
-        <button class="btn b-out b-sm" onclick="dTab('lh')">📜 दाखला मसुदा</button>
-        <button class="btn b-blu b-sm" onclick="exportCSV()">⬇️ CSV अहवाल</button>
-        <button class="btn b-red b-sm" onclick="logout()">🚪 लॉगआउट</button>
-      </div>
-    </div>
-
-    <div id="dt-apps">
-      <div class="stats" id="dStats"></div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div class="tabs" style="margin:0">
-            <button class="tab act" onclick="setDf('all',this)">सर्व</button>
-            <button class="tab" onclick="setDf('Pending',this)">प्रलंबित</button>
-            <button class="tab" onclick="setDf('Approved',this)">मंजूर</button>
-            <button class="tab" onclick="setDf('marriage',this)">💍 विवाह</button>
-          </div>
-          <input id="dSearch" class="fc" style="max-width:240px" placeholder="नाव / अर्ज क्र. / UTR शोधा" oninput="renderDash()">
-        </div>
-        <div class="twrap"><table><thead><tr><th>अर्ज क्र.</th><th>अर्जदार</th><th>दाखला</th><th>शुल्क/UTR</th><th>स्थिती</th><th>कृती</th></tr></thead><tbody id="dBody"></tbody></table></div>
-      </div>
-    </div>
-
-    <div id="dt-lh" class="hide">
-      <div class="card noprint">
-        <h3>📜 विवाह व इतर दाखले मसुदा (A4 Print)</h3>
-        <div class="fgrid">
-          <div class="fg"><label>दाखला प्रकार</label><select id="lhType" class="fc" onchange="mkLh()"><option value="marriage">💍 विवाह नोंदणी दाखला</option><option value="residence">🏠 रहिवासी दाखला</option><option value="yenebaki">✅ येणेबाकी दाखला</option><option value="other">📄 इतर दाखला</option></select></div>
-          <div class="fg"><label>अर्जामधून माहिती घ्या</label><select id="lhApp" class="fc" onchange="pickLhApp()"></select></div>
-        </div>
-        <div id="lhIn" class="fgrid"></div>
-        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn b-grn" onclick="window.print()">🖨️ प्रिंट करा</button><button class="btn b-out" onclick="dTab('apps')">← अर्ज यादी</button></div>
-      </div>
-      <div id="lhOut"></div>
-    </div>
-  </main>
-</section>
-
-<!-- MODAL -->
-<div class="modal" id="mdl" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="mbox">
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);padding-bottom:8px;margin-bottom:10px">
-      <h3 id="mTit" style="color:var(--blue)">माहिती</h3>
-      <button class="btn b-sm" onclick="document.getElementById('mdl').classList.remove('open')">✕</button>
-    </div>
-    <div id="mBody"></div>
   </div>
-</div>
 
-<div id="tst" class="toast"></div>
-<footer>© २०२६ ग्रामपंचायत कर्नाळ (ता. मिरज, जि. सांगली - ४१६३०४) | ASSK पोर्टल • तांत्रिक सहकार्य: Ajay Creation</footer>
+  <!-- Main Content -->
+  <main class="container">
 
-<script>
-const DB='gp_karnal_v3',SES='gp_ses_v3',OPS=[{u:'admin',p:'1234',n:'ॲडमिन ऑपरेटर'},{u:'AJAY2005',p:'assk@2026',n:'अजय (VLE ऑपरेटर)'}];
-const SVCS=[
-  {id:'marriage',c:'cert',hl:1,i:'💍',t:'विवाह नोंदणी दाखला (Marriage)',f:50,d:'५-७ दिवस',w:'लग्नपत्रिका, वधू-वर आधार व ३ साक्षीदार ओळखपत्र आवश्यक.',docs:['लग्नपत्रिका','वधू व वर आधार कार्ड व वयाचा पुरावा','लग्नाचे २ फोटो व पासपोर्ट फोटो','३ साक्षीदारांचे आधार/मतदान कार्ड','चालू घरपट्टी पावती'],ex:[['groomName','वराचे पूर्ण नाव',1],['brideName','वधूचे पूर्ण नाव',1],['marriageDate','विवाह दिनांक',1,'date'],['marriagePlace','विवाह स्थळ',1],['witnessNames','साक्षीदारांची नावे',0]]},
-  {id:'birth',c:'cert',i:'👶',t:'जन्म नोंद दाखला (Birth)',f:50,d:'३-५ दिवस',w:'CRS QR दाखल्यासाठी १ ते १.५ महिने लागतील.',docs:['दवाखाना जन्म अहवाल','आई-वडिलांचे आधार कार्ड','विहित अर्ज / जुना दाखला झेरॉक्स'],ex:[['childName','बाळाचे नाव',1],['birthDate','जन्म दिनांक',1,'date'],['parentsName','आई-वडिलांचे नाव',1]]},
-  {id:'death',c:'cert',i:'📜',t:'मृत्यू नोंद दाखला (Death)',f:50,d:'३-५ दिवस',w:'CRS QR दाखल्यासाठी १ ते १.५ महिने लागतील.',docs:['डॉक्टर मृत्यू प्रमाणपत्र','मयताचे आधार कार्ड','स्मशानभूमी पावती'],ex:[['deceasedName','मयताचे नाव',1],['deathDate','मृत्यू दिनांक',1,'date'],['deathPlace','मृत्यू स्थळ',1]]},
-  {id:'residence',c:'cert',i:'🏠',t:'रहिवासी दाखला (Residence)',f:40,d:'१-३ दिवस',w:'',docs:['शिधापत्रिका (Ration Card)','आधार / मतदान कार्ड','वीज बिल व घरपट्टी पावती'],ex:[['wardNo','वॉर्ड क्र. / गल्ली',1],['yearsResiding','वास्तव्य (वर्षे)',0],['purpose','कारण',1]]},
-  {id:'namuna8',c:'tax',i:'📋',t:'नमुना नं. ८ चा उतारा',f:50,d:'१ दिवस',w:'चालू वर्षाची कर थकबाकी नसावी.',docs:['चालू कर पावती','आधार कार्ड'],ex:[['propertyNo','मिळकत क्रमांक',1],['wardNo','वॉर्ड क्र.',0]]},
-  {id:'yenebaki',c:'tax',i:'✅',t:'येणेबाकी नसल्याचा दाखला',f:30,d:'१ दिवस',w:'थकबाकी असल्यास दाखला दिला जाणार नाही.',docs:['घरपट्टी व पाणीपट्टी पावती','आधार कार्ड'],ex:[['propertyNo','मिळकत क्रमांक',1],['receiptNo','पावती क्रमांक',0]]},
-  {id:'noc',c:'noc',i:'🏗️',t:'ना-हरकत प्रमाणपत्र (NOC)',f:100,d:'३-७ दिवस',w:'',docs:['आधार कार्ड व नमुना ८ उतारा','चालू कर पावती'],ex:[['nocType','NOC प्रकार (बांधकाम/व्यवसाय/नळ)',1],['propertyNo','मिळकत क्र.',1]]},
-  {id:'other',c:'noc',i:'📁',t:'इतर ग्रामपंचायत दाखले',f:50,d:'२-५ दिवस',w:'',docs:['आधार कार्ड','संबंधित पुरावा'],ex:[['otherTitle','कोणता दाखला हवा आहे?',1],['purpose','तपशील',0]]}
-];
-let cat='all',df='all',cap='',upImg='';
-const E=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const S=id=>SVCS.find(x=>x.id===id)||SVCS[0];
-const toast=(m,bg='#0f172a')=>{const t=document.getElementById('tst');t.textContent=m;t.style.background=bg;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2800)};
-const getDB=()=>{let d=JSON.parse(localStorage.getItem(DB)||'[]');if(!d.length){const dt=new Date().toLocaleDateString('en-IN');d=[{appNo:'GP-2026-10421',sid:'marriage',svc:'विवाह नोंदणी दाखला (Marriage)',name:'रोहित संतोष पाटील',mob:'9822012345',addr:'वॉर्ड क्र. २, कर्नाळ',utr:'412569874512',fee:50,st:'Pending',rem:'',date:dt,img:'',ex:{groomName:'रोहित संतोष पाटील',brideName:'स्नेहा राजेंद्र जाधव',marriageDate:'2026-11-22',marriagePlace:'कर्नाळ, ता. मिरज',witnessNames:'अजय कुलकर्णी, विजय शिंदे'}},{appNo:'GP-2026-89654',sid:'residence',svc:'रहिवासी दाखला (Residence)',name:'कविता संजय पाटील',mob:'9890123456',addr:'वॉर्ड क्र. ३, कर्नाळ',utr:'564738291045',fee:40,st:'Approved',rem:'मंजूर केले.',date:dt,img:'',ex:{wardNo:'वॉर्ड क्र. ३',yearsResiding:'१८ वर्षे',purpose:'शिक्षण'}}];localStorage.setItem(DB,JSON.stringify(d))}return d};
-const saveDB=d=>localStorage.setItem(DB,JSON.stringify(d));
-const getSes=()=>JSON.parse(sessionStorage.getItem(SES)||'null');
-const badge=st=>st==='Approved'?'<span class="pill p-ok">✅ मंजूर</span>':st==='Rejected'?'<span class="pill p-hot">❌ नाकारले</span>':'<span class="pill p-pend">⏳ प्रलंबित</span>';
+    <!-- Special Marriage Highlight Banner -->
+    <div class="featured-banner">
+      <div>
+        <h3>💍 विवाह नोंदणी दाखला (Marriage Certificate) विशेष कक्ष</h3>
+        <p>नवीन लग्न नोंदणीसाठी आवश्यक कागदपत्रांची यादी पहा व ऑनलाईन अर्ज सादर करून त्वरित पावती क्रमांक मिळवा.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="openDocsModal('marriage')">📋 कागदपत्रे पहा</button>
+        <a href="apply.html?service=marriage" class="btn btn-saffron">आता अर्ज करा →</a>
+      </div>
+    </div>
 
-function go(v,svc){
-  if(v==='dash'&&!getSes())v='login';
-  ['home','apply','login','dash'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hide',x!==v));
-  document.getElementById('navOp').textContent=getSes()?'📊 डॅशबोर्ड':'🔐 ऑपरेटर लॉगिन';
-  if(v==='home')renderServices();
-  if(v==='apply'){initApply(svc);document.getElementById('appForm').classList.remove('hide');document.getElementById('aReceipt').classList.add('hide')}
-  if(v==='login')mkCap();
-  if(v==='dash'){document.getElementById('opInfo').textContent='स्वागत, '+getSes().n;dTab('apps');renderDash()}
-  scrollTo(0,0);
-}
-function setCat(c,b){cat=c;b.parentElement.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));b.classList.add('act');renderServices()}
-function renderServices(){
-  const q=document.getElementById('hSearch').value.trim().toLowerCase();
-  const list=SVCS.filter(s=>(cat==='all'||s.c===cat)&&(!q||(s.t+s.docs.join(' ')).toLowerCase().includes(q)));
-  document.getElementById('svcGrid').innerHTML=list.length?list.map(s=>`<div class="card ${s.hl?'hl':''}">
-    <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:30px">${s.i}</span><span class="pill ${s.hl?'p-hot':''}">${s.hl?'खास सेवा':'ASSK'}</span></div>
-    <h3>${E(s.t)}</h3>
-    <div class="meta"><span>⏱️ ${E(s.d)}</span><span>💰 <b>₹${s.f}</b></span></div>
-    ${s.w?`<div class="warn">⚠️ ${E(s.w)}</div>`:''}
-    <div style="display:flex;gap:8px;margin-top:auto">
-      <button class="btn b-out b-sm" style="flex:1" onclick="showDocs('${s.id}')">📋 कागदपत्रे</button>
-      <button class="btn b-grn b-sm" style="flex:1" onclick="go('apply','${s.id}')">अर्ज करा →</button>
-    </div></div>`).join(''):'<p>कोणतीही सेवा सापडली नाही.</p>';
-}
-function showDocs(id){
-  const s=S(id);document.getElementById('mTit').textContent=`${s.i} ${s.t}`;
-  document.getElementById('mBody').innerHTML=`<p><b>शुल्क:</b> ₹${s.f} | <b>कालावधी:</b> ${E(s.d)}</p>${s.w?`<div class="warn" style="margin:8px 0">⚠️ ${E(s.w)}</div>`:''}<ul style="margin:10px 0 14px 18px;line-height:1.9">${s.docs.map(d=>`<li>${E(d)}</li>`).join('')}</ul><button class="btn b-saf" style="width:100%" onclick="document.getElementById('mdl').classList.remove('open');go('apply','${s.id}')">📝 ऑनलाईन अर्ज करा</button>`;
-  document.getElementById('mdl').classList.add('open');
-}
-function trackApp(){
-  const q=document.getElementById('trkIn').value.trim().toLowerCase(),out=document.getElementById('trkOut');
-  if(!q)return toast('कृपया अर्ज क्र., मोबाईल किंवा UTR टाका','#b91c1c');
-  const m=getDB().filter(r=>(r.appNo+r.mob+r.utr).toLowerCase().includes(q));
-  out.style.display='block';
-  out.innerHTML=m.length?m.map(r=>`<div style="padding:8px 0;border-bottom:1px solid #e2e8f0"><b>${E(r.appNo)}</b> — ${E(r.svc)} ${badge(r.st)}<br><small>अर्जदार: ${E(r.name)} | दिनांक: ${E(r.date)} | UTR: ${E(r.utr)}</small>${r.rem?`<br><small style="color:#1e3a8a"><b>शेरा:</b> ${E(r.rem)}</small>`:''}</div>`).join(''):`<b style="color:#b91c1c">❌ "${E(q)}" साठी कोणताही अर्ज सापडला नाही.</b>`;
-}
-function initApply(sel){
-  const el=document.getElementById('aSvc');
-  el.innerHTML=SVCS.map(s=>`<option value="${s.id}">${s.i} ${E(s.t)} — ₹${s.f}</option>`).join('');
-  if(sel&&SVCS.some(x=>x.id===sel))el.value=sel;
-  onSvcChange();
-}
-function onSvcChange(){
-  const s=S(document.getElementById('aSvc').value);
-  document.getElementById('aFee').textContent='₹'+s.f;
-  document.getElementById('aDocs').innerHTML=s.docs.map(d=>`<li><label><input type="checkbox"> ${E(d)}</label></li>`).join('');
-  document.getElementById('aExtra').innerHTML=`<h4 style="margin-bottom:8px;color:var(--blue)">${s.i} विशेष तपशील</h4><div class="fgrid">${s.ex.map(f=>`<div class="fg" style="margin:0"><label>${E(f[1])} ${f[2]?'*':''}</label><input type="${f[3]||'text'}" data-ex="${f[0]}" class="fc" ${f[2]?'required':''}></div>`).join('')}</div>`;
-}
-function readImg(inp){
-  const f=inp.files[0],p=document.getElementById('aPrev');if(!f){upImg='';return p.classList.add('hide')}
-  if(f.size>1024*1024){toast('१ MB पेक्षा लहान फोटो निवडा','#b91c1c');inp.value='';return}
-  const rd=new FileReader();rd.onload=e=>{upImg=e.target.result;p.src=upImg;p.classList.remove('hide')};rd.readAsDataURL(f);
-}
-document.getElementById('appForm').onsubmit=e=>{
-  e.preventDefault();const s=S(document.getElementById('aSvc').value),ex={};
-  document.querySelectorAll('[data-ex]').forEach(x=>ex[x.dataset.ex]=x.value.trim());
-  const rec={appNo:'GP-2026-'+Math.floor(10000+Math.random()*90000),sid:s.id,svc:s.t,name:document.getElementById('aName').value.trim(),mob:document.getElementById('aMob').value.trim(),addr:document.getElementById('aAddr').value.trim(),utr:document.getElementById('aUtr').value.trim(),fee:s.f,st:'Pending',rem:'',date:new Date().toLocaleDateString('en-IN'),img:upImg,ex};
-  const db=getDB();db.push(rec);saveDB(db);
-  e.target.reset();upImg='';document.getElementById('aPrev').classList.add('hide');
-  e.target.classList.add('hide');
-  const rc=document.getElementById('aReceipt');rc.classList.remove('hide');
-  rc.innerHTML=`<h3 style="color:#166534">🎉 अर्ज यशस्वीरित्या सादर झाला!</h3><p style="line-height:1.9"><b>अर्ज क्र.:</b> <span style="font-size:19px;color:var(--blue)">${rec.appNo}</span><br><b>अर्जदार:</b> ${E(rec.name)}<br><b>सेवा:</b> ${E(rec.svc)}<br><b>शुल्क व UTR:</b> ₹${rec.fee} | ${E(rec.utr)}<br><b>स्थिती:</b> ${badge(rec.st)}</p><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn b-blu b-sm" onclick="print()">🖨️ प्रिंट</button><button class="btn b-saf b-sm" onclick="go('home')">मुख्यपृष्ठ</button></div>`;
-  toast('✅ अर्ज नोंदवला: '+rec.appNo,'#15803d');
-};
-function mkCap(){const c='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';cap=Array.from({length:5},()=>c[Math.floor(Math.random()*c.length)]).join('');document.getElementById('capTxt').textContent=cap}
-document.getElementById('logForm').onsubmit=e=>{
-  e.preventDefault();
-  if(document.getElementById('lCap').value.trim().toUpperCase()!==cap){toast('❌ चुकीचा कॅप्चा!','#b91c1c');return mkCap()}
-  const u=document.getElementById('lUser').value.trim(),p=document.getElementById('lPass').value;
-  const ok=OPS.find(o=>o.u===u&&o.p===p);if(!ok){toast('❌ चुकीचे युझरनेम किंवा पासवर्ड!','#b91c1c');return mkCap()}
-  sessionStorage.setItem(SES,JSON.stringify(ok));e.target.reset();go('dash');toast('✅ लॉगिन यशस्वी!','#15803d');
-};
-function logout(){sessionStorage.removeItem(SES);go('home');toast('लॉगआउट झाले.')}
-function dTab(t){
-  document.getElementById('dt-apps').classList.toggle('hide',t!=='apps');
-  document.getElementById('dt-lh').classList.toggle('hide',t!=='lh');
-  if(t==='lh'){const apps=getDB();document.getElementById('lhApp').innerHTML='<option value="">-- स्वतः भरा --</option>'+apps.map(r=>`<option value="${r.appNo}">${r.appNo} — ${E(r.name)}</option>`).join('');mkLh()}
-}
-function setDf(f,b){df=f;b.parentElement.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));b.classList.add('act');renderDash()}
-function renderDash(){
-  const all=getDB(),q=document.getElementById('dSearch').value.trim().toLowerCase();
-  const amt=all.filter(r=>r.st==='Approved').reduce((a,b)=>a+Number(b.fee||0),0);
-  document.getElementById('dStats').innerHTML=`<div class="stat"><b>${all.length}</b><small>एकूण अर्ज</small></div><div class="stat" style="border-color:var(--saf)"><b>${all.filter(r=>r.st==='Pending').length}</b><small>प्रलंबित</small></div><div class="stat" style="border-color:var(--grn)"><b>${all.filter(r=>r.st==='Approved').length}</b><small>मंजूर</small></div><div class="stat" style="border-color:#7c3aed"><b>${all.filter(r=>r.sid==='marriage').length}</b><small>विवाह दाखले</small></div><div class="stat"><b>₹${amt}</b><small>जमा शुल्क</small></div>`;
-  const rows=[...all].reverse().filter(r=>(df==='all'||(df==='marriage'?r.sid==='marriage':r.st===df))&&(!q||(r.appNo+r.name+r.utr+r.svc).toLowerCase().includes(q)));
-  document.getElementById('dBody').innerHTML=rows.length?rows.map(r=>`<tr><td><b>${E(r.appNo)}</b><br><small>${E(r.date)}</small></td><td><b>${E(r.name)}</b><br><small>📞 ${E(r.mob)}</small></td><td>${E(r.svc)}</td><td>₹${r.fee}<br><small>${E(r.utr)}</small></td><td>${badge(r.st)}</td><td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn b-out b-sm" onclick="viewD('${r.appNo}')">👁️</button>${r.st==='Pending'?`<button class="btn b-grn b-sm" onclick="setSt('${r.appNo}','Approved')">✅</button><button class="btn b-red b-sm" onclick="setSt('${r.appNo}','Rejected')">❌</button>`:`<button class="btn b-blu b-sm" onclick="openLh('${r.appNo}')">🖨️</button>`}<button class="btn b-sm" style="background:#fee2e2;color:#b91c1c" onclick="delA('${r.appNo}')">🗑️</button></div></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:20px">अर्ज नाहीत.</td></tr>';
-}
-function viewD(no){
-  const r=getDB().find(x=>x.appNo===no);if(!r)return;
-  document.getElementById('mTit').textContent='अर्ज तपशील: '+r.appNo;
-  document.getElementById('mBody').innerHTML=`<p><b>नाव:</b> ${E(r.name)} | <b>मोबाईल:</b> ${E(r.mob)}<br><b>पत्ता:</b> ${E(r.addr)}<br><b>सेवा:</b> ${E(r.svc)}<br><b>शुल्क/UTR:</b> ₹${r.fee} / ${E(r.utr)}<br><b>स्थिती:</b> ${badge(r.st)}</p>${Object.keys(r.ex||{}).length?`<div class="sbox">${Object.entries(r.ex).map(([k,v])=>`<div><b>${E(k)}:</b> ${E(v)}</div>`).join('')}</div>`:''}${r.img?`<img src="${r.img}" style="max-width:100%;max-height:220px;border-radius:8px;margin:8px 0">`:''}<div style="display:flex;gap:8px;margin-top:10px">${r.st!=='Approved'?`<button class="btn b-grn b-sm" onclick="setSt('${no}','Approved');document.getElementById('mdl').classList.remove('open')">✅ मंजूर करा</button>`:''}<button class="btn b-blu b-sm" onclick="document.getElementById('mdl').classList.remove('open');openLh('${no}')">🖨️ दाखला मसुदा</button></div>`;
-  document.getElementById('mdl').classList.add('open');
-}
-function setSt(no,st){
-  let rem='पेमेंट तपासले व मंजूर.';
-  if(st==='Approved'&&!confirm(no+' मंजूर करायचे का?'))return;
-  if(st==='Rejected'){rem=prompt('नाकारण्याचे कारण:');if(rem===null)return}
-  const db=getDB(),i=db.findIndex(x=>x.appNo===no);if(i>-1){db[i].st=st;db[i].rem=rem;saveDB(db);renderDash();toast(st==='Approved'?'✅ मंजूर केले!':'⚠️ नाकारले.')}
-}
-function delA(no){if(!confirm(no+' हटवायचे का?'))return;saveDB(getDB().filter(x=>x.appNo!==no));renderDash();toast('🗑️ अर्ज हटवला.')}
-function openLh(no){dTab('lh');document.getElementById('lhApp').value=no;pickLhApp()}
-function pickLhApp(){const r=getDB().find(x=>x.appNo===document.getElementById('lhApp').value);if(!r)return mkLh();document.getElementById('lhType').value=['marriage','residence','yenebaki'].includes(r.sid)?r.sid:'other';mkLh({...r,...r.ex})}
-function mkLh(p={}){
-  const t=document.getElementById('lhType').value;
-  const fs=t==='marriage'?[['groomName','वराचे नाव',p.groomName||p.name],['brideName','वधूचे नाव',p.brideName],['marriageDate','विवाह दिनांक',p.marriageDate],['marriagePlace','विवाह स्थळ',p.marriagePlace||'कर्नाळ'],['witnessNames','साक्षीदार',p.witnessNames]]:t==='residence'?[['name','अर्जदाराचे नाव',p.name],['addr','पत्ता',p.addr||p.wardNo||'कर्नाळ'],['yearsResiding','वास्तव्य',p.yearsResiding],['purpose','कारण',p.purpose]]:t==='yenebaki'?[['name','मालकाचे नाव',p.name],['propertyNo','मिळकत क्र.',p.propertyNo],['receiptNo','पावती क्र.',p.receiptNo]]:[['name','अर्जदाराचे नाव',p.name],['addr','पत्ता',p.addr||'कर्नाळ'],['svc','दाखला नाव',p.svc]];
-  document.getElementById('lhIn').innerHTML=fs.map(f=>`<div class="fg" style="margin:0"><label>${f[1]}</label><input class="fc" data-lh="${f[0]}" value="${E(f[2]||'')}" oninput="drawLh()"></div>`).join('');
-  drawLh();
-}
-function drawLh(){
-  const t=document.getElementById('lhType').value,d={};document.querySelectorAll('[data-lh]').forEach(x=>d[x.dataset.lh]=x.value);
-  const dt=new Date().toLocaleDateString('en-IN');
-  const tit=t==='marriage'?'विवाह नोंदणी प्रमाणपत्र मसुदा':t==='residence'?'रहिवासी दाखला':t==='yenebaki'?'येणेबाकी नसल्याचा दाखला':(d.svc||'ग्रामपंचायत दाखला');
-  const body=t==='marriage'?`प्रमाणित करण्यात येते की वर <b>${E(d.groomName||'________')}</b> व वधू <b>${E(d.brideName||'________')}</b> यांचा विवाह दिनांक <b>${E(d.marriageDate||'____')}</b> रोजी <b>${E(d.marriagePlace||'कर्नाळ')}</b> येथे संपन्न झाला. साक्षीदार: <b>${E(d.witnessNames||'________')}</b>.`
-  :t==='residence'?`प्रमाणित करण्यात येते की श्री./सौ. <b>${E(d.name||'________')}</b>, रा. <b>${E(d.addr||'कर्नाळ')}</b> हे कायमचे रहिवासी असून त्यांचे वास्तव्य <b>${E(d.yearsResiding||'____')}</b> पासून आहे. कारण: <b>${E(d.purpose||'शासकीय काम')}</b>.`
-  :t==='yenebaki'?`प्रमाणित करण्यात येते की श्री./सौ. <b>${E(d.name||'________')}</b>, मिळकत क्र. <b>${E(d.propertyNo||'____')}</b> यांची घरपट्टी व पाणीपट्टी पूर्ण भरलेली असून येणेबाकी निरंक आहे. पावती क्र.: <b>${E(d.receiptNo||'____')}</b>.`
-  :`प्रमाणित करण्यात येते की श्री./सौ. <b>${E(d.name||'________')}</b>, रा. <b>${E(d.addr||'कर्नाळ')}</b> यांना <b>${E(d.svc||'सदर कामासाठी')}</b> हा दाखला देण्यात येत आहे.`;
-  document.getElementById('lhOut').innerHTML=`<div class="lh"><div class="lh-h"><p style="color:var(--saf);font-weight:700">महाराष्ट्र शासन • आपले सरकार सेवा केंद्र (ASSK)</p><h2>🏛️ ग्रामपंचायत कर्नाळ</h2><p>ता. मिरज, जि. सांगली - ४१६३०४</p></div><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px"><span>जावक क्र.: ASSK/कर्नाळ/२०२६</span><span>दिनांक: ${dt}</span></div><h3 style="text-align:center;text-decoration:underline;margin:14px 0">${E(tit)}</h3><div class="lh-b">${body}</div><div class="lh-s"><div>__________<br>ग्रामपंचायत शिक्का</div><div>__________<br>ग्रामसेवक / सरपंच</div></div></div>`;
-}
-function exportCSV(){
-  const h=['AppNo','Date','Name','Mobile','Service','Fee','UTR','Status','Remarks'];
-  const rows=getDB().map(r=>[r.appNo,r.date,r.name,r.mob,r.svc,r.fee,r.utr,r.st,r.rem].map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(','));
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+h.join(',')+'\n'+rows.join('\n')],{type:'text/csv;charset=utf-8'}));a.download='ASSK_Karnal_Report.csv';a.click();
-}
-go('home');
-</script>
+    <!-- Services Section -->
+    <section id="services">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">ऑनलाईन दाखले व ग्रामपंचायत सेवा</h2>
+          <p class="section-sub">आवश्यक सेवा निवडून कागदपत्रे पहा आणि थेट ऑनलाईन अर्ज करा.</p>
+        </div>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterServices('all', this)">सर्व सेवा</button>
+        <button class="filter-tab" onclick="filterServices('certificates', this)">💍 विवाह व दाखले</button>
+        <button class="filter-tab" onclick="filterServices('tax', this)">💳 कर व उतारे</button>
+        <button class="filter-tab" onclick="filterServices('permits', this)">🏗️ परवाने / NOC / इतर</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- Live Application Tracker -->
+    <section id="tracker" class="tracker-card">
+      <h3>🔎 तुमच्या अर्जाची सद्यस्थिती तपासा (Live Status Tracker)</h3>
+      <p>तुमचा अर्ज क्रमांक (उदा. <b>GP-2026-10421</b>), मोबाईल क्रमांक किंवा बँक UTR नंबर टाका.</p>
+      <div class="tracker-form">
+        <input type="text" id="trackInput" placeholder="अर्ज क्र. / मोबाईल नं. / UTR टाका..." onkeypress="if(event.key==='Enter') trackApplication()">
+        <button class="btn btn-saffron" onclick="trackApplication()">स्थिती पहा</button>
+      </div>
+      <div id="trackerResult" class="tracker-result"></div>
+    </section>
+
+    <!-- Government Quick Portals -->
+    <section id="portals" style="margin-top:46px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">महत्त्वाची शासकीय पोर्टल्स</h2>
+          <p class="section-sub">महाराष्ट्र शासन व केंद्र शासनाच्या अधिकृत संकेतस्थळांच्या थेट लिंक्स.</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank" class="info-card">
+          <h4>🏛️ आपले सरकार पोर्टल</h4>
+          <p>उत्पन्न, जात, रहिवासी व सर्व शासकीय प्रमाणपत्रांसाठी अधिकृत पोर्टल.</p>
+        </a>
+        <a href="https://dc.crsorgi.gov.in/" target="_blank" class="info-card">
+          <h4>👶 CRS जन्म व मृत्यू नोंदणी</h4>
+          <p>QR कोडसह अधिकृत जन्म व मृत्यू दाखल्यांसाठी केंद्र शासनाचे पोर्टल.</p>
+        </a>
+        <a href="https://egramswaraj.gov.in/" target="_blank" class="info-card">
+          <h4>📊 ई-ग्रामस्वराज (eGramSwaraj)</h4>
+          <p>ग्रामपंचायत विकास कामे, निधी आणि आर्थिक हिशोब माहिती.</p>
+        </a>
+        <a href="https://bhulekh.mahabhumi.gov.in/" target="_blank" class="info-card">
+          <h4>🌾 महाभूलेख (७/१२ व ८अ)</h4>
+          <p>जमिनीचा डिजिटल सातबारा उतारा व फेरफार ऑनलाईन पहा.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Docs Info Modal -->
+  <div class="modal-backdrop" id="docsModal" onclick="if(event.target===this) closeDocsModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="docsModalTitle" style="color:var(--gov-blue);">कागदपत्रे</h3>
+        <button class="modal-close" onclick="closeDocsModal()">✕</button>
+      </div>
+      <div id="docsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>🏛️ ASSK ग्रामपंचायत कर्नाळ</h4>
+        <p>नागरिकांना जलद, पारदर्शक आणि डिजिटल शासकीय सेवा देण्यासाठी आपले सरकार सेवा केंद्र सदैव तत्पर आहे.</p>
+      </div>
+      <div>
+        <h4>संपर्क माहिती</h4>
+        <p>📍 ग्रामपंचायत कार्यालय, कर्नाळ, ता. मिरज, जि. सांगली - ४१६३०४</p>
+        <p>📞 फोन: +91 98765 43210</p>
+        <p>✉️ ईमेल: contact@karnalgp.com</p>
+      </div>
+      <div>
+        <h4>महत्त्वाच्या लिंक्स</h4>
+        <a href="apply.html?service=marriage">💍 विवाह दाखला अर्ज</a>
+        <a href="apply.html">📝 सर्व दाखले अर्ज</a>
+        <a href="#tracker">🔎 अर्ज स्थिती तपासा</a>
+        <a href="login.html">🔐 ऑपरेटर लॉगिन</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © २०२६ ग्रामपंचायत कर्नाळ (ASSK). सर्व हक्क सुरक्षित. | तांत्रिक सहकार्य: Ajay Creation
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let currentCategory = 'all';
+
+    function renderServices(searchText = '') {
+      const grid = document.getElementById('servicesGrid');
+      const q = searchText.trim().toLowerCase();
+
+      const filtered = ASSK_SERVICES.filter(s => {
+        const matchCat = currentCategory === 'all' || s.category === currentCategory;
+        const matchText = !q || (s.name + ' ' + s.desc + ' ' + s.docs.join(' ')).toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;"><h3>⚠️ "${escHtml(searchText)}" साठी कोणतीही सेवा सापडली नाही.</h3><p>कृपया वेगळा शब्द टाकून पुन्हा शोधा.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => `
+        <article class="service-card ${s.highlight ? 'highlight' : ''}">
+          <div class="service-top">
+            <div class="service-icon">${s.icon}</div>
+            <span class="tag-pill ${s.tagClass}">${escHtml(s.categoryLabel)}</span>
+          </div>
+          <h3>${escHtml(s.name)}</h3>
+          <p>${escHtml(s.desc)}</p>
+          <div class="service-meta">
+            <span>⏱️ <strong>${escHtml(s.duration)}</strong></span>
+            <span>💰 शुल्क: <strong>₹${s.fee}</strong></span>
+          </div>
+          ${s.warning ? `<div class="warning-note">⚠️ ${escHtml(s.warning)}</div>` : ''}
+          <div class="card-actions">
+            <button class="btn btn-outline btn-sm" onclick="openDocsModal('${s.id}')">📋 कागदपत्रे</button>
+            <a href="apply.html?service=${encodeURIComponent(s.id)}" class="btn btn-green btn-sm">अर्ज करा →</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterServices(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderServices(document.getElementById('heroSearch').value);
+    }
+
+    function handleHeroSearch(e) {
+      renderServices(e.target.value);
+      if (e.key === 'Enter') searchAndScroll();
+    }
+
+    function searchAndScroll() {
+      renderServices(document.getElementById('heroSearch').value);
+      document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openDocsModal(serviceId) {
+      const s = getServiceById(serviceId);
+      document.getElementById('docsModalTitle').textContent = `${s.icon} ${s.shortName}`;
+      document.getElementById('docsModalBody').innerHTML = `
+        <p style="margin-bottom:12px;">${escHtml(s.desc)}</p>
+        <div class="service-meta" style="margin-bottom:14px;">
+          <span>⏱️ कालावधी: <strong>${escHtml(s.duration)}</strong></span>
+          <span>🏛️ अधिकारी: <strong>${escHtml(s.authority)}</strong></span>
+          <span>💰 सेवा शुल्क: <strong>₹${s.fee}</strong></span>
+        </div>
+        ${s.warning ? `<div class="warning-note" style="margin-bottom:14px;"><strong>⚠️ महत्त्वाची सूचना:</strong> ${escHtml(s.warning)}</div>` : ''}
+        <h4 style="margin-bottom:10px; color:var(--navy);">आवश्यक कागदपत्रांची यादी:</h4>
+        <ul class="docs-checklist" style="margin-bottom:18px;">
+          ${s.docs.map(d => `<li>✅ <span>${escHtml(d)}</span></li>`).join('')}
+        </ul>
+        <a href="apply.html?service=${encodeURIComponent(s.id)}" class="btn btn-saffron btn-block">📝 या सेवेसाठी ऑनलाईन अर्ज करा</a>
+      `;
+      document.getElementById('docsModal').classList.add('open');
+    }
+
+    function closeDocsModal() {
+      document.getElementById('docsModal').classList.remove('open');
+    }
+
+    function trackApplication() {
+      const q = document.getElementById('trackInput').value.trim().toLowerCase();
+      const box = document.getElementById('trackerResult');
+      if (!q) {
+        showToast('कृपया अर्ज क्रमांक, मोबाईल किंवा UTR नंबर टाका.', 'error');
+        return;
+      }
+      const db = getApplications();
+      const matches = db.filter(r =>
+        (r.appNo || '').toLowerCase() === q ||
+        (r.utr || '').toLowerCase() === q ||
+        (r.mobile || '').toLowerCase() === q
+      );
+
+      box.style.display = 'block';
+      if (matches.length === 0) {
+        box.innerHTML = `<p style="color:#b91c1c; font-weight:700;">❌ "${escHtml(q)}" या क्रमांकाचा कोणताही अर्ज आढळला नाही.</p><p style="font-size:13.5px; color:#64748b;">उदा. तपासणीसाठी <b>GP-2026-10421</b> किंवा <b>GP-2026-89654</b> टाकून पहा.</p>`;
+        return;
+      }
+
+      box.innerHTML = matches.map(r => {
+        const s2Class = r.status === 'Approved' ? 'done' : (r.status === 'Rejected' ? 'rejected' : 'current');
+        const s3Class = r.status === 'Approved' ? 'done' : (r.status === 'Rejected' ? 'rejected' : '');
+        const s3Text = r.status === 'Approved' ? '✅ दाखला मंजूर / तयार' : (r.status === 'Rejected' ? '❌ अर्ज नाकारला' : '⏳ अंतिम मंजुरी बाकी');
+        return `
+          <div style="border-bottom:1px solid #e2e8f0; padding-bottom:14px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>${escHtml(r.appNo)}</strong> — ${escHtml(r.service)}<br>
+                <span style="font-size:14px; color:#475569;">अर्जदार: <b>${escHtml(r.name)}</b> | दिनांक: ${escHtml(r.date)} | UTR: ${escHtml(r.utr || '-')}</span>
+              </div>
+              <div>${statusBadgeHtml(r.status)}</div>
+            </div>
+            ${r.remarks ? `<p style="margin-top:8px; font-size:13.5px; color:#334155;"><b>ऑपरेटर शेरा:</b> ${escHtml(r.remarks)}</p>` : ''}
+            <div class="status-steps">
+              <div class="status-step done">१. अर्ज प्राप्त झाला</div>
+              <div class="status-step ${s2Class}">२. पेमेंट व कागदपत्र तपासणी</div>
+              <div class="status-step ${s3Class}">३. ${s3Text}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderServices();
+  </script>
 </body>
 </html>
