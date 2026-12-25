@@ -280,13 +280,36 @@ html
       document.getElementById('docsModal').classList.remove('open');
     }
 
-    function trackApplication() {
-      const q = document.getElementById('trackInput').value.trim().toLowerCase();
-      const box = document.getElementById('trackerResult');
-      if (!q) {
-        showToast('कृपया अर्ज क्रमांक, मोबाईल किंवा UTR नंबर टाका.', 'error');
-        return;
-      }
+    async function trackApplication() {
+  const q = document.getElementById('trackInput').value.trim();
+  const box = document.getElementById('trackerResult');
+  if (!q) return showToast('कृपया अर्ज क्रमांक (उदा. GP-2026-10421) टाका.', 'error');
+
+  box.style.display = 'block';
+  box.innerHTML = '<p>⏳ Google Sheet मधून माहिती तपासत आहे...</p>';
+
+  try {
+    const res = await verifyAppById(q);
+    if (!res.ok) {
+      box.innerHTML = `<p style="color:#b91c1c; font-weight:700;">❌ ${escHtml(res.error)}</p>`;
+      return;
+    }
+    const r = res.record;
+    box.innerHTML = `
+      <div class="no-print" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div>${statusBadgeHtml(r.status)}</div>
+        <button class="btn btn-primary btn-sm" onclick="printVerificationSlip()">🖨️ पडताळणी प्रत प्रिंट करा (सही नाही)</button>
+      </div>
+      ${buildVerificationSlipHTML(r)}
+    `;
+  } catch (err) {
+    box.innerHTML = `<p style="color:#b91c1c; font-weight:700;">❌ ${escHtml(err.message)}</p>`;
+  }
+}
+
+function printVerificationSlip() {
+  window.print();
+}
       const db = getApplications();
       const matches = db.filter(r =>
         (r.appNo || '').toLowerCase() === q ||
