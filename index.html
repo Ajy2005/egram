@@ -323,6 +323,12 @@
     }
 
     renderServices();
+    const verifyParam = new URLSearchParams(window.location.search).get('verify');
+if (verifyParam) {
+  document.getElementById('trackInput').value = verifyParam;
+  trackApplication();
+  document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' });
+}
   </script>
 </body>
 </html>
