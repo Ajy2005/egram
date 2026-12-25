@@ -137,7 +137,7 @@
             <td>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button class="btn btn-green btn-sm" onclick="openReview('${escHtml(r.appNo)}')">🔎 तपासा / मंजूर</button>
-                <button class="btn btn-primary btn-sm" onclick="printSlip('${escHtml(r.appNo)}')">🖨️ प्रत</button>
+                <a class="btn btn-primary btn-sm" href="certificate.html?appNo=${encodeURIComponent(r.appNo)}">📜 दाखला व QR</a>
                 <button class="btn btn-red btn-sm" onclick="delRow('${escHtml(r.appNo)}')">🗑️</button>
               </div>
             </td>
@@ -208,15 +208,8 @@
     }
 
     function printSlip(appNo) {
-      const r = allApps.find(x => x.appNo === appNo);
-      if (!r) return;
-      const pa = document.getElementById('printArea');
-      pa.innerHTML = buildVerificationSlipHTML(r);
-      pa.classList.remove('hidden');
-      window.print();
-      setTimeout(() => pa.classList.add('hidden'), 500);
-    }
-
+  window.location.href = 'certificate.html?appNo=' + encodeURIComponent(appNo);
+}
     function closeMdl() { document.getElementById('mdl').classList.remove('open'); }
     function logoutOp() { clearSession(); window.location.href = 'login.html'; }
 
